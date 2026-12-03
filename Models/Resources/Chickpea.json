@@ -161,9 +161,9 @@
                   "Children": [
                     {
                       "$type": "Models.Functions.WangEngelTempFunction, Models",
-                      "MinTemp": 1.6,
-                      "OptTemp": 25.0,
-                      "MaxTemp": 36.0,
+                      "MinTemp": 0.0,
+                      "OptTemp": 30.0,
+                      "MaxTemp": 40.0,
                       "RefTemp": 0.0,
                       "Beta": 1.0,
                       "MaximumTemperatureWeighting": 0.5,
@@ -488,98 +488,30 @@
                   "ReadOnly": false
                 },
                 {
-                  "$type": "Models.Functions.AddFunction, Models",
-                  "Name": "CalculateTarget",
+                  "$type": "Models.Functions.LinearInterpolationFunction, Models",
+                  "Name": "Target",
                   "ResourceName": null,
                   "Children": [
                     {
-                      "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Phenology].JuvenileBase",
-                      "Name": "JuvenileBase",
+                      "$type": "Models.Functions.XYPairs, Models",
+                      "X": [
+                        0.0,
+                        40.0
+                      ],
+                      "Y": [
+                        446.0,
+                        380.0
+                      ],
+                      "Name": "XYPairs",
                       "ResourceName": null,
                       "Children": [],
                       "Enabled": true,
                       "ReadOnly": false
                     },
                     {
-                      "$type": "Models.Functions.MultiplyFunction, Models",
-                      "Name": "NonVernalisationExtension",
-                      "ResourceName": null,
-                      "Children": [
-                        {
-                          "$type": "Models.Functions.MultiplyFunction, Models",
-                          "Name": "PotentialVernalisationResponse",
-                          "ResourceName": null,
-                          "Children": [
-                            {
-                              "$type": "Models.Functions.Constant, Models",
-                              "FixedValue": 1000.0,
-                              "Units": "",
-                              "Name": "SpeciesMaxVernResponse",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": true,
-                              "ReadOnly": false
-                            },
-                            {
-                              "$type": "Models.Functions.VariableReference, Models",
-                              "VariableName": "[Phenology].VernSensitivity",
-                              "Name": "GenotypeRelativeVernSensitivity",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": true,
-                              "ReadOnly": false
-                            }
-                          ],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.SubtractFunction, Models",
-                          "Name": "NonVernalisation",
-                          "ResourceName": null,
-                          "Children": [
-                            {
-                              "$type": "Models.Functions.Constant, Models",
-                              "FixedValue": 1.0,
-                              "Units": null,
-                              "Name": "Constant",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": true,
-                              "ReadOnly": false
-                            },
-                            {
-                              "$type": "Models.Functions.VariableReference, Models",
-                              "VariableName": "[Phenology].VernalisationSaturation",
-                              "Name": "RelativeVernalisationSaturation",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": true,
-                              "ReadOnly": false
-                            }
-                          ],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        }
-                      ],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    }
-                  ],
-                  "Enabled": true,
-                  "ReadOnly": false
-                },
-                {
-                  "$type": "Models.Functions.HoldFunction, Models",
-                  "WhenToHold": "TerminalNode",
-                  "Name": "Target",
-                  "ResourceName": null,
-                  "Children": [
-                    {
                       "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Chickpea].Phenology.Juvenile.CalculateTarget",
-                      "Name": "ValueToHold",
+                      "VariableName": "[Phenology].AccumulatedVernalisation",
+                      "Name": "XValue",
                       "ResourceName": null,
                       "Children": [],
                       "Enabled": true,
@@ -611,80 +543,30 @@
                   "ReadOnly": false
                 },
                 {
-                  "$type": "Models.Functions.AddFunction, Models",
-                  "Name": "CalculateTarget",
+                  "$type": "Models.Functions.LinearInterpolationFunction, Models",
+                  "Name": "Target",
                   "ResourceName": null,
                   "Children": [
                     {
-                      "$type": "Models.Functions.Constant, Models",
-                      "FixedValue": 0.0,
-                      "Units": null,
-                      "Name": "InductiveBase",
+                      "$type": "Models.Functions.XYPairs, Models",
+                      "X": [
+                        15.0,
+                        18.0
+                      ],
+                      "Y": [
+                        120.0,
+                        54.0
+                      ],
+                      "Name": "XYPairs",
                       "ResourceName": null,
                       "Children": [],
                       "Enabled": true,
                       "ReadOnly": false
                     },
                     {
-                      "$type": "Models.Functions.MultiplyFunction, Models",
-                      "Name": "ShortPpExtension",
-                      "ResourceName": null,
-                      "Children": [
-                        {
-                          "$type": "Models.Functions.MultiplyFunction, Models",
-                          "Name": "PotentialPpResponse",
-                          "ResourceName": null,
-                          "Children": [
-                            {
-                              "$type": "Models.Functions.Constant, Models",
-                              "FixedValue": 1000.0,
-                              "Units": null,
-                              "Name": "SpeciesMaxShortDayResponse",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": true,
-                              "ReadOnly": false
-                            },
-                            {
-                              "$type": "Models.Functions.VariableReference, Models",
-                              "VariableName": "[Phenology].InductivePpSensitivity",
-                              "Name": "GenotypeRelativePpSensitivity",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": true,
-                              "ReadOnly": false
-                            }
-                          ],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.VariableReference, Models",
-                          "VariableName": "[Chickpea].Phenology.PpResponse",
-                          "Name": "PpResponse",
-                          "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        }
-                      ],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    }
-                  ],
-                  "Enabled": true,
-                  "ReadOnly": false
-                },
-                {
-                  "$type": "Models.Functions.HoldFunction, Models",
-                  "WhenToHold": "TerminalNode",
-                  "Name": "Target",
-                  "ResourceName": null,
-                  "Children": [
-                    {
                       "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Chickpea].Phenology.Inductive.CalculateTarget",
-                      "Name": "ValueToHold",
+                      "VariableName": "[Phenology].Photoperiod",
+                      "Name": "XValue",
                       "ResourceName": null,
                       "Children": [],
                       "Enabled": true,
@@ -2938,14 +2820,14 @@
             },
             {
               "$type": "Models.Functions.Constant, Models",
-              "FixedValue": 50.0,
+              "FixedValue": 30.0,
               "Units": null,
               "Name": "BasePhyllochron",
               "ResourceName": null,
               "Children": [
                 {
                   "$type": "Models.Memo, Models",
-                  "Text": "This value is based upon that used in [#robertson_simulation_2002].",
+                  "Text": "Whish, Napa.",
                   "Name": "Memo",
                   "ResourceName": null,
                   "Children": [],
@@ -4774,12 +4656,12 @@
                               "$type": "Models.Functions.XYPairs, Models",
                               "X": [
                                 0.0,
-                                0.5,
+                                0.9,
                                 1.0
                               ],
                               "Y": [
-                                0.4,
-                                0.7,
+                                0.0,
+                                0.0,
                                 1.0
                               ],
                               "Name": "XYPairs",
@@ -4794,6 +4676,75 @@
                               "Name": "XValue",
                               "ResourceName": null,
                               "Children": [],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Functions.XYPairs, Models",
+                              "X": [
+                                0.0,
+                                0.5,
+                                1.0
+                              ],
+                              "Y": [
+                                0.4,
+                                0.7,
+                                1.0
+                              ],
+                              "Name": "XYPairs1",
+                              "ResourceName": null,
+                              "Children": [],
+                              "Enabled": false,
+                              "ReadOnly": false
+                            }
+                          ],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Functions.PhaseLookup, Models",
+                          "Name": "NodeStopper",
+                          "ResourceName": null,
+                          "Children": [
+                            {
+                              "$type": "Models.Functions.PhaseLookupValue, Models",
+                              "Start": "Emergence",
+                              "End": "FirstPodsVisiable",
+                              "Name": "Vegetative",
+                              "ResourceName": null,
+                              "Children": [
+                                {
+                                  "$type": "Models.Functions.Constant, Models",
+                                  "FixedValue": 1.0,
+                                  "Units": null,
+                                  "Name": "Constant",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                }
+                              ],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Functions.PhaseLookupValue, Models",
+                              "Start": "FirstPodsVisiable",
+                              "End": "HarvestRipe",
+                              "Name": "Reproductive",
+                              "ResourceName": null,
+                              "Children": [
+                                {
+                                  "$type": "Models.Functions.Constant, Models",
+                                  "FixedValue": 0.0,
+                                  "Units": null,
+                                  "Name": "Constant",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                }
+                              ],
                               "Enabled": true,
                               "ReadOnly": false
                             }
@@ -10521,6 +10472,60 @@
                   "ReadOnly": false
                 }
               ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Core.Folder, Models",
+          "ShowInDocs": false,
+          "Name": "NAPA Cv",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Drummond",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "CBA_Captain",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_HatTrick",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Striker",
+              "ResourceName": null,
+              "Children": [],
               "Enabled": true,
               "ReadOnly": false
             }
