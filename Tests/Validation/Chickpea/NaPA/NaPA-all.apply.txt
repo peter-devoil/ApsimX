@@ -1,0 +1,98 @@
+load /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+[DataStore].ObsPred.PredictedTableName = DailyReport
+[DataStore].ObsPred.FieldName2UsedForMatch = Clock.Today
+add new Cultivar to [Replacements].Cultivars name CBA_Captain
+[Replacements].Cultivars.CBA_Captain.Command = 
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].Emerging.Target.ShootLag.FixedValue = 93.8852
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0000
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].Juvenile.Target.XYPairs.X = 0, 40
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].Juvenile.Target.XYPairs.Y = 495, 276
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].Inductive.Target.XYPairs.X = 15, 18
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].Inductive.Target.XYPairs.Y = 120, 109
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].TtFlowerDevelopment.FixedValue = 105
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.7754, 1.2754
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].TtPodDevelopment.FixedValue = 160
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.768, 1.268
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].Ripening.Target.FixedValue = 62
+[Replacements].Cultivars.CBA_Captain.Command += [Phenology].Ripening.Target.FixedValue = 70
+[Replacements].Cultivars.CBA_Captain.Command += [Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.22879816549162252, 0.2338597493378412
+[Replacements].Cultivars.CBA_Captain.Command += [Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.6011150117432089, 1
+
+[Replacements].Cultivars.CBA_Captain.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.5, 0.8725164606716151
+[Replacements].Cultivars.CBA_Captain.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.5, 0.705045929758811
+[Replacements].Cultivars.CBA_Captain.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.X = 0.25, 0.7921698583099329
+[Replacements].Cultivars.CBA_Captain.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.Y = 0.25, 0.9443503642412012
+
+
+add new Cultivar to [Replacements].Cultivars name PBA_Drummond
+[Replacements].Cultivars.PBA_Drummond.Command = 
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].Emerging.Target.ShootLag.FixedValue = 93.8852
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0000
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].Juvenile.Target.XYPairs.X = 0, 40
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].Juvenile.Target.XYPairs.Y = 601, 301
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].Inductive.Target.XYPairs.X = 15, 18
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].Inductive.Target.XYPairs.Y = 120, 0
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].TtFlowerDevelopment.FixedValue = 140
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.9, 1.1
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].TtPodDevelopment.FixedValue = 131
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.842, 1.1724
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.PBA_Drummond.Command += [Phenology].Ripening.Target.FixedValue = 66
+[Replacements].Cultivars.PBA_Drummond.Command += [Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.22879816549162252, 0.2338597493378412
+[Replacements].Cultivars.PBA_Drummond.Command += [Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.6011150117432089, 1
+
+[Replacements].Cultivars.PBA_Drummond.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.5, 1.0
+[Replacements].Cultivars.PBA_Drummond.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.5, 0.656886688948854
+[Replacements].Cultivars.PBA_Drummond.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.X = 0.25, 1.0
+[Replacements].Cultivars.PBA_Drummond.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.Y = 0.25, 1.0
+
+add new Cultivar to [Replacements].Cultivars name PBA_HatTrick
+[Replacements].Cultivars.PBA_HatTrick.Command =
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Emerging.Target.ShootLag.FixedValue = 93.8852
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0000
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Juvenile.Target.XYPairs.X = 0, 40
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Juvenile.Target.XYPairs.Y = 551, 315
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Inductive.Target.XYPairs.X = 15, 18
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Inductive.Target.XYPairs.Y = 120, 0
+[Replacements].Cultivars.PBA_HatTrick.Command +=[Phenology].TtFlowerDevelopment.FixedValue = 140
+[Replacements].Cultivars.PBA_HatTrick.Command +=[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.9, 1.1
+[Replacements].Cultivars.PBA_HatTrick.Command +=[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.PBA_HatTrick.Command +=[Phenology].TtPodDevelopment.FixedValue = 130
+[Replacements].Cultivars.PBA_HatTrick.Command +=[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.917, 0.924
+[Replacements].Cultivars.PBA_HatTrick.Command +=[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Ripening.Target.FixedValue = 50
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.22879816549162252, 0.2338597493378412
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.6011150117432089, 1
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.5, 1.0
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.5, 1.0
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.X = 0.25, 0.9997498720494344
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.Y = 0.25, 0.6763145614017477
+
+add new Cultivar to [Replacements].Cultivars name PBA_Striker
+[Replacements].Cultivars.PBA_Striker.Command =
+[Replacements].Cultivars.PBA_Striker.Command += [Phenology].Emerging.Target.ShootLag.FixedValue = 93.8852
+[Replacements].Cultivars.PBA_Striker.Command += [Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0000
+[Replacements].Cultivars.PBA_Striker.Command += [Phenology].Juvenile.Target.XYPairs.X = 0, 40
+[Replacements].Cultivars.PBA_Striker.Command += [Phenology].Juvenile.Target.XYPairs.Y = 415, 219
+[Replacements].Cultivars.PBA_Striker.Command += [Phenology].Inductive.Target.XYPairs.X = 15, 18
+[Replacements].Cultivars.PBA_Striker.Command += [Phenology].Inductive.Target.XYPairs.Y = 120, 15
+[Replacements].Cultivars.PBA_Striker.Command +=[Phenology].TtFlowerDevelopment.FixedValue = 140
+[Replacements].Cultivars.PBA_Striker.Command +=[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.9, 1.1
+[Replacements].Cultivars.PBA_Striker.Command +=[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.PBA_Striker.Command +=[Phenology].TtPodDevelopment.FixedValue = 212
+[Replacements].Cultivars.PBA_Striker.Command +=[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 1.5202, 1.5202
+[Replacements].Cultivars.PBA_Striker.Command +=[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.PBA_Striker.Command += [Phenology].Ripening.Target.FixedValue = 66
+[Replacements].Cultivars.PBA_Striker.Command += [Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.22879816549162252, 0.2338597493378412
+[Replacements].Cultivars.PBA_Striker.Command += [Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.6011150117432089, 1
+
+[Replacements].Cultivars.PBA_Striker.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.X = 0.25, 0.86351107444187
+[Replacements].Cultivars.PBA_Striker.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.Y = 0.25, 0.8487213842250816
+[Replacements].Cultivars.PBA_Striker.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.5, 0.9012098302613096
+[Replacements].Cultivars.PBA_Striker.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.5, 1.0
+
+run
+save NaPA-all.apsimx

@@ -1,0 +1,753 @@
+***,Cultivar,Command
+=== Initial design: expert + random ===
+[001] | [340.0, 2] run completed | 160 obs in 6 seconds. | NSE = 0.853
+[002] | [199.816047538945, 8.726261649881028] run completed | 160 obs in 6 seconds. | NSE = 0.709
+[003] | [430.28572256396654, 6.976195410250033] run completed | 160 obs in 7 seconds. | NSE = 0.787
+[004] | [342.7975767245621, 8.455490474077704] run completed | 160 obs in 6 seconds. | NSE = 0.730
+[005] | [289.46339367881467, 8.053446153848842] run completed | 160 obs in 6 seconds. | NSE = 0.730
+[006] | [112.40745617697462, 5.3810998092997675] run completed | 160 obs in 6 seconds. | NSE = 0.744
+[007] | [112.39780813448107, 8.296868115208053] run completed | 160 obs in 6 seconds. | NSE = 0.685
+[008] | [73.23344486727979, 0.7964325184672756] run completed | 160 obs in 6 seconds. | NSE = 0.729
+[009] | [396.47045830997416, 1.7638457617723073] run completed | 160 obs in 7 seconds. | NSE = 0.827
+[010] | [290.44600469728357, 0.40704560019484265] run completed | 160 obs in 7 seconds. | NSE = 0.861
+[011] | [333.2290311184182, 2.9279729768693796] run completed | 160 obs in 6 seconds. | NSE = 0.845
+[012] | [58.23379771832098, 3.498095607205339] run completed | 160 obs in 7 seconds. | NSE = 0.705
+[013] | [437.9639408647978, 2.4421412859650635] run completed | 160 obs in 7 seconds. | NSE = 0.798
+[014] | [382.9770563201688, 7.458637582367366] run completed | 160 obs in 6 seconds. | NSE = 0.721
+[015] | [134.93564427131048, 3.210779940242304] run completed | 160 obs in 6 seconds. | NSE = 0.781
+[016] | [122.72998688284027, 2.5284105871864275] run completed | 160 obs in 6 seconds. | NSE = 0.782
+[017] | [123.36180394137354, 4.884264748424237] run completed | 160 obs in 6 seconds. | NSE = 0.762
+[018] | [171.6968971838151, 1.268318024772864] run completed | 160 obs in 7 seconds. | NSE = 0.820
+[019] | [259.9025726528952, 7.219772826786359] run completed | 160 obs in 7 seconds. | NSE = 0.749
+[020] | [222.77800745684635, 0.6709557931179375] run completed | 160 obs in 7 seconds. | NSE = 0.846
+[021] | [166.4916560792168, 8.881982429404658] run completed | 160 obs in 7 seconds. | NSE = 0.686
+[022] | [294.7411578889518, 6.950202923669918] run completed | 160 obs in 6 seconds. | NSE = 0.817
+[023] | [105.79754426081675, 1.788441133807552] run completed | 160 obs in 6 seconds. | NSE = 0.769
+[024] | [166.85785941408727, 0.0496990541124216] run completed | 160 obs in 7 seconds. | NSE = 0.819
+[025] | [196.54473731747672, 7.339152856093509] run completed | 160 obs in 7 seconds. | NSE = 0.740
+[026] | [232.4279936868144, 6.361716094628555] run completed | 160 obs in 7 seconds. | NSE = 0.807
+[027] | [364.07038455720556, 6.561064512368887] run completed | 160 obs in 7 seconds. | NSE = 0.813
+[028] | [129.8695128633439, 6.941433120173514] run completed | 160 obs in 7 seconds. | NSE = 0.735
+[029] | [255.69377536544468, 0.6664018656068134] run completed | 160 obs in 7 seconds. | NSE = 0.857
+[030] | [286.96582754481705, 3.226191556898454] run completed | 160 obs in 6 seconds. | NSE = 0.848
+[031] | [68.58016508799909, 1.0428215357261676] run completed | 160 obs in 6 seconds. | NSE = 0.728
+[032] | [293.01794076057536, 7.767930832880344] run completed | 160 obs in 7 seconds. | NSE = 0.742
+[033] | [118.20964947491662, 5.609683141448023] run completed | 160 obs in 6 seconds. | NSE = 0.748
+[034] | [76.02063719411181, 2.978082223673843] run completed | 160 obs in 6 seconds. | NSE = 0.729
+[035] | [429.5542149013334, 0.5720251525742128] run completed | 160 obs in 7 seconds. | NSE = 0.802
+[036] | [436.25281322982386, 2.7988408954409603] run completed | 160 obs in 7 seconds. | NSE = 0.794
+[037] | [373.35893924658455, 2.926649898240724] run completed | 160 obs in 7 seconds. | NSE = 0.830
+[038] | [171.8455076693483, 6.566455605042577] run completed | 160 obs in 7 seconds. | NSE = 0.779
+[039] | [89.06884560255355, 5.7380172421969196] run completed | 160 obs in 7 seconds. | NSE = 0.726
+[040] | [323.6932106048628, 7.984914683186941] run completed | 160 obs in 7 seconds. | NSE = 0.726
+[041] | [226.06099749584055, 4.249934326457545] run completed | 160 obs in 7 seconds. | NSE = 0.828
+[042] | [98.81529393791155, 1.0763482134447155] run completed | 160 obs in 8 seconds. | NSE = 0.760
+[043] | [248.0707640445081, 6.419203085006956] run completed | 160 obs in 6 seconds. | NSE = 0.809
+[044] | [63.75540844608736, 6.847065437552079] run completed | 160 obs in 6 seconds. | NSE = 0.684
+[045] | [413.7281608315129, 5.051494778125467] run completed | 160 obs in 7 seconds. | NSE = 0.804
+[046] | [153.51199264000678, 6.938704619591051] run completed | 160 obs in 7 seconds. | NSE = 0.744
+[047] | [315.00891374159283, 4.444160367279518] run completed | 160 obs in 7 seconds. | NSE = 0.839
+[048] | [174.6844304357644, 4.704595464437947] run completed | 160 obs in 7 seconds. | NSE = 0.798
+[049] | [258.02720847112437, 3.847869165226948] run completed | 160 obs in 7 seconds. | NSE = 0.840
+[050] | [268.6841117373119, 0.22877214069685675] run completed | 160 obs in 7 seconds. | NSE = 0.859
+[051] | [123.94178221021083, 0.9710228429397403] run completed | 160 obs in 7 seconds. | NSE = 0.785
+
+=== GP optimisation stage 1 ===
+[052] | [296.67172641939413, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.858
+[053] | [281.86192163952217, 1.4054863038675864] run completed | 160 obs in 7 seconds. | NSE = 0.859
+[054] | [295.34601500324834, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.860
+[055] | [311.5317059651412, 5.873972857213224] run completed | 160 obs in 7 seconds. | NSE = 0.820
+[056] | [293.92051969672, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.860
+[057] | [282.65483581087176, 1.3704134426708927] run completed | 160 obs in 7 seconds. | NSE = 0.859
+[058] | [247.14875908594524, 2.2985947811531737] run completed | 160 obs in 7 seconds. | NSE = 0.852
+[059] | [293.05985553364815, 0.0] run completed | 160 obs in 6 seconds. | NSE = 0.860
+[060] | [293.4302207092014, 2.210472622456578] run completed | 160 obs in 7 seconds. | NSE = 0.860
+[061] | [330.81325644765417, 1.1080940745850938] run completed | 160 obs in 7 seconds. | NSE = 0.853
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+CBA_Captain - best loss: -0.8607
+TtTerminalNode: 290.4460
+Cold_X2: 0.4070
+Best iteration: 10, NSE = 0.861
+***,CBA_Captain,[Phenology].Emerging.Target.ShootLag.FixedValue = 81
+***,CBA_Captain,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+***,CBA_Captain,"[Phenology].Juvenile.Target.XYPairs.X = 0, 40"
+***,CBA_Captain,"[Phenology].Juvenile.Target.XYPairs.Y = 495, 276"
+***,CBA_Captain,"[Phenology].Inductive.Target.XYPairs.X = 15, 18"
+***,CBA_Captain,"[Phenology].Inductive.Target.XYPairs.Y = 120, 109"
+***,CBA_Captain,[Phenology].TtFlowerDevelopment.FixedValue = 105
+***,CBA_Captain,"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.7754, 1.2754"
+***,CBA_Captain,"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"
+***,CBA_Captain,[Phenology].TtPodDevelopment.FixedValue = 160
+***,CBA_Captain,"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.768, 1.268"
+***,CBA_Captain,"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"
+***,CBA_Captain,[Phenology].TtTerminalNode.FixedValue = 290
+***,CBA_Captain,[Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[2] = 0.4
+***,CBA_Captain,[Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[3] = 1.4
+=== Initial design: expert + random ===
+[001] | [340.0, 2] run completed | 160 obs in 7 seconds. | NSE = 0.855
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[002] | [199.816047538945, 8.726261649881028] run completed | 155 obs in 6 seconds. | NSE = 0.710
+[003] | [430.28572256396654, 6.976195410250033] run completed | 160 obs in 7 seconds. | NSE = 0.783
+[004] | [342.7975767245621, 8.455490474077704] run completed | 160 obs in 7 seconds. | NSE = 0.719
+[005] | [289.46339367881467, 8.053446153848842] run completed | 160 obs in 7 seconds. | NSE = 0.728
+[006] | [112.40745617697462, 5.3810998092997675] run completed | 160 obs in 7 seconds. | NSE = 0.767
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[007] | [112.39780813448107, 8.296868115208053] run completed | 155 obs in 7 seconds. | NSE = 0.703
+[008] | [73.23344486727979, 0.7964325184672756] run completed | 160 obs in 7 seconds. | NSE = 0.746
+[009] | [396.47045830997416, 1.7638457617723073] run completed | 160 obs in 7 seconds. | NSE = 0.830
+[010] | [290.44600469728357, 0.40704560019484265] run completed | 160 obs in 7 seconds. | NSE = 0.867
+[011] | [333.2290311184182, 2.9279729768693796] run completed | 160 obs in 7 seconds. | NSE = 0.851
+[012] | [58.23379771832098, 3.498095607205339] run completed | 160 obs in 6 seconds. | NSE = 0.724
+[013] | [437.9639408647978, 2.4421412859650635] run completed | 160 obs in 7 seconds. | NSE = 0.801
+[014] | [382.9770563201688, 7.458637582367366] run completed | 160 obs in 7 seconds. | NSE = 0.725
+[015] | [134.93564427131048, 3.210779940242304] run completed | 160 obs in 7 seconds. | NSE = 0.801
+[016] | [122.72998688284027, 2.5284105871864275] run completed | 160 obs in 7 seconds. | NSE = 0.798
+[017] | [123.36180394137354, 4.884264748424237] run completed | 160 obs in 7 seconds. | NSE = 0.782
+[018] | [171.6968971838151, 1.268318024772864] run completed | 160 obs in 6 seconds. | NSE = 0.831
+[019] | [259.9025726528952, 7.219772826786359] run completed | 160 obs in 7 seconds. | NSE = 0.766
+[020] | [222.77800745684635, 0.6709557931179375] run completed | 160 obs in 7 seconds. | NSE = 0.854
+[021] | [166.4916560792168, 8.881982429404658] run completed | 160 obs in 6 seconds. | NSE = 0.705
+[022] | [294.7411578889518, 6.950202923669918] run completed | 160 obs in 7 seconds. | NSE = 0.816
+[023] | [105.79754426081675, 1.788441133807552] run completed | 160 obs in 7 seconds. | NSE = 0.783
+[024] | [166.85785941408727, 0.0496990541124216] run completed | 160 obs in 7 seconds. | NSE = 0.831
+[025] | [196.54473731747672, 7.339152856093509] run completed | 160 obs in 6 seconds. | NSE = 0.751
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[026] | [232.4279936868144, 6.361716094628555] run completed | 155 obs in 6 seconds. | NSE = 0.807
+[027] | [364.07038455720556, 6.561064512368887] run completed | 160 obs in 7 seconds. | NSE = 0.808
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[028] | [129.8695128633439, 6.941433120173514] run completed | 155 obs in 7 seconds. | NSE = 0.766
+[029] | [255.69377536544468, 0.6664018656068134] run completed | 160 obs in 7 seconds. | NSE = 0.865
+[030] | [286.96582754481705, 3.226191556898454] run completed | 160 obs in 7 seconds. | NSE = 0.852
+[031] | [68.58016508799909, 1.0428215357261676] run completed | 160 obs in 6 seconds. | NSE = 0.744
+[032] | [293.01794076057536, 7.767930832880344] run completed | 160 obs in 7 seconds. | NSE = 0.754
+[033] | [118.20964947491662, 5.609683141448023] run completed | 160 obs in 6 seconds. | NSE = 0.770
+[034] | [76.02063719411181, 2.978082223673843] run completed | 160 obs in 6 seconds. | NSE = 0.745
+[035] | [429.5542149013334, 0.5720251525742128] run completed | 160 obs in 7 seconds. | NSE = 0.807
+[036] | [436.25281322982386, 2.7988408954409603] run completed | 160 obs in 7 seconds. | NSE = 0.796
+[037] | [373.35893924658455, 2.926649898240724] run completed | 160 obs in 7 seconds. | NSE = 0.833
+[038] | [171.8455076693483, 6.566455605042577] run completed | 160 obs in 7 seconds. | NSE = 0.784
+[039] | [89.06884560255355, 5.7380172421969196] run completed | 160 obs in 6 seconds. | NSE = 0.746
+[040] | [323.6932106048628, 7.984914683186941] run completed | 160 obs in 6 seconds. | NSE = 0.735
+[041] | [226.06099749584055, 4.249934326457545] run completed | 160 obs in 7 seconds. | NSE = 0.841
+[042] | [98.81529393791155, 1.0763482134447155] run completed | 160 obs in 7 seconds. | NSE = 0.779
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[043] | [248.0707640445081, 6.419203085006956] run completed | 155 obs in 6 seconds. | NSE = 0.813
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_DrummondWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[044] | [63.75540844608736, 6.847065437552079] run completed | 155 obs in 6 seconds. | NSE = 0.699
+[045] | [413.7281608315129, 5.051494778125467] run completed | 160 obs in 7 seconds. | NSE = 0.800
+[046] | [153.51199264000678, 6.938704619591051] run completed | 160 obs in 7 seconds. | NSE = 0.776
+[047] | [315.00891374159283, 4.444160367279518] run completed | 160 obs in 7 seconds. | NSE = 0.852
+[048] | [174.6844304357644, 4.704595464437947] run completed | 160 obs in 6 seconds. | NSE = 0.809
+[049] | [258.02720847112437, 3.847869165226948] run completed | 160 obs in 7 seconds. | NSE = 0.850
+[050] | [268.6841117373119, 0.22877214069685675] run completed | 160 obs in 7 seconds. | NSE = 0.868
+[051] | [123.94178221021083, 0.9710228429397403] run completed | 160 obs in 6 seconds. | NSE = 0.802
+
+=== GP optimisation stage 1 ===
+[052] | [303.9875263330885, 5.59084565911172] run completed | 160 obs in 7 seconds. | NSE = 0.832
+[053] | [292.7472373455123, 0.0] run completed | 160 obs in 8 seconds. | NSE = 0.866
+[054] | [291.41033939972806, 0.0] run completed | 160 obs in 8 seconds. | NSE = 0.866
+[055] | [271.068124858406, 1.825435352902168] run completed | 160 obs in 7 seconds. | NSE = 0.868
+[056] | [227.15659542996383, 2.4245127206541137] run completed | 160 obs in 7 seconds. | NSE = 0.854
+[057] | [349.92762745858556, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.855
+[058] | [302.1889038770896, 1.2958417272545717] run completed | 160 obs in 7 seconds. | NSE = 0.865
+[059] | [340.2359277385637, 0.8280082499010691] run completed | 160 obs in 7 seconds. | NSE = 0.855
+[060] | [293.8669124446551, 2.21265059290889] run completed | 160 obs in 7 seconds. | NSE = 0.866
+[061] | [234.399771304792, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.861
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+PBA_Drummond - best loss: -0.8677
+TtTerminalNode: 271.0681
+Cold_X2: 1.8254
+Best iteration: 55, NSE = 0.868
+***,PBA_Drummond,[Phenology].Emerging.Target.ShootLag.FixedValue = 81
+***,PBA_Drummond,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+***,PBA_Drummond,"[Phenology].Juvenile.Target.XYPairs.X = 0, 40"
+***,PBA_Drummond,"[Phenology].Juvenile.Target.XYPairs.Y = 601, 301"
+***,PBA_Drummond,"[Phenology].Inductive.Target.XYPairs.X = 15, 18"
+***,PBA_Drummond,"[Phenology].Inductive.Target.XYPairs.Y = 120, 0"
+***,PBA_Drummond,[Phenology].TtFlowerDevelopment.FixedValue = 140
+***,PBA_Drummond,"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.9, 1.1"
+***,PBA_Drummond,"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"
+***,PBA_Drummond,[Phenology].TtPodDevelopment.FixedValue = 131
+***,PBA_Drummond,"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.842, 1.1724"
+***,PBA_Drummond,"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"
+***,PBA_Drummond,[Phenology].TtTerminalNode.FixedValue = 271
+***,PBA_Drummond,[Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[2] = 1.8
+***,PBA_Drummond,[Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[3] = 2.8
+=== Initial design: expert + random ===
+[001] | [340.0, 2] run completed | 160 obs in 7 seconds. | NSE = 0.858
+[002] | [199.816047538945, 8.726261649881028] run completed | 160 obs in 7 seconds. | NSE = 0.752
+[003] | [430.28572256396654, 6.976195410250033] run completed | 160 obs in 7 seconds. | NSE = 0.756
+[004] | [342.7975767245621, 8.455490474077704] run completed | 160 obs in 7 seconds. | NSE = 0.755
+[005] | [289.46339367881467, 8.053446153848842] run completed | 160 obs in 8 seconds. | NSE = 0.772
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS1VarietyPBA_HatTrickWaterTrtIrrigated
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS1VarietyPBA_HatTrickWaterTrtIrrigated.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[006] | [112.40745617697462, 5.3810998092997675] run completed | 155 obs in 7 seconds. | NSE = 0.788
+[007] | [112.39780813448107, 8.296868115208053] run completed | 160 obs in 7 seconds. | NSE = 0.748
+[008] | [73.23344486727979, 0.7964325184672756] run completed | 160 obs in 8 seconds. | NSE = 0.790
+[009] | [396.47045830997416, 1.7638457617723073] run completed | 160 obs in 7 seconds. | NSE = 0.828
+[010] | [290.44600469728357, 0.40704560019484265] run completed | 160 obs in 8 seconds. | NSE = 0.872
+[011] | [333.2290311184182, 2.9279729768693796] run completed | 160 obs in 8 seconds. | NSE = 0.845
+[012] | [58.23379771832098, 3.498095607205339] run completed | 160 obs in 7 seconds. | NSE = 0.770
+[013] | [437.9639408647978, 2.4421412859650635] run completed | 160 obs in 7 seconds. | NSE = 0.799
+[014] | [382.9770563201688, 7.458637582367366] run completed | 160 obs in 7 seconds. | NSE = 0.789
+[015] | [134.93564427131048, 3.210779940242304] run completed | 160 obs in 7 seconds. | NSE = 0.828
+[016] | [122.72998688284027, 2.5284105871864275] run completed | 160 obs in 7 seconds. | NSE = 0.822
+[017] | [123.36180394137354, 4.884264748424237] run completed | 160 obs in 7 seconds. | NSE = 0.804
+[018] | [171.6968971838151, 1.268318024772864] run completed | 160 obs in 7 seconds. | NSE = 0.852
+[019] | [259.9025726528952, 7.219772826786359] run completed | 160 obs in 7 seconds. | NSE = 0.816
+[020] | [222.77800745684635, 0.6709557931179375] run completed | 160 obs in 7 seconds. | NSE = 0.869
+[021] | [166.4916560792168, 8.881982429404658] run completed | 160 obs in 7 seconds. | NSE = 0.746
+[022] | [294.7411578889518, 6.950202923669918] run completed | 160 obs in 7 seconds. | NSE = 0.814
+[023] | [105.79754426081675, 1.788441133807552] run completed | 160 obs in 7 seconds. | NSE = 0.814
+[024] | [166.85785941408727, 0.0496990541124216] run completed | 160 obs in 7 seconds. | NSE = 0.849
+[025] | [196.54473731747672, 7.339152856093509] run completed | 160 obs in 7 seconds. | NSE = 0.810
+[026] | [232.4279936868144, 6.361716094628555] run completed | 160 obs in 7 seconds. | NSE = 0.810
+[027] | [364.07038455720556, 6.561064512368887] run completed | 160 obs in 7 seconds. | NSE = 0.790
+[028] | [129.8695128633439, 6.941433120173514] run completed | 160 obs in 7 seconds. | NSE = 0.786
+[029] | [255.69377536544468, 0.6664018656068134] run completed | 160 obs in 7 seconds. | NSE = 0.875
+[030] | [286.96582754481705, 3.226191556898454] run completed | 160 obs in 7 seconds. | NSE = 0.861
+[031] | [68.58016508799909, 1.0428215357261676] run completed | 160 obs in 7 seconds. | NSE = 0.786
+[032] | [293.01794076057536, 7.767930832880344] run completed | 160 obs in 8 seconds. | NSE = 0.778
+[033] | [118.20964947491662, 5.609683141448023] run completed | 160 obs in 8 seconds. | NSE = 0.797
+[034] | [76.02063719411181, 2.978082223673843] run completed | 160 obs in 7 seconds. | NSE = 0.789
+[035] | [429.5542149013334, 0.5720251525742128] run completed | 160 obs in 7 seconds. | NSE = 0.804
+[036] | [436.25281322982386, 2.7988408954409603] run completed | 160 obs in 8 seconds. | NSE = 0.785
+[037] | [373.35893924658455, 2.926649898240724] run completed | 160 obs in 7 seconds. | NSE = 0.830
+[038] | [171.8455076693483, 6.566455605042577] run completed | 160 obs in 8 seconds. | NSE = 0.803
+[039] | [89.06884560255355, 5.7380172421969196] run completed | 160 obs in 7 seconds. | NSE = 0.782
+[040] | [323.6932106048628, 7.984914683186941] run completed | 160 obs in 7 seconds. | NSE = 0.775
+[041] | [226.06099749584055, 4.249934326457545] run completed | 160 obs in 7 seconds. | NSE = 0.845
+[042] | [98.81529393791155, 1.0763482134447155] run completed | 160 obs in 7 seconds. | NSE = 0.809
+[043] | [248.0707640445081, 6.419203085006956] run completed | 160 obs in 7 seconds. | NSE = 0.813
+[044] | [63.75540844608736, 6.847065437552079] run completed | 160 obs in 7 seconds. | NSE = 0.755
+[045] | [413.7281608315129, 5.051494778125467] run completed | 160 obs in 7 seconds. | NSE = 0.779
+[046] | [153.51199264000678, 6.938704619591051] run completed | 160 obs in 7 seconds. | NSE = 0.796
+[047] | [315.00891374159283, 4.444160367279518] run completed | 160 obs in 7 seconds. | NSE = 0.839
+[048] | [174.6844304357644, 4.704595464437947] run completed | 160 obs in 7 seconds. | NSE = 0.827
+[049] | [258.02720847112437, 3.847869165226948] run completed | 160 obs in 7 seconds. | NSE = 0.850
+[050] | [268.6841117373119, 0.22877214069685675] run completed | 160 obs in 7 seconds. | NSE = 0.876
+[051] | [123.94178221021083, 0.9710228429397403] run completed | 160 obs in 7 seconds. | NSE = 0.824
+
+=== GP optimisation stage 1 ===
+[052] | [280.6376673717324, 0.007073332537657531] run completed | 160 obs in 7 seconds. | NSE = 0.873
+[053] | [262.5525911501475, 1.4399058707526688] run completed | 160 obs in 7 seconds. | NSE = 0.874
+[054] | [263.86327614347783, 1.4856296946786645] run completed | 160 obs in 7 seconds. | NSE = 0.874
+[055] | [269.1774273465419, 0.002955725609623761] run completed | 160 obs in 7 seconds. | NSE = 0.876
+[056] | [290.25096276245006, 0.015147546073122634] run completed | 160 obs in 7 seconds. | NSE = 0.872
+[057] | [263.8136103294053, 1.3868050244112249] run completed | 160 obs in 8 seconds. | NSE = 0.874
+[058] | [248.11266174811354, 0.019158381410022577] run completed | 160 obs in 7 seconds. | NSE = 0.873
+[059] | [261.8071579464503, 1.3868091983832418] run completed | 160 obs in 7 seconds. | NSE = 0.872
+[060] | [296.0950925524611, 0.013568140488809947] run completed | 160 obs in 8 seconds. | NSE = 0.872
+[061] | [243.82364089498162, 2.323751140937279] run completed | 160 obs in 7 seconds. | NSE = 0.871
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+PBA_HatTrick - best loss: -0.8764
+TtTerminalNode: 268.6841
+Cold_X2: 0.2288
+Best iteration: 50, NSE = 0.876
+***,PBA_HatTrick,[Phenology].Emerging.Target.ShootLag.FixedValue = 81
+***,PBA_HatTrick,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+***,PBA_HatTrick,"[Phenology].Juvenile.Target.XYPairs.X = 0, 40"
+***,PBA_HatTrick,"[Phenology].Juvenile.Target.XYPairs.Y = 551, 315"
+***,PBA_HatTrick,"[Phenology].Inductive.Target.XYPairs.X = 15, 18"
+***,PBA_HatTrick,"[Phenology].Inductive.Target.XYPairs.Y = 120, 0"
+***,PBA_HatTrick,[Phenology].TtFlowerDevelopment.FixedValue = 140
+***,PBA_HatTrick,"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.9, 1.1"
+***,PBA_HatTrick,"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"
+***,PBA_HatTrick,[Phenology].TtPodDevelopment.FixedValue = 130
+***,PBA_HatTrick,"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.917, 0.924"
+***,PBA_HatTrick,"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"
+***,PBA_HatTrick,[Phenology].TtTerminalNode.FixedValue = 269
+***,PBA_HatTrick,[Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[2] = 0.2
+***,PBA_HatTrick,[Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[3] = 1.2
+=== Initial design: expert + random ===
+[001] | [340.0, 2] run completed | 160 obs in 7 seconds. | NSE = 0.850
+[002] | [199.816047538945, 8.726261649881028] run completed | 160 obs in 7 seconds. | NSE = 0.703
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[003] | [430.28572256396654, 6.976195410250033] run completed | 155 obs in 8 seconds. | NSE = 0.801
+[004] | [342.7975767245621, 8.455490474077704] run completed | 160 obs in 7 seconds. | NSE = 0.721
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[005] | [289.46339367881467, 8.053446153848842] run completed | 155 obs in 7 seconds. | NSE = 0.727
+[006] | [112.40745617697462, 5.3810998092997675] run completed | 160 obs in 7 seconds. | NSE = 0.734
+[007] | [112.39780813448107, 8.296868115208053] run completed | 160 obs in 7 seconds. | NSE = 0.667
+[008] | [73.23344486727979, 0.7964325184672756] run completed | 160 obs in 7 seconds. | NSE = 0.713
+[009] | [396.47045830997416, 1.7638457617723073] run completed | 160 obs in 7 seconds. | NSE = 0.824
+[010] | [290.44600469728357, 0.40704560019484265] run completed | 160 obs in 7 seconds. | NSE = 0.855
+[011] | [333.2290311184182, 2.9279729768693796] run completed | 160 obs in 7 seconds. | NSE = 0.842
+[012] | [58.23379771832098, 3.498095607205339] run completed | 160 obs in 7 seconds. | NSE = 0.685
+[013] | [437.9639408647978, 2.4421412859650635] run completed | 160 obs in 7 seconds. | NSE = 0.798
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[014] | [382.9770563201688, 7.458637582367366] run completed | 155 obs in 7 seconds. | NSE = 0.729
+[015] | [134.93564427131048, 3.210779940242304] run completed | 160 obs in 7 seconds. | NSE = 0.776
+[016] | [122.72998688284027, 2.5284105871864275] run completed | 160 obs in 7 seconds. | NSE = 0.765
+[017] | [123.36180394137354, 4.884264748424237] run completed | 160 obs in 7 seconds. | NSE = 0.750
+[018] | [171.6968971838151, 1.268318024772864] run completed | 160 obs in 7 seconds. | NSE = 0.813
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[019] | [259.9025726528952, 7.219772826786359] run completed | 155 obs in 7 seconds. | NSE = 0.750
+[020] | [222.77800745684635, 0.6709557931179375] run completed | 160 obs in 7 seconds. | NSE = 0.836
+[021] | [166.4916560792168, 8.881982429404658] run completed | 160 obs in 7 seconds. | NSE = 0.687
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[022] | [294.7411578889518, 6.950202923669918] run completed | 155 obs in 7 seconds. | NSE = 0.820
+[023] | [105.79754426081675, 1.788441133807552] run completed | 160 obs in 7 seconds. | NSE = 0.746
+[024] | [166.85785941408727, 0.0496990541124216] run completed | 160 obs in 7 seconds. | NSE = 0.806
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[025] | [196.54473731747672, 7.339152856093509] run completed | 155 obs in 7 seconds. | NSE = 0.735
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[026] | [232.4279936868144, 6.361716094628555] run completed | 155 obs in 7 seconds. | NSE = 0.802
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[027] | [364.07038455720556, 6.561064512368887] run completed | 155 obs in 8 seconds. | NSE = 0.822
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[028] | [129.8695128633439, 6.941433120173514] run completed | 155 obs in 8 seconds. | NSE = 0.719
+[029] | [255.69377536544468, 0.6664018656068134] run completed | 160 obs in 7 seconds. | NSE = 0.850
+[030] | [286.96582754481705, 3.226191556898454] run completed | 160 obs in 7 seconds. | NSE = 0.847
+[031] | [68.58016508799909, 1.0428215357261676] run completed | 160 obs in 8 seconds. | NSE = 0.706
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[032] | [293.01794076057536, 7.767930832880344] run completed | 155 obs in 7 seconds. | NSE = 0.740
+[033] | [118.20964947491662, 5.609683141448023] run completed | 160 obs in 7 seconds. | NSE = 0.739
+[034] | [76.02063719411181, 2.978082223673843] run completed | 160 obs in 7 seconds. | NSE = 0.712
+[035] | [429.5542149013334, 0.5720251525742128] run completed | 160 obs in 7 seconds. | NSE = 0.801
+[036] | [436.25281322982386, 2.7988408954409603] run completed | 160 obs in 7 seconds. | NSE = 0.793
+[037] | [373.35893924658455, 2.926649898240724] run completed | 160 obs in 7 seconds. | NSE = 0.831
+[038] | [171.8455076693483, 6.566455605042577] run completed | 160 obs in 7 seconds. | NSE = 0.770
+[039] | [89.06884560255355, 5.7380172421969196] run completed | 160 obs in 7 seconds. | NSE = 0.703
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[040] | [323.6932106048628, 7.984914683186941] run completed | 155 obs in 7 seconds. | NSE = 0.735
+[041] | [226.06099749584055, 4.249934326457545] run completed | 160 obs in 7 seconds. | NSE = 0.820
+[042] | [98.81529393791155, 1.0763482134447155] run completed | 160 obs in 8 seconds. | NSE = 0.741
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[043] | [248.0707640445081, 6.419203085006956] run completed | 155 obs in 7 seconds. | NSE = 0.810
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[044] | [63.75540844608736, 6.847065437552079] run completed | 155 obs in 7 seconds. | NSE = 0.662
+[045] | [413.7281608315129, 5.051494778125467] run completed | 160 obs in 7 seconds. | NSE = 0.814
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[046] | [153.51199264000678, 6.938704619591051] run completed | 155 obs in 7 seconds. | NSE = 0.732
+[047] | [315.00891374159283, 4.444160367279518] run completed | 160 obs in 7 seconds. | NSE = 0.838
+[048] | [174.6844304357644, 4.704595464437947] run completed | 160 obs in 7 seconds. | NSE = 0.795
+[049] | [258.02720847112437, 3.847869165226948] run completed | 160 obs in 8 seconds. | NSE = 0.835
+[050] | [268.6841117373119, 0.22877214069685675] run completed | 160 obs in 7 seconds. | NSE = 0.853
+[051] | [123.94178221021083, 0.9710228429397403] run completed | 160 obs in 7 seconds. | NSE = 0.767
+
+=== GP optimisation stage 1 ===
+[052] | [311.2702462407848, 5.933952812789073] run completed | 160 obs in 7 seconds. | NSE = 0.826
+[053] | [286.20698045882716, 1.5653031439269367] run completed | 160 obs in 7 seconds. | NSE = 0.856
+[054] | [286.22694184677823, 1.5673062248949934] run completed | 160 obs in 7 seconds. | NSE = 0.856
+[055] | [307.725382515481, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.855
+[056] | [294.9852039912556, 1.2613696217520713] run completed | 160 obs in 7 seconds. | NSE = 0.853
+[057] | [305.37062550429596, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.855
+[058] | [242.5372850172062, 2.3133495468408656] run completed | 160 obs in 7 seconds. | NSE = 0.843
+----------------------------------------------
+ERROR in file: /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+Simulation name: 2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed
+Models.Core.SimulationException
+ ---> System.Exception: .2024_Vic_Kalkee_Chickpea_DetailedTOSTOS2VarietyPBA_StrikerWaterTrtRainFed.Field.Chickpea.Grain.Carbon.Demand.Metabolic.Metabolic Must be named Metabolic or Structural to represent the pool it is parameterising and be placed on a NutrientDemand Object which is on Carbon or Nitrogen OrganNutrienDeltaObject
+   at Models.PMF.DeficitDemandFunction.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Functions/DeficitDemandFunction.cs:line 152
+   at Models.Functions.PhaseLookupValue.Value(Int32 arrayIndex) in /home/uqpdevo1/src/ApsimXNaPA/Models/Functions/PhaseLookupValue.cs:line 60
+   at Models.PMF.OrganNutrientDelta.ThrowIfNegative(IFunction function) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 120
+   at Models.PMF.OrganNutrientDelta.SetSuppliesAndDemands() in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Structures/OrganNutrientDelta.cs:line 155
+   at Models.PMF.Organ.OnDoPotentialPlantGrowth(Object sender, EventArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/PMF/BiomassArbitration/Organ.cs:line 484
+   at Models.Clock.OnDoCommence(Object _, CommenceArgs e) in /home/uqpdevo1/src/ApsimXNaPA/Models/Clock.cs:line 344
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 244
+   --- End of inner exception stack trace ---
+   at Models.Core.Simulation.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Simulation.cs:line 253
+   at Models.Core.Run.SimulationDescription.Run(CancellationTokenSource cancelToken) in /home/uqpdevo1/src/ApsimXNaPA/Models/Core/Run/SimulationDescription.cs:line 135
+   at APSIM.Shared.JobRunning.JobRunner.Run(IRunnable job) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 229
+   at APSIM.Shared.JobRunning.JobRunner.RunActualJob(IRunnable job, IJobManager jobManager) in /home/uqpdevo1/src/ApsimXNaPA/APSIM.Shared/JobRunning/JobRunner.cs:line 192
+
+[059] | [450.0, 6.025361216638309] run completed | 155 obs in 7 seconds. | NSE = 0.794
+[060] | [304.2514161270321, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.855
+[061] | [294.75438822481726, 2.249240248491027] run completed | 160 obs in 7 seconds. | NSE = 0.853
+
+=== GP optimisation stage 2 ===
+[062] | [347.8221585520097, 0.663560540645445] run completed | 160 obs in 7 seconds. | NSE = 0.844
+[063] | [359.51069990811084, 4.049883610372089] run completed | 160 obs in 7 seconds. | NSE = 0.832
+[064] | [365.120597961373, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.839
+[065] | [247.12211804658298, 1.5323371304195406] run completed | 160 obs in 7 seconds. | NSE = 0.848
+[066] | [450.0, 9.0] run completed | 160 obs in 7 seconds. | NSE = 0.726
+[067] | [367.520317297309, 5.431991585410015] run completed | 160 obs in 7 seconds. | NSE = 0.827
+[068] | [215.42271536283107, 3.1344683146339034] run completed | 160 obs in 7 seconds. | NSE = 0.828
+[069] | [234.37379248399986, 0.0] run completed | 160 obs in 7 seconds. | NSE = 0.842
+[070] | [312.49378307661476, 3.7338100810666823] run completed | 160 obs in 7 seconds. | NSE = 0.842
+[071] | [255.95363884097694, 5.244302999622741] run completed | 160 obs in 7 seconds. | NSE = 0.828
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+PBA_Striker - best loss: -0.8560
+TtTerminalNode: 286.2269
+Cold_X2: 1.5673
+Best iteration: 54, NSE = 0.856
+***,PBA_Striker,[Phenology].Emerging.Target.ShootLag.FixedValue = 81
+***,PBA_Striker,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+***,PBA_Striker,"[Phenology].Juvenile.Target.XYPairs.X = 0, 40"
+***,PBA_Striker,"[Phenology].Juvenile.Target.XYPairs.Y = 415, 219"
+***,PBA_Striker,"[Phenology].Inductive.Target.XYPairs.X = 15, 18"
+***,PBA_Striker,"[Phenology].Inductive.Target.XYPairs.Y = 120, 15"
+***,PBA_Striker,[Phenology].TtFlowerDevelopment.FixedValue = 140
+***,PBA_Striker,"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.9, 1.1"
+***,PBA_Striker,"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"
+***,PBA_Striker,[Phenology].TtPodDevelopment.FixedValue = 212
+***,PBA_Striker,"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 1.5202, 1.5202"
+***,PBA_Striker,"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"
+***,PBA_Striker,[Phenology].TtTerminalNode.FixedValue = 286
+***,PBA_Striker,[Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[2] = 1.6
+***,PBA_Striker,[Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[3] = 2.6

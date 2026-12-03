@@ -1,0 +1,127 @@
+=== Initial design: expert + random ===
+[001] | [150, 2.2] run completed | 644 obs in 16 seconds. | NSE = -1.000
+[002] | [112.36203565420877, 7.290071680409874] run completed | 644 obs in 18 seconds. | NSE = -1.000
+[003] | [285.2142919229749, 7.71270346685946] run completed | 644 obs in 19 seconds. | NSE = -1.000
+[004] | [219.59818254342156, 0.7404465173409037] run completed | 644 obs in 18 seconds. | NSE = -1.000
+[005] | [179.597545259111, 3.5846572854427268] run completed | 644 obs in 19 seconds. | NSE = -1.000
+[006] | [46.805592132730965, 1.1586905952512974] run completed | 644 obs in 19 seconds. | NSE = 0.271
+[007] | [46.7983561008608, 8.631034258755937] run completed | 644 obs in 19 seconds. | NSE = -1.000
+[008] | [17.425083650459843, 6.23298126827558] run completed | 644 obs in 19 seconds. | NSE = -1.000
+[009] | [259.8528437324806, 3.3089802485264923] run completed | 644 obs in 20 seconds. | NSE = -1.000
+[010] | [180.33450352296268, 0.6355835028602365] run completed | 644 obs in 21 seconds. | NSE = -1.000
+[011] | [212.4217733388137, 3.1098232171566225] run completed | 644 obs in 21 seconds. | NSE = -1.000
+[012] | [6.175348288740735, 3.251833220267471] run completed | 644 obs in 21 seconds. | NSE = -0.967
+[013] | [290.9729556485984, 7.296061783380642] run completed | 644 obs in 22 seconds. | NSE = -1.000
+[014] | [249.7327922401266, 6.375574713552132] run completed | 644 obs in 22 seconds. | NSE = -1.000
+[015] | [63.70173320348286, 8.872127425763267] run completed | 644 obs in 22 seconds. | NSE = -1.000
+[016] | [54.547490162130195, 4.722149251619494] run completed | 644 obs in 22 seconds. | NSE = -1.000
+[017] | [55.02135295603016, 1.1959424593830172] run completed | 644 obs in 23 seconds. | NSE = 0.187
+[018] | [91.27267288786133, 7.132447872229951] run completed | 644 obs in 20 seconds. | NSE = -1.000
+[019] | [157.42692948967138, 7.607850486168976] run completed | 644 obs in 26 seconds. | NSE = -1.000
+[020] | [129.58350559263476, 5.6127719756949634] run completed | 644 obs in 20 seconds. | NSE = -1.000
+[021] | [87.3687420594126, 7.709671799545612] run completed | 644 obs in 26 seconds. | NSE = -1.000
+[022] | [183.55586841671388, 4.937955963643908] run completed | 644 obs in 19 seconds. | NSE = -1.000
+[023] | [41.848158195612555, 5.227328293819942] run completed | 644 obs in 26 seconds. | NSE = -1.000
+[024] | [87.64339456056547, 4.275410183585498] run completed | 644 obs in 20 seconds. | NSE = -1.000
+[025] | [109.90855298810753, 0.25419126744095194] run completed | 644 obs in 25 seconds. | NSE = -0.133
+[026] | [136.8209952651108, 1.0789142699330447] run completed | 644 obs in 23 seconds. | NSE = -1.000
+[027] | [235.55278841790414, 0.31429185686734257] run completed | 644 obs in 25 seconds. | NSE = -1.000
+[028] | [59.902134647507935, 6.364104112637805] run completed | 644 obs in 26 seconds. | NSE = -1.000
+[029] | [154.2703315240835, 3.1435598107632674] run completed | 644 obs in 23 seconds. | NSE = -1.000
+[030] | [177.72437065861277, 5.085706911647029] run completed | 644 obs in 27 seconds. | NSE = -1.000
+[031] | [13.935123815999319, 9.075664739260933] run completed | 644 obs in 24 seconds. | NSE = -1.000
+[032] | [182.26345557043155, 2.49292229148875] run completed | 644 obs in 27 seconds. | NSE = -1.000
+[033] | [51.157237106187466, 4.103829230356299] run completed | 644 obs in 23 seconds. | NSE = -1.000
+[034] | [19.51547789558386, 7.5555113854304885] run completed | 644 obs in 30 seconds. | NSE = -1.000
+[035] | [284.665661176, 2.287981654916225] run completed | 644 obs in 21 seconds. | NSE = -1.000
+[036] | [289.6896099223679, 0.76979909828793] run completed | 644 obs in 30 seconds. | NSE = -1.000
+[037] | [242.51920443493842, 2.897514529137681] run completed | 644 obs in 20 seconds. | NSE = -1.000
+[038] | [91.38413075201122, 1.6122128725400444] run completed | 644 obs in 27 seconds. | NSE = -0.992
+[039] | [29.30163420191517, 9.296976523425734] run completed | 644 obs in 24 seconds. | NSE = -1.000
+[040] | [205.2699079536471, 8.081203795644171] run completed | 644 obs in 30 seconds. | NSE = -1.000
+[041] | [132.04574812188042, 6.334037565104236] run completed | 644 obs in 26 seconds. | NSE = -1.000
+[042] | [36.611470453433654, 8.71460590187718] run completed | 644 obs in 25 seconds. | NSE = -1.000
+[043] | [148.55307303338108, 8.036720768991147] run completed | 644 obs in 24 seconds. | NSE = -1.000
+[044] | [10.31655633456552, 1.8657005888603586] run completed | 644 obs in 23 seconds. | NSE = 0.220
+[045] | [272.7961206236347, 8.92558998489978] run completed | 644 obs in 28 seconds. | NSE = -1.000
+[046] | [77.63399448000509, 5.393422419156508] run completed | 644 obs in 24 seconds. | NSE = -1.000
+[047] | [198.7566853061946, 8.074401551640628] run completed | 644 obs in 28 seconds. | NSE = -1.000
+[048] | [93.5133228268233, 8.960912999234935] run completed | 644 obs in 23 seconds. | NSE = -1.000
+[049] | [156.02040635334328, 3.180034749718639] run completed | 644 obs in 24 seconds. | NSE = -1.000
+[050] | [164.0130838029839, 1.1005192452767678] run completed | 644 obs in 25 seconds. | NSE = -1.000
+[051] | [55.45633665765812, 2.2793516254194173] run completed | 644 obs in 24 seconds. | NSE = -0.982
+[052] | [290.87538832936764, 4.271077886262564] run completed | 644 obs in 23 seconds. | NSE = -1.000
+[053] | [232.53984700833442, 8.180147659224934] run completed | 644 obs in 25 seconds. | NSE = -1.000
+[054] | [281.8496824692568, 8.607305832563437] run completed | 644 obs in 29 seconds. | NSE = -1.000
+[055] | [268.4482051282947, 0.06952130531190705] run completed | 644 obs in 22 seconds. | NSE = -1.000
+[056] | [179.36999364332559, 5.107473025775659] run completed | 644 obs in 29 seconds. | NSE = -1.000
+[057] | [276.56227050693514, 4.174110031487791] run completed | 644 obs in 30 seconds. | NSE = -1.000
+[058] | [26.547750615575854, 2.221078104707303] run completed | 644 obs in 28 seconds. | NSE = -0.409
+[059] | [58.79485872574357, 1.1986536733368283] run completed | 644 obs in 26 seconds. | NSE = 0.145
+[060] | [13.568186673161422, 3.37615171403628] run completed | 644 obs in 31 seconds. | NSE = -0.997
+[061] | [97.59909922897931, 9.429097039125194] run completed | 644 obs in 28 seconds. | NSE = -1.000
+[062] | [116.60318690684464, 3.2320293202075527] run completed | 644 obs in 21 seconds. | NSE = -1.000
+[063] | [81.4047095321688, 5.187906217433662] run completed | 644 obs in 25 seconds. | NSE = -1.000
+[064] | [248.62125274557886, 7.03018958895178] run completed | 644 obs in 21 seconds. | NSE = -1.000
+[065] | [107.0259980080768, 3.6362960237929403] run completed | 644 obs in 26 seconds. | NSE = -1.000
+[066] | [84.28035290621425, 9.717820827209609] run completed | 644 obs in 22 seconds. | NSE = -1.000
+[067] | [162.80882494747456, 9.624472949421115] run completed | 644 obs in 29 seconds. | NSE = -1.000
+[068] | [42.277267492428805, 2.517822958253642] run completed | 644 obs in 20 seconds. | NSE = -0.976
+[069] | [240.65909422621198, 4.972485058923856] run completed | 644 obs in 27 seconds. | NSE = -1.000
+[070] | [22.36519310393125, 3.0087830981676973] run completed | 644 obs in 24 seconds. | NSE = -0.986
+[071] | [296.0660809801553, 2.8484049437746766] run completed | 644 obs in 24 seconds. | NSE = -1.000
+[072] | [231.67343078899728, 0.368869473545328] run completed | 644 obs in 23 seconds. | NSE = -1.000
+[073] | [59.61470446025174, 6.095643339798969] run completed | 644 obs in 26 seconds. | NSE = -1.000
+[074] | [1.65663513708072, 5.026790232288616] run completed | 644 obs in 22 seconds. | NSE = -1.000
+[075] | [244.6384285364503, 0.5147875124998936] run completed | 644 obs in 26 seconds. | NSE = -1.000
+[076] | [212.05720315428516, 2.786464642366115] run completed | 644 obs in 23 seconds. | NSE = -1.000
+
+=== GP optimisation stage 1 ===
+[077] | [0.0, 1.3609105170931812] run completed | 644 obs in 25 seconds. | NSE = -0.190
+[078] | [53.17952261219351, 0.7939768622579322] run completed | 644 obs in 23 seconds. | NSE = 0.328
+[079] | [62.77056444359757, 0.45916466210731455] run completed | 644 obs in 23 seconds. | NSE = 0.308
+[080] | [63.076865907231145, 0.66757868042594] run completed | 644 obs in 23 seconds. | NSE = 0.339
+[081] | [57.830968487300034, 0.6388968582459255] run completed | 644 obs in 22 seconds. | NSE = 0.347
+[082] | [26.003388312122514, 1.5604556114310406] run completed | 644 obs in 24 seconds. | NSE = 0.240
+[083] | [45.56925795948724, 0.0] run completed | 644 obs in 22 seconds. | NSE = -0.695
+[084] | [67.81444567722366, 0.5545420410541614] run completed | 644 obs in 23 seconds. | NSE = 0.333
+[085] | [60.97832911923874, 0.5917338740163467] run completed | 644 obs in 24 seconds. | NSE = 0.336
+[086] | [41.01531327517719, 0.8743666728015321] run completed | 644 obs in 22 seconds. | NSE = 0.261
+
+=== GP optimisation stage 2 ===
+[087] | [76.52607486964897, 0.4284782228469025] run completed | 644 obs in 26 seconds. | NSE = 0.326
+[088] | [78.27342567382752, 0.5410068251630071] run completed | 644 obs in 23 seconds. | NSE = 0.278
+[089] | [80.69509339365987, 0.24950457654326375] run completed | 644 obs in 23 seconds. | NSE = 0.356
+[090] | [85.953022718067, 0.06891793955730376] run completed | 644 obs in 28 seconds. | NSE = 0.352
+[091] | [84.82977567453709, 0.17436827234685884] run completed | 644 obs in 23 seconds. | NSE = 0.347
+[092] | [80.72823417094358, 0.13649254208850234] run completed | 644 obs in 24 seconds. | NSE = 0.363
+[093] | [83.06107010486957, 0.0] run completed | 644 obs in 21 seconds. | NSE = 0.341
+[094] | [300.0, 10.0] run completed | 644 obs in 27 seconds. | NSE = -1.000
+[095] | [78.49885970825243, 0.18826887251431934] run completed | 644 obs in 24 seconds. | NSE = 0.335
+[096] | [89.66013232150509, 0.0] run completed | 644 obs in 22 seconds. | NSE = 0.351
+
+=== GP optimisation stage 3 ===
+[097] | [230.79135764271288, 9.99811927109941] run completed | 644 obs in 29 seconds. | NSE = -1.000
+[098] | [85.59693697571171, 0.1086697724180021] run completed | 644 obs in 23 seconds. | NSE = 0.351
+[099] | [29.709329060070118, 1.2116647874049538] run completed | 644 obs in 30 seconds. | NSE = 0.281
+[100] | [0.19500312138471776, 1.9781045976561167] run completed | 644 obs in 30 seconds. | NSE = 0.213
+[101] | [299.698009480075, 5.702216406382027] run completed | 644 obs in 24 seconds. | NSE = -1.000
+[102] | [59.89181770648241, 0.7717617129667455] run completed | 644 obs in 23 seconds. | NSE = 0.350
+[103] | [90.04329375025583, 0.0] run completed | 644 obs in 25 seconds. | NSE = 0.339
+[104] | [4.4858388285428, 9.983126692135952] run completed | 644 obs in 24 seconds. | NSE = -1.000
+[105] | [83.8578673992158, 0.1071160505234814] run completed | 644 obs in 24 seconds. | NSE = 0.341
+[106] | [75.1923020245723, 0.3185203189817288] run completed | 644 obs in 24 seconds. | NSE = 0.345
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+['PBA_Drummond', 'CBA_Captain', 'PBA_HatTrick', 'PBA_Striker'] - best loss: -0.3634
+Best iteration: 92, NSE = 0.363
+***,Cultivar,Command
+***,PBA_Drummond,[Phenology].Emerging.Target.ShootLag.FixedValue = 80.7282
+***,CBA_Captain,[Phenology].Emerging.Target.ShootLag.FixedValue = 80.7282
+***,PBA_HatTrick,[Phenology].Emerging.Target.ShootLag.FixedValue = 80.7282
+***,PBA_Striker,[Phenology].Emerging.Target.ShootLag.FixedValue = 80.7282
+***,PBA_Drummond,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.1365
+***,CBA_Captain,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.1365
+***,PBA_HatTrick,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.1365
+***,PBA_Striker,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.1365

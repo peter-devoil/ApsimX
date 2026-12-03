@@ -1,0 +1,79 @@
+***,Cultivar,Command
+[{'dir': '/home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea', 'name': 'NaPA'}]
+=== Initial design: expert + random ===
+
+=== GP optimisation stage 1 ===
+
+=== GP optimisation stage 2 ===
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+CBA_Captain - best loss: -0.8728
+Juv_Y1: 495.1263
+Juv_dY2: -218.6837
+Ind_Y2: 108.7186
+Best iteration: 115, NSE = 0.873
+***,CBA_Captain,[Phenology].Emerging.Target.ShootLag.FixedValue = 81
+***,CBA_Captain,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+***,CBA_Captain,"[Phenology].Juvenile.Target.XYPairs.X = 0, 40"
+***,CBA_Captain,"[Phenology].Juvenile.Target.XYPairs.Y = 495, 276"
+***,CBA_Captain,"[Phenology].Inductive.Target.XYPairs.X = 15, 18"
+***,CBA_Captain,"[Phenology].Inductive.Target.XYPairs.Y = 120, 109"
+[{'dir': '/home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea', 'name': 'NaPA'}]
+=== Initial design: expert + random ===
+
+=== GP optimisation stage 1 ===
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+PBA_Drummond - best loss: -0.8495
+Juv_Y1: 601.4373
+Juv_dY2: -300.0000
+Ind_Y2: 0.0000
+Best iteration: 102, NSE = 0.849
+***,PBA_Drummond,[Phenology].Emerging.Target.ShootLag.FixedValue = 81
+***,PBA_Drummond,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+***,PBA_Drummond,"[Phenology].Juvenile.Target.XYPairs.X = 0, 40"
+***,PBA_Drummond,"[Phenology].Juvenile.Target.XYPairs.Y = 601, 301"
+***,PBA_Drummond,"[Phenology].Inductive.Target.XYPairs.X = 15, 18"
+***,PBA_Drummond,"[Phenology].Inductive.Target.XYPairs.Y = 120, 0"
+[{'dir': '/home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea', 'name': 'NaPA'}]
+=== Initial design: expert + random ===
+
+=== GP optimisation stage 1 ===
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+PBA_HatTrick - best loss: -0.8652
+Juv_Y1: 550.6828
+Juv_dY2: -236.1112
+Ind_Y2: 0.0000
+Best iteration: 105, NSE = 0.865
+***,PBA_HatTrick,[Phenology].Emerging.Target.ShootLag.FixedValue = 81
+***,PBA_HatTrick,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+***,PBA_HatTrick,"[Phenology].Juvenile.Target.XYPairs.X = 0, 40"
+***,PBA_HatTrick,"[Phenology].Juvenile.Target.XYPairs.Y = 551, 315"
+***,PBA_HatTrick,"[Phenology].Inductive.Target.XYPairs.X = 15, 18"
+***,PBA_HatTrick,"[Phenology].Inductive.Target.XYPairs.Y = 120, 0"
+[{'dir': '/home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea', 'name': 'NaPA'}]
+=== Initial design: expert + random ===
+
+=== GP optimisation stage 1 ===
+
+=== GP optimisation stage 2 ===
+
+=== GP optimisation stage 3 ===
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+PBA_Striker - best loss: -0.8476
+Juv_Y1: 415.2203
+Juv_dY2: -195.9618
+Ind_Y2: 15.1187
+Best iteration: 117, NSE = 0.848
+***,PBA_Striker,[Phenology].Emerging.Target.ShootLag.FixedValue = 81
+***,PBA_Striker,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+***,PBA_Striker,"[Phenology].Juvenile.Target.XYPairs.X = 0, 40"
+***,PBA_Striker,"[Phenology].Juvenile.Target.XYPairs.Y = 415, 219"
+***,PBA_Striker,"[Phenology].Inductive.Target.XYPairs.X = 15, 18"
+***,PBA_Striker,"[Phenology].Inductive.Target.XYPairs.Y = 120, 15"

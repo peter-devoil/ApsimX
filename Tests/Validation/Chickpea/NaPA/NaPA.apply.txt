@@ -1,0 +1,26 @@
+load /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
+[DataStore].ObsPred.PredictedTableName = DailyReport
+[DataStore].ObsPred.FieldName2UsedForMatch = Clock.Today
+add [PBA_HatTrick] to Replacements.Cultivars
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Emerging.Target.ShootLag.FixedValue = 81
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Juvenile.Target.XYPairs.X = 0, 40
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Juvenile.Target.XYPairs.Y = 551, 315
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Inductive.Target.XYPairs.X = 15, 18
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].Inductive.Target.XYPairs.Y = 120, 0
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].TtFlowerDevelopment.FixedValue = 140
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.9, 1.1
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].TtPodDevelopment.FixedValue = 130
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = 0.917, 0.924
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].TtTerminalNode.FixedValue = 269
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[2] = 0.2
+[Replacements].Cultivars.PBA_HatTrick.Command += [Phenology].FirstGrainsFilling.CalculateTarget.StressTruncation.ColdStress.XYPairs.X[3] = 1.2
+[Replacements].Cultivars.PBA_HatTrick.Command += [Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.249292229148875, 0.25848928076550465
+[Replacements].Cultivars.PBA_HatTrick.Command += [Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.15599452033620267, 1
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.5, 0.9989093950360488
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.5, 0.9995040260278585
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.25, 0.9981392886822049
+[Replacements].Cultivars.PBA_HatTrick.Command += [Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.25, 0.8666601062462629
+run
