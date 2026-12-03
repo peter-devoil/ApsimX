@@ -1,6 +1,7 @@
 {
   "$type": "Models.Core.Simulations, Models",
-  "Version": 220,
+  "ExplorerWidth": 0,
+  "Version": 222,
   "Name": "Simulations",
   "ResourceName": null,
   "Children": [
