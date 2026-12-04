@@ -1,7 +1,6 @@
 {
   "$type": "Models.Core.Simulations, Models",
-  "ExplorerWidth": 0,
-  "Version": 224,
+  "Version": 222,
   "Name": "Simulations",
   "ResourceName": null,
   "Children": [
@@ -362,7 +361,7 @@
             {
               "$type": "Models.Functions.MovingAverageFunction, Models",
               "NumberOfDays": 15,
-              "StageToStartMovingAverage": "Sowing",
+              "StageToStartMovingAverage": "Emergence",
               "Name": "RunningMeanMinTemp",
               "ResourceName": null,
               "Children": [
@@ -528,7 +527,7 @@
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
               "Start": "FloralInitiation",
-              "End": "FirstBudsVisiable",
+              "End": "FirstBudsVisible",
               "IsEmerged": true,
               "Name": "Inductive",
               "ResourceName": null,
@@ -582,7 +581,7 @@
             },
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
-              "Start": "FirstBudsVisiable",
+              "Start": "FirstBudsVisible",
               "End": "FirstFlowersSet",
               "IsEmerged": true,
               "Name": "FirstFlowersDeveloping",
@@ -603,54 +602,55 @@
                       "ReadOnly": false
                     },
                     {
-                      "$type": "Models.Functions.LessThanFunction, Models",
-                      "Name": "LessThanFunction",
+                      "$type": "Models.Functions.LinearInterpolationFunction, Models",
+                      "Name": "DelayWhenWet",
                       "ResourceName": null,
                       "Children": [
                         {
-                          "$type": "Models.Memo, Models",
-                          "Text": "If DeltaPp is less than PpDeltaFlowerThreshold return 0 else return 1\nI.e only accumulate Tt when Photoperiod is increasing and above a sensitivity threshold",
-                          "Name": "Memo",
+                          "$type": "Models.Functions.XYPairs, Models",
+                          "X": [
+                            0.9,
+                            1.1
+                          ],
+                          "Y": [
+                            1.0,
+                            1.0
+                          ],
+                          "Name": "XYPairs",
                           "ResourceName": null,
                           "Children": [],
                           "Enabled": true,
                           "ReadOnly": false
                         },
                         {
-                          "$type": "Models.Functions.VariableReference, Models",
-                          "VariableName": "[Phenology].PhotoperiodDelta",
-                          "Name": "DeltaPp",
+                          "$type": "Models.Functions.MovingAverageFunction, Models",
+                          "NumberOfDays": 3,
+                          "StageToStartMovingAverage": "Emergence",
+                          "Name": "XValue",
                           "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.VariableReference, Models",
-                          "VariableName": "[Phenology].PpDeltaFlowerThreshold",
-                          "Name": "PpDeltaFlowerThreshold",
-                          "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.Constant, Models",
-                          "FixedValue": 0.0,
-                          "Units": "",
-                          "Name": "True",
-                          "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.Constant, Models",
-                          "FixedValue": 1.0,
-                          "Units": "",
-                          "Name": "False",
-                          "ResourceName": null,
-                          "Children": [],
+                          "Children": [
+                            {
+                              "$type": "Models.Functions.SoilVarAggregateToDepthFunction, Models",
+                              "TopDepth": 0.0,
+                              "BottomDepth": 200.0,
+                              "aggregationMethod": 0,
+                              "Name": "SoilVarAggregateToDepthFunction",
+                              "ResourceName": null,
+                              "Children": [
+                                {
+                                  "$type": "Models.Functions.SoilWaterScale, Models",
+                                  "LLModel": 1,
+                                  "Name": "SoilWaterScale",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                }
+                              ],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            }
+                          ],
                           "Enabled": true,
                           "ReadOnly": false
                         }
@@ -678,17 +678,83 @@
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
               "Start": "FirstFlowersSet",
-              "End": "FirstPodsVisiable",
+              "End": "FirstPodsVisible",
               "IsEmerged": true,
               "Name": "FirstPodsDeveloping",
               "ResourceName": null,
               "Children": [
                 {
-                  "$type": "Models.Functions.VariableReference, Models",
-                  "VariableName": "[Phenology].ThermalTime",
+                  "$type": "Models.Functions.MultiplyFunction, Models",
                   "Name": "Progression",
                   "ResourceName": null,
-                  "Children": [],
+                  "Children": [
+                    {
+                      "$type": "Models.Functions.VariableReference, Models",
+                      "VariableName": "[Phenology].ThermalTime",
+                      "Name": "ThermalTime",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Functions.LinearInterpolationFunction, Models",
+                      "Name": "DelayWhenWet",
+                      "ResourceName": null,
+                      "Children": [
+                        {
+                          "$type": "Models.Functions.XYPairs, Models",
+                          "X": [
+                            0.9,
+                            1.1
+                          ],
+                          "Y": [
+                            1.0,
+                            1.0
+                          ],
+                          "Name": "XYPairs",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Functions.MovingAverageFunction, Models",
+                          "NumberOfDays": 3,
+                          "StageToStartMovingAverage": "Emergence",
+                          "Name": "XValue",
+                          "ResourceName": null,
+                          "Children": [
+                            {
+                              "$type": "Models.Functions.SoilVarAggregateToDepthFunction, Models",
+                              "TopDepth": 0.0,
+                              "BottomDepth": 200.0,
+                              "aggregationMethod": 0,
+                              "Name": "SoilVarAggregateToDepthFunction",
+                              "ResourceName": null,
+                              "Children": [
+                                {
+                                  "$type": "Models.Functions.SoilWaterScale, Models",
+                                  "LLModel": 1,
+                                  "Name": "SoilWaterScale",
+                                  "ResourceName": null,
+                                  "Children": [],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                }
+                              ],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            }
+                          ],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        }
+                      ],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    }
+                  ],
                   "Enabled": true,
                   "ReadOnly": false
                 },
@@ -707,8 +773,8 @@
             },
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
-              "Start": "FirstPodsVisiable",
-              "End": "FirstGrainsVisiable",
+              "Start": "FirstPodsVisible",
+              "End": "FirstGrainsVisible",
               "IsEmerged": true,
               "Name": "FirstGrainsDeveloping",
               "ResourceName": null,
@@ -738,7 +804,7 @@
             },
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
-              "Start": "FirstGrainsVisiable",
+              "Start": "FirstGrainsVisible",
               "End": "TerminalNode",
               "IsEmerged": true,
               "Name": "FirstGrainsFilling",
@@ -1005,7 +1071,7 @@
             },
             {
               "$type": "Models.Functions.OnEventFunction, Models",
-              "SetEvent": "FirstBudsVisiable",
+              "SetEvent": "FirstBudsVisible",
               "ReSetEvent": "never",
               "Name": "StartBuddingDAS",
               "ResourceName": null,
@@ -1083,7 +1149,7 @@
             },
             {
               "$type": "Models.Functions.OnEventFunction, Models",
-              "SetEvent": "FirstPodsVisiable",
+              "SetEvent": "FirstPodsVisible",
               "ReSetEvent": "never",
               "Name": "StartPoddingDAS",
               "ResourceName": null,
@@ -1226,7 +1292,7 @@
             },
             {
               "$type": "Models.Functions.OnEventFunction, Models",
-              "SetEvent": "FirstBudsVisiable",
+              "SetEvent": "FirstBudsVisible",
               "ReSetEvent": "never",
               "Name": "StartBuddingTt",
               "ResourceName": null,
@@ -1304,7 +1370,7 @@
             },
             {
               "$type": "Models.Functions.OnEventFunction, Models",
-              "SetEvent": "FirstPodsVisiable",
+              "SetEvent": "FirstPodsVisible",
               "ReSetEvent": "never",
               "Name": "StartPoddingTt",
               "ResourceName": null,
@@ -1470,7 +1536,7 @@
             },
             {
               "$type": "Models.Functions.AccumulateFunction, Models",
-              "StartStageName": "FirstGrainsVisiable",
+              "StartStageName": "FirstGrainsVisible",
               "EndStageName": "LastGrainsFilled",
               "ResetStageName": null,
               "FractionRemovedOnCut": 0.0,
@@ -1575,7 +1641,7 @@
                   "Children": [
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisiable",
+                      "Start": "FirstGrainsVisible",
                       "End": "LastGrainsFilled",
                       "Name": "Structural",
                       "ResourceName": null,
@@ -1594,7 +1660,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisiable",
+                      "Start": "FirstGrainsVisible",
                       "End": "LastGrainsFilled",
                       "Name": "Metabolic",
                       "ResourceName": null,
@@ -1613,7 +1679,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisiable",
+                      "Start": "FirstGrainsVisible",
                       "End": "LastGrainsFilled",
                       "Name": "Storage",
                       "ResourceName": null,
@@ -1894,16 +1960,6 @@
               "ReadOnly": false
             },
             {
-              "$type": "Models.Functions.Constant, Models",
-              "FixedValue": 0.1,
-              "Units": "g",
-              "Name": "MaximumGrainSize",
-              "ResourceName": null,
-              "Children": [],
-              "Enabled": true,
-              "ReadOnly": false
-            },
-            {
               "$type": "Models.PMF.OrganNutrientDelta, Models",
               "Supplies": {
                 "$type": "Models.PMF.OrganNutrientSupplies, Models",
@@ -1942,7 +1998,7 @@
                   "Children": [
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisiable",
+                      "Start": "FirstGrainsVisible",
                       "End": "LastGrainsFilled",
                       "Name": "Structural",
                       "ResourceName": null,
@@ -1961,7 +2017,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisiable",
+                      "Start": "FirstGrainsVisible",
                       "End": "LastGrainsFilled",
                       "Name": "Metabolic",
                       "ResourceName": null,
@@ -1980,7 +2036,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisiable",
+                      "Start": "FirstGrainsVisible",
                       "End": "LastGrainsFilled",
                       "Name": "Storage",
                       "ResourceName": null,
@@ -2343,6 +2399,26 @@
               "ReadOnly": false
             },
             {
+              "$type": "Models.Functions.Constant, Models",
+              "FixedValue": 0.17,
+              "Units": "g",
+              "Name": "MaximumGrainSize",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Memo, Models",
+                  "Text": "Regen et al, 2006 Table 5\nhttps://doi.org/10.1071/EA05091\n\n",
+                  "Name": "Source",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
               "$type": "Models.Functions.MultiplyFunction, Models",
               "Name": "PotentialHarvestIndex",
               "ResourceName": null,
@@ -2528,19 +2604,19 @@
             },
             {
               "$type": "Models.Functions.MultiplyFunction, Models",
-              "Name": "TotalCarbonDemand",
+              "Name": "AllometricTotalCarbonDemand",
               "ResourceName": null,
               "Children": [
                 {
                   "$type": "Models.Functions.PhaseLookupValue, Models",
-                  "Start": "FirstGrainsVisiable",
+                  "Start": "FirstGrainsVisible",
                   "End": "LastGrainsFilled",
                   "Name": "TotalDMDemand",
                   "ResourceName": null,
                   "Children": [
                     {
                       "$type": "Models.Functions.DemandFunctions.AllometricDemandFunction, Models",
-                      "Const": 0.55,
+                      "Const": 0.3339,
                       "Power": 1.0,
                       "Name": "AllometricDemand",
                       "ResourceName": null,
@@ -2585,102 +2661,82 @@
               "ReadOnly": false
             },
             {
-              "$type": "Models.Functions.MinimumFunction, Models",
-              "Name": "TotalDMDemand",
+              "$type": "Models.Functions.MultiplyFunction, Models",
+              "Name": "TotalCarbonDemand",
               "ResourceName": null,
               "Children": [
                 {
-                  "$type": "Models.Functions.MultiplyFunction, Models",
-                  "Name": "DMProportion",
+                  "$type": "Models.Functions.PhaseLookup, Models",
+                  "Name": "demandFrac",
                   "ResourceName": null,
                   "Children": [
                     {
-                      "$type": "Models.Functions.PhaseLookup, Models",
-                      "Name": "PartitionFraction",
+                      "$type": "Models.Functions.PhaseLookupValue, Models",
+                      "Start": "Emergence",
+                      "End": "FirstGrainsVisible",
+                      "Name": "NonReproductive",
                       "ResourceName": null,
                       "Children": [
                         {
-                          "$type": "Models.Functions.PhaseLookupValue, Models",
-                          "Start": "Emergence",
-                          "End": "FirstGrainsVisiable",
-                          "Name": "NonReproductive",
+                          "$type": "Models.Functions.Constant, Models",
+                          "FixedValue": 0.0,
+                          "Units": "/d",
+                          "Name": "None",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        }
+                      ],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Functions.PhaseLookupValue, Models",
+                      "Start": "FirstGrainsVisible",
+                      "End": "LastGrainsFilled",
+                      "Name": "Reproductive",
+                      "ResourceName": null,
+                      "Children": [
+                        {
+                          "$type": "Models.Functions.MultiplyFunction, Models",
+                          "Name": "HIGrainDemand",
                           "ResourceName": null,
                           "Children": [
                             {
-                              "$type": "Models.Functions.Constant, Models",
-                              "FixedValue": 0.0,
-                              "Units": "/d",
-                              "Name": "None",
+                              "$type": "Models.Functions.VariableReference, Models",
+                              "VariableName": "[AboveGround].Wt",
+                              "Name": "AboveGroundWt",
                               "ResourceName": null,
                               "Children": [],
                               "Enabled": true,
                               "ReadOnly": false
-                            }
-                          ],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.PhaseLookupValue, Models",
-                          "Start": "FirstGrainsVisiable",
-                          "End": "LastGrainsFilled",
-                          "Name": "Reproductive",
-                          "ResourceName": null,
-                          "Children": [
+                            },
                             {
-                              "$type": "Models.Functions.MultiplyFunction, Models",
-                              "Name": "HIGrainDemand",
+                              "$type": "Models.Functions.DivideFunction, Models",
+                              "Name": "HarvestIndexIncrease",
                               "ResourceName": null,
                               "Children": [
                                 {
-                                  "$type": "Models.Functions.VariableReference, Models",
-                                  "VariableName": "[AboveGround].Wt",
-                                  "Name": "AboveGroundWt",
-                                  "ResourceName": null,
-                                  "Children": [],
-                                  "Enabled": true,
-                                  "ReadOnly": false
-                                },
-                                {
-                                  "$type": "Models.Functions.DivideFunction, Models",
-                                  "Name": "HarvestIndexIncrease",
+                                  "$type": "Models.Functions.MaximumFunction, Models",
+                                  "Name": "OutstandingHarvestIndexIncrease",
                                   "ResourceName": null,
                                   "Children": [
                                     {
-                                      "$type": "Models.Functions.MaximumFunction, Models",
-                                      "Name": "OutstandingHarvestIndexIncrease",
+                                      "$type": "Models.Functions.ExpressionFunction, Models",
+                                      "Units": null,
+                                      "Expression": "[Grain].PotentialHarvestIndex - [Grain].HarvestIndex",
+                                      "Name": "Increase",
                                       "ResourceName": null,
-                                      "Children": [
-                                        {
-                                          "$type": "Models.Functions.ExpressionFunction, Models",
-                                          "Units": null,
-                                          "Expression": "[Grain].PotentialHarvestIndex - [Grain].HarvestIndex",
-                                          "Name": "Increase",
-                                          "ResourceName": null,
-                                          "Children": [],
-                                          "Enabled": true,
-                                          "ReadOnly": false
-                                        },
-                                        {
-                                          "$type": "Models.Functions.Constant, Models",
-                                          "FixedValue": 0.0,
-                                          "Units": null,
-                                          "Name": "Zero",
-                                          "ResourceName": null,
-                                          "Children": [],
-                                          "Enabled": true,
-                                          "ReadOnly": false
-                                        }
-                                      ],
+                                      "Children": [],
                                       "Enabled": true,
                                       "ReadOnly": false
                                     },
                                     {
-                                      "$type": "Models.Functions.AggregateOverMultiplePhases, Models",
-                                      "StartStageName": "FirstGrainsVisiable",
-                                      "EndStageName": "LastGrainsFilled",
-                                      "Method": 0,
-                                      "Name": "TTRemaining",
+                                      "$type": "Models.Functions.Constant, Models",
+                                      "FixedValue": 0.0,
+                                      "Units": null,
+                                      "Name": "Zero",
                                       "ResourceName": null,
                                       "Children": [],
                                       "Enabled": true,
@@ -2691,15 +2747,26 @@
                                   "ReadOnly": false
                                 },
                                 {
-                                  "$type": "Models.Functions.VariableReference, Models",
-                                  "VariableName": "[Phenology].ThermalTime",
-                                  "Name": "ThermalTime",
+                                  "$type": "Models.Functions.AggregateOverMultiplePhases, Models",
+                                  "StartStageName": "FirstGrainsVisible",
+                                  "EndStageName": "LastGrainsFilled",
+                                  "Method": 0,
+                                  "Name": "TTRemaining",
                                   "ResourceName": null,
                                   "Children": [],
                                   "Enabled": true,
                                   "ReadOnly": false
                                 }
                               ],
+                              "Enabled": true,
+                              "ReadOnly": false
+                            },
+                            {
+                              "$type": "Models.Functions.VariableReference, Models",
+                              "VariableName": "[Phenology].ThermalTime",
+                              "Name": "ThermalTime",
+                              "ResourceName": null,
+                              "Children": [],
                               "Enabled": true,
                               "ReadOnly": false
                             }
@@ -2710,75 +2777,26 @@
                       ],
                       "Enabled": true,
                       "ReadOnly": false
-                    },
-                    {
-                      "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Leaf].Photosynthesis",
-                      "Name": "PotentialPhotosynthesis",
-                      "ResourceName": null,
-                      "Children": [],
-                      "Enabled": true,
-                      "ReadOnly": false
                     }
                   ],
                   "Enabled": true,
                   "ReadOnly": false
                 },
                 {
-                  "$type": "Models.Functions.MultiplyFunction, Models",
-                  "Name": "YieldComponents",
+                  "$type": "Models.Functions.VariableReference, Models",
+                  "VariableName": "[Leaf].Photosynthesis",
+                  "Name": "PotentialPhotosynthesis",
                   "ResourceName": null,
-                  "Children": [
-                    {
-                      "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Grain].MaximumGrianSize",
-                      "Name": "MaxGrainSize",
-                      "ResourceName": null,
-                      "Children": [],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    },
-                    {
-                      "$type": "Models.Functions.VariableReference, Models",
-                      "VariableName": "[Grain].MaximumGrianSize",
-                      "Name": "GrainNumber",
-                      "ResourceName": null,
-                      "Children": [],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    },
-                    {
-                      "$type": "Models.Functions.ProtectedDivideFunction, Models",
-                      "NumeratorErrVal": 0.0,
-                      "DenominatorErrVal": 0.0,
-                      "Name": "DailyIncrement",
-                      "ResourceName": null,
-                      "Children": [
-                        {
-                          "$type": "Models.Functions.VariableReference, Models",
-                          "VariableName": "[Phenology].ThermalTime",
-                          "Name": "DailyTt",
-                          "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.AggregateOverMultiplePhases, Models",
-                          "StartStageName": "FirstGrainsVisiable",
-                          "EndStageName": "LastGrainsFilled",
-                          "Method": 4,
-                          "Name": "AggregateOverMultiplePhases",
-                          "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        }
-                      ],
-                      "Enabled": true,
-                      "ReadOnly": false
-                    }
-                  ],
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Functions.VariableReference, Models",
+                  "VariableName": "[Grain].Cconc",
+                  "Name": "Cconc",
+                  "ResourceName": null,
+                  "Children": [],
                   "Enabled": true,
                   "ReadOnly": false
                 }
@@ -2810,7 +2828,7 @@
           "Children": [
             {
               "$type": "Models.Functions.Constant, Models",
-              "FixedValue": 0.0009,
+              "FixedValue": 0.0008076,
               "Units": null,
               "Name": "AreaOfLargest",
               "ResourceName": null,
@@ -3711,6 +3729,33 @@
                   "Children": [],
                   "Enabled": true,
                   "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Functions.DivideFunction, Models",
+                  "Name": "SupplyDemandRatio",
+                  "ResourceName": null,
+                  "Children": [
+                    {
+                      "$type": "Models.Functions.VariableReference, Models",
+                      "VariableName": "[RootUptakesArbitrator].WaterSupply.MM",
+                      "Name": "Supply",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Functions.VariableReference, Models",
+                      "VariableName": "[RootUptakesArbitrator].WaterDemand.MM",
+                      "Name": "Demand",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    }
+                  ],
+                  "Enabled": true,
+                  "ReadOnly": false
                 }
               ],
               "Enabled": true,
@@ -4062,7 +4107,7 @@
               "AccumulateToday": false,
               "AccumulateEventName": null,
               "NameOfPlantToLink": "Chickpea",
-              "StartStageName": "FirstBudsVisiable",
+              "StartStageName": "FirstBudsVisible",
               "EndStageName": "TerminalNode",
               "StartEventName": null,
               "EndEventName": null,
@@ -4656,12 +4701,12 @@
                               "$type": "Models.Functions.XYPairs, Models",
                               "X": [
                                 0.0,
-                                0.9,
+                                0.5,
                                 1.0
                               ],
                               "Y": [
-                                0.0,
-                                0.0,
+                                0.4,
+                                0.7,
                                 1.0
                               ],
                               "Name": "XYPairs",
@@ -4678,24 +4723,6 @@
                               "Children": [],
                               "Enabled": true,
                               "ReadOnly": false
-                            },
-                            {
-                              "$type": "Models.Functions.XYPairs, Models",
-                              "X": [
-                                0.0,
-                                0.5,
-                                1.0
-                              ],
-                              "Y": [
-                                0.4,
-                                0.7,
-                                1.0
-                              ],
-                              "Name": "XYPairs1",
-                              "ResourceName": null,
-                              "Children": [],
-                              "Enabled": false,
-                              "ReadOnly": false
                             }
                           ],
                           "Enabled": true,
@@ -4709,7 +4736,7 @@
                             {
                               "$type": "Models.Functions.PhaseLookupValue, Models",
                               "Start": "Emergence",
-                              "End": "FirstPodsVisiable",
+                              "End": "FirstPodsVisible",
                               "Name": "Vegetative",
                               "ResourceName": null,
                               "Children": [
@@ -4729,7 +4756,7 @@
                             },
                             {
                               "$type": "Models.Functions.PhaseLookupValue, Models",
-                              "Start": "FirstPodsVisiable",
+                              "Start": "FirstPodsVisible",
                               "End": "HarvestRipe",
                               "Name": "Reproductive",
                               "ResourceName": null,
@@ -4771,14 +4798,14 @@
               "Children": [
                 {
                   "$type": "Models.Functions.Constant, Models",
-                  "FixedValue": 1.5,
+                  "FixedValue": 2.56,
                   "Units": null,
                   "Name": "RUE",
                   "ResourceName": null,
                   "Children": [
                     {
                       "$type": "Models.Memo, Models",
-                      "Text": "This approach is based upon the value used in [#robertson_simulation_2002] increased to account for partitioning to roots.",
+                      "Text": "From trial data (1.84 on above ground biomass), assuming 40% root:shoot ratio.\n\n\nThis approach is based upon the value used in [#robertson_simulation_2002] increased to account for partitioning to roots.",
                       "Name": "Memo",
                       "ResourceName": null,
                       "Children": [],
@@ -5219,7 +5246,7 @@
                 {
                   "$type": "Models.Functions.PhaseLookupValue, Models",
                   "Start": "Emergence",
-                  "End": "FirstBudsVisiable",
+                  "End": "FirstBudsVisible",
                   "Name": "Vegetative",
                   "ResourceName": null,
                   "Children": [
@@ -5267,7 +5294,7 @@
                 },
                 {
                   "$type": "Models.Functions.PhaseLookupValue, Models",
-                  "Start": "FirstBudsVisiable",
+                  "Start": "FirstBudsVisible",
                   "End": "HarvestRipe",
                   "Name": "Reproductive",
                   "ResourceName": null,
@@ -5302,7 +5329,7 @@
                             },
                             {
                               "$type": "Models.Functions.AggregateOverMultiplePhases, Models",
-                              "StartStageName": "FirstBudsVisiable",
+                              "StartStageName": "FirstBudsVisible",
                               "EndStageName": "HarvestRipe",
                               "Method": 0,
                               "Name": "TtRemaining",
@@ -5555,178 +5582,33 @@
                               "Children": [
                                 {
                                   "$type": "Models.Functions.VariableReference, Models",
-                                  "VariableName": "[Leaf].AreaOfLargest",
-                                  "Name": "AreaLargestLeaf",
+                                  "VariableName": "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode",
+                                  "Name": "DeltaNode",
                                   "ResourceName": null,
                                   "Children": [],
                                   "Enabled": true,
                                   "ReadOnly": false
                                 },
                                 {
-                                  "$type": "Models.Functions.PhaseLookup, Models",
-                                  "Name": "RelativeArea",
+                                  "$type": "Models.Functions.LinearInterpolationFunction, Models",
+                                  "Name": "MaxDltLAIperNode",
                                   "ResourceName": null,
                                   "Children": [
                                     {
-                                      "$type": "Models.Functions.PhaseLookupValue, Models",
-                                      "Start": "Emergence",
-                                      "End": "FirstPodsVisiable",
-                                      "Name": "BeforePodding",
-                                      "ResourceName": null,
-                                      "Children": [
-                                        {
-                                          "$type": "Models.Functions.LinearInterpolationFunction, Models",
-                                          "Name": "RelativeArea",
-                                          "ResourceName": null,
-                                          "Children": [
-                                            {
-                                              "$type": "Models.Memo, Models",
-                                              "Text": "This approach is based upon that used in [#robertson_simulation_2002].",
-                                              "Name": "Memo",
-                                              "ResourceName": null,
-                                              "Children": [],
-                                              "Enabled": true,
-                                              "ReadOnly": false
-                                            },
-                                            {
-                                              "$type": "Models.Functions.XYPairs, Models",
-                                              "X": [
-                                                1.0,
-                                                10.0
-                                              ],
-                                              "Y": [
-                                                0.1,
-                                                1.0
-                                              ],
-                                              "Name": "XYPairs",
-                                              "ResourceName": null,
-                                              "Children": [],
-                                              "Enabled": true,
-                                              "ReadOnly": false
-                                            },
-                                            {
-                                              "$type": "Models.Functions.VariableReference, Models",
-                                              "VariableName": "[Leaf].NodeNumber",
-                                              "Name": "XValue",
-                                              "ResourceName": null,
-                                              "Children": [],
-                                              "Enabled": true,
-                                              "ReadOnly": false
-                                            }
-                                          ],
-                                          "Enabled": true,
-                                          "ReadOnly": false
-                                        }
+                                      "$type": "Models.Functions.XYPairs, Models",
+                                      "X": [
+                                        0.0,
+                                        8.0,
+                                        15.0,
+                                        30.0
                                       ],
-                                      "Enabled": true,
-                                      "ReadOnly": false
-                                    },
-                                    {
-                                      "$type": "Models.Functions.PhaseLookupValue, Models",
-                                      "Start": "FirstPodsVisiable",
-                                      "End": "TerminalNode",
-                                      "Name": "DuringPodding",
-                                      "ResourceName": null,
-                                      "Children": [
-                                        {
-                                          "$type": "Models.Functions.LinearInterpolationFunction, Models",
-                                          "Name": "RelativeArea",
-                                          "ResourceName": null,
-                                          "Children": [
-                                            {
-                                              "$type": "Models.Memo, Models",
-                                              "Text": "This approach is based upon that used in [#robertson_simulation_2002].",
-                                              "Name": "Memo",
-                                              "ResourceName": null,
-                                              "Children": [],
-                                              "Enabled": true,
-                                              "ReadOnly": false
-                                            },
-                                            {
-                                              "$type": "Models.Functions.XYPairs, Models",
-                                              "X": [
-                                                5.0,
-                                                9.0
-                                              ],
-                                              "Y": [
-                                                1.0,
-                                                0.01
-                                              ],
-                                              "Name": "XYPairs",
-                                              "ResourceName": null,
-                                              "Children": [],
-                                              "Enabled": true,
-                                              "ReadOnly": false
-                                            },
-                                            {
-                                              "$type": "Models.Functions.VariableReference, Models",
-                                              "VariableName": "[Phenology].Stage",
-                                              "Name": "XValue",
-                                              "ResourceName": null,
-                                              "Children": [],
-                                              "Enabled": true,
-                                              "ReadOnly": false
-                                            }
-                                          ],
-                                          "Enabled": true,
-                                          "ReadOnly": false
-                                        }
+                                      "Y": [
+                                        0.0,
+                                        0.025,
+                                        0.166,
+                                        0.4
                                       ],
-                                      "Enabled": true,
-                                      "ReadOnly": false
-                                    },
-                                    {
-                                      "$type": "Models.Functions.PhaseLookupValue, Models",
-                                      "Start": "TerminalNode",
-                                      "End": "HarvestRipe",
-                                      "Name": "FinalPhase",
-                                      "ResourceName": null,
-                                      "Children": [
-                                        {
-                                          "$type": "Models.Functions.Constant, Models",
-                                          "FixedValue": 0.0,
-                                          "Units": null,
-                                          "Name": "Constant",
-                                          "ResourceName": null,
-                                          "Children": [],
-                                          "Enabled": true,
-                                          "ReadOnly": false
-                                        }
-                                      ],
-                                      "Enabled": true,
-                                      "ReadOnly": false
-                                    }
-                                  ],
-                                  "Enabled": true,
-                                  "ReadOnly": false
-                                },
-                                {
-                                  "$type": "Models.Functions.VariableReference, Models",
-                                  "VariableName": "[Chickpea].SowingData.Population",
-                                  "Name": "PlantNumber",
-                                  "ResourceName": null,
-                                  "Children": [],
-                                  "Enabled": true,
-                                  "ReadOnly": false
-                                },
-                                {
-                                  "$type": "Models.Functions.VariableReference, Models",
-                                  "VariableName": "[Leaf].BranchNumber",
-                                  "Name": "BranchNumber",
-                                  "ResourceName": null,
-                                  "Children": [],
-                                  "Enabled": true,
-                                  "ReadOnly": false
-                                },
-                                {
-                                  "$type": "Models.Functions.DivideFunction, Models",
-                                  "Name": "LAR",
-                                  "ResourceName": null,
-                                  "Children": [
-                                    {
-                                      "$type": "Models.Functions.VariableReference, Models",
-                                      "VariableName": "[Phenology].ThermalTime",
-                                      "Name": "TT",
+                                      "Name": "XYPairs",
                                       "ResourceName": null,
                                       "Children": [],
                                       "Enabled": true,
@@ -5734,8 +5616,8 @@
                                     },
                                     {
                                       "$type": "Models.Functions.VariableReference, Models",
-                                      "VariableName": "[Leaf].Phyllochron",
-                                      "Name": "Phyllochron",
+                                      "VariableName": "[Leaf].NodeNumber",
+                                      "Name": "XValue",
                                       "ResourceName": null,
                                       "Children": [],
                                       "Enabled": true,
@@ -5747,23 +5629,14 @@
                                 },
                                 {
                                   "$type": "Models.Functions.LinearInterpolationFunction, Models",
-                                  "Name": "LeafSizeWaterStressFactor",
+                                  "Name": "LAIWaterStressFactor",
                                   "ResourceName": null,
                                   "Children": [
-                                    {
-                                      "$type": "Models.Memo, Models",
-                                      "Text": "",
-                                      "Name": "Memo",
-                                      "ResourceName": null,
-                                      "Children": [],
-                                      "Enabled": true,
-                                      "ReadOnly": false
-                                    },
                                     {
                                       "$type": "Models.Functions.XYPairs, Models",
                                       "X": [
                                         0.0,
-                                        0.5,
+                                        0.98,
                                         1.0
                                       ],
                                       "Y": [
@@ -5787,6 +5660,51 @@
                                       "ReadOnly": false
                                     }
                                   ],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Functions.LinearInterpolationFunction, Models",
+                                  "Name": "LAITempStressFactor",
+                                  "ResourceName": null,
+                                  "Children": [
+                                    {
+                                      "$type": "Models.Functions.XYPairs, Models",
+                                      "X": [
+                                        0.0,
+                                        0.98,
+                                        1.0
+                                      ],
+                                      "Y": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                      ],
+                                      "Name": "XYPairs",
+                                      "ResourceName": null,
+                                      "Children": [],
+                                      "Enabled": true,
+                                      "ReadOnly": false
+                                    },
+                                    {
+                                      "$type": "Models.Functions.VariableReference, Models",
+                                      "VariableName": "[Leaf].Photosynthesis.FT",
+                                      "Name": "XValue",
+                                      "ResourceName": null,
+                                      "Children": [],
+                                      "Enabled": true,
+                                      "ReadOnly": false
+                                    }
+                                  ],
+                                  "Enabled": true,
+                                  "ReadOnly": false
+                                },
+                                {
+                                  "$type": "Models.Memo, Models",
+                                  "Text": "Needs some influence of population",
+                                  "Name": "Memo",
+                                  "ResourceName": null,
+                                  "Children": [],
                                   "Enabled": true,
                                   "ReadOnly": false
                                 }
@@ -7018,7 +6936,7 @@
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
                       "Start": "Emergence",
-                      "End": "FirstGrainsVisiable",
+                      "End": "FirstGrainsVisible",
                       "Name": "early",
                       "ResourceName": null,
                       "Children": [
@@ -7038,7 +6956,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisiable",
+                      "Start": "FirstGrainsVisible",
                       "End": "TerminalNode",
                       "Name": "late",
                       "ResourceName": null,
@@ -7736,7 +7654,7 @@
                   "Children": [
                     {
                       "$type": "Models.Functions.HoldFunction, Models",
-                      "WhenToHold": "FirstGrainsVisiable",
+                      "WhenToHold": "FirstGrainsVisible",
                       "Name": "Fixation",
                       "ResourceName": null,
                       "Children": [
@@ -8774,6 +8692,16 @@
                   "Children": [],
                   "Enabled": true,
                   "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Functions.Constant, Models",
+                  "FixedValue": 0.1,
+                  "Units": "No justification for this - converting mainstem branches to total",
+                  "Name": "UnitConvHack",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
                 }
               ],
               "Enabled": true,
@@ -8978,7 +8906,7 @@
               "AccumulateToday": false,
               "AccumulateEventName": null,
               "NameOfPlantToLink": "Chickpea",
-              "StartStageName": "FirstBudsVisiable",
+              "StartStageName": "FirstBudsVisible",
               "EndStageName": "TerminalNode",
               "StartEventName": null,
               "EndEventName": null,
@@ -9965,7 +9893,7 @@
             },
             {
               "$type": "Models.Functions.Constant, Models",
-              "FixedValue": 0.5,
+              "FixedValue": 0.5816,
               "Units": null,
               "Name": "PotentialHarvestIndex",
               "ResourceName": null,
@@ -10474,32 +10402,29 @@
               ],
               "Enabled": true,
               "ReadOnly": false
-            }
-          ],
-          "Enabled": true,
-          "ReadOnly": false
-        },
-        {
-          "$type": "Models.Core.Folder, Models",
-          "ShowInDocs": false,
-          "Name": "NAPA Cv",
-          "ResourceName": null,
-          "Children": [
-            {
-              "$type": "Models.PMF.Cultivar, Models",
-              "Command": [
-                ""
-              ],
-              "Name": "PBA_Drummond",
-              "ResourceName": null,
-              "Children": [],
-              "Enabled": true,
-              "ReadOnly": false
             },
             {
               "$type": "Models.PMF.Cultivar, Models",
               "Command": [
-                ""
+                "[Phenology].Emerging.Target.ShootLag.FixedValue = 81",
+                "[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14",
+                "[Phenology].Juvenile.Target.XYPairs.X = 0, 40",
+                "[Phenology].Juvenile.Target.XYPairs.Y = 495, 276",
+                "[Phenology].Inductive.Target.XYPairs.X = 15, 18",
+                "[Phenology].Inductive.Target.XYPairs.Y = 120, 109",
+                "[Phenology].TtFlowerDevelopment.FixedValue = 90",
+                "[Phenology].FirstFlowersDeveloping.Progression.DelayWhenWet.XYPairs.X = 0.6914571096692685, 1.5",
+                "[Phenology].FirstFlowersDeveloping.Progression.DelayWhenWet.XYPairs.Y = 1.0, 0.017733213238384185",
+                "[Phenology].TtPodDevelopment.FixedValue = 173",
+                "[Phenology].FirstPodsDeveloping.Progression.DelayWhenWet.XYPairs.X = 0.860190641411263, 1.0483118011350243",
+                "[Phenology].FirstPodsDeveloping.Progression.DelayWhenWet.XYPairs.Y = 1.0, 0.2424097324150803",
+                "[Phenology].Ripening.Target.FixedValue = 66",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.X = 0.9739348362626667, 1.0",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.Y = 0.3046921577594479, 0.8079244404162267",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.0, 1.0",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.7315371679804834, 0.7315371679804834",
+                "[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.22879816549162252, 0.2338597493378412",
+                "[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.6011150117432089, 1"
               ],
               "Name": "CBA_Captain",
               "ResourceName": null,
@@ -10510,7 +10435,56 @@
             {
               "$type": "Models.PMF.Cultivar, Models",
               "Command": [
-                ""
+                "[Phenology].Emerging.Target.ShootLag.FixedValue = 81",
+                "[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14",
+                "[Phenology].Juvenile.Target.XYPairs.X = 0, 40",
+                "[Phenology].Juvenile.Target.XYPairs.Y = 601, 301",
+                "[Phenology].Inductive.Target.XYPairs.X = 15, 18",
+                "[Phenology].Inductive.Target.XYPairs.Y = 120, 0",
+                "[Phenology].TtFlowerDevelopment.FixedValue = 78",
+                "[Phenology].FirstFlowersDeveloping.Progression.DelayWhenWet.XYPairs.X = 0.5165878289278562, 1.3267012236070372",
+                "[Phenology].FirstFlowersDeveloping.Progression.DelayWhenWet.XYPairs.Y = 1.0, 0.01822182565154973",
+                "[Phenology].TtPodDevelopment.FixedValue = 161",
+                "[Phenology].FirstPodsDeveloping.Progression.DelayWhenWet.XYPairs.X = 0.7650301233452479, 1.0839384892830581",
+                "[Phenology].FirstPodsDeveloping.Progression.DelayWhenWet.XYPairs.Y = 1.0, 0.4873006743523492",
+                "[Phenology].Ripening.Target.FixedValue = 66",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.X = 0.6124222078168646, 1.0",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.Y = 0.04290782133746383, 0.6137195247961768",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 1.0, 1.0",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 1.0, 1.0",
+                "[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.22879816549162252, 0.2338597493378412",
+                "[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.6011150117432089, 1",
+                "[Chickpea].Fruit.PotentialHarvestIndex.FixedValue = 0.5816"
+              ],
+              "Name": "PBA_Drummond",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                "[Phenology].Emerging.Target.ShootLag.FixedValue = 81",
+                "[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14",
+                "[Phenology].Juvenile.Target.XYPairs.X = 0, 40",
+                "[Phenology].Juvenile.Target.XYPairs.Y = 551, 315",
+                "[Phenology].Inductive.Target.XYPairs.X = 15, 18",
+                "[Phenology].Inductive.Target.XYPairs.Y = 120, 0",
+                "[Phenology].TtFlowerDevelopment.FixedValue = 101",
+                "[Phenology].FirstFlowersDeveloping.Progression.DelayWhenWet.XYPairs.X = 0.6996434258756773, 0.9987744783059391",
+                "[Phenology].FirstFlowersDeveloping.Progression.DelayWhenWet.XYPairs.Y = 1.0, 0.3697910674036186",
+                "[Phenology].TtPodDevelopment.FixedValue = 136",
+                "[Phenology].FirstPodsDeveloping.Progression.DelayWhenWet.XYPairs.X = 0.8390020833428905, 0.962994223332082",
+                "[Phenology].FirstPodsDeveloping.Progression.DelayWhenWet.XYPairs.Y = 1.0, 0.2777352139895293",
+                "[Phenology].Ripening.Target.FixedValue = 62",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.X = 0.7709671799545612, 1.0",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.Y = 0.1270605126518848, 0.46786405290490274",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 1.0, 1.0",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 1.0, 1.0",
+                "[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.22879816549162252, 0.2338597493378412",
+                "[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.6011150117432089, 1",
+                "[Chickpea].Fruit.PotentialHarvestIndex.FixedValue = 0.5816"
               ],
               "Name": "PBA_HatTrick",
               "ResourceName": null,
@@ -10521,7 +10495,26 @@
             {
               "$type": "Models.PMF.Cultivar, Models",
               "Command": [
-                ""
+                "[Phenology].Emerging.Target.ShootLag.FixedValue = 81",
+                "[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.14",
+                "[Phenology].Juvenile.Target.XYPairs.X = 0, 40",
+                "[Phenology].Juvenile.Target.XYPairs.Y = 415, 219",
+                "[Phenology].Inductive.Target.XYPairs.X = 15, 18",
+                "[Phenology].Inductive.Target.XYPairs.Y = 120, 15",
+                "[Phenology].TtFlowerDevelopment.FixedValue = 78",
+                "[Phenology].FirstFlowersDeveloping.Progression.DelayWhenWet.XYPairs.X = 0.5165878289278562, 1.3267012236070372",
+                "[Phenology].FirstFlowersDeveloping.Progression.DelayWhenWet.XYPairs.Y = 1.0, 0.01822182565154973",
+                "[Phenology].TtPodDevelopment.FixedValue = 173",
+                "[Phenology].FirstPodsDeveloping.Progression.DelayWhenWet.XYPairs.X = 0.860190641411263, 1.0483118011350243",
+                "[Phenology].FirstPodsDeveloping.Progression.DelayWhenWet.XYPairs.Y = 1.0, 0.2424097324150803",
+                "[Phenology].Ripening.Target.FixedValue = 62",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.X = 0.07455064367977084, 0.11532578523453477",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAIWaterStressFactor.XYPairs.Y = 0.3594911512197552, 0.5552822860090517",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 1.0, 1.0",
+                "[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 1.0, 1.0",
+                "[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0.22879816549162252, 0.2338597493378412",
+                "[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0.6011150117432089, 1",
+                "[Chickpea].Fruit.PotentialHarvestIndex.FixedValue = 0.5816"
               ],
               "Name": "PBA_Striker",
               "ResourceName": null,
@@ -10548,14 +10541,6 @@
           "FixedValue": 0.0,
           "Units": null,
           "Name": "SeedMortalityRate",
-          "ResourceName": null,
-          "Children": [],
-          "Enabled": true,
-          "ReadOnly": false
-        },
-        {
-          "$type": "Models.Functions.AddFunction, Models",
-          "Name": "AddFunction",
           "ResourceName": null,
           "Children": [],
           "Enabled": true,
