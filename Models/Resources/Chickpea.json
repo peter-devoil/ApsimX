@@ -1,6 +1,6 @@
 {
   "$type": "Models.Core.Simulations, Models",
-  "Version": 222,
+  "Version": 224,
   "Name": "Simulations",
   "ResourceName": null,
   "Children": [
@@ -527,7 +527,7 @@
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
               "Start": "FloralInitiation",
-              "End": "FirstBudsVisible",
+              "End": "FirstBudsVisiable",
               "IsEmerged": true,
               "Name": "Inductive",
               "ResourceName": null,
@@ -581,7 +581,7 @@
             },
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
-              "Start": "FirstBudsVisible",
+              "Start": "FirstBudsVisiable",
               "End": "FirstFlowersSet",
               "IsEmerged": true,
               "Name": "FirstFlowersDeveloping",
@@ -618,29 +618,18 @@
                           ],
                           "Name": "XYPairs",
                           "ResourceName": null,
-                          "Children": [],
-                          "Enabled": true,
-                          "ReadOnly": false
-                        },
-                        {
-                          "$type": "Models.Functions.MovingAverageFunction, Models",
-                          "NumberOfDays": 3,
-                          "StageToStartMovingAverage": "Emergence",
-                          "Name": "XValue",
-                          "ResourceName": null,
                           "Children": [
                             {
-                              "$type": "Models.Functions.SoilVarAggregateToDepthFunction, Models",
-                              "TopDepth": 0.0,
-                              "BottomDepth": 200.0,
-                              "aggregationMethod": 0,
-                              "Name": "SoilVarAggregateToDepthFunction",
+                              "$type": "Models.Functions.MovingAverageFunction, Models",
+                              "NumberOfDays": 3,
+                              "StageToStartMovingAverage": "Emergence",
+                              "Name": "XValue",
                               "ResourceName": null,
                               "Children": [
                                 {
-                                  "$type": "Models.Functions.SoilWaterScale, Models",
-                                  "LLModel": 1,
-                                  "Name": "SoilWaterScale",
+                                  "$type": "Models.Functions.ExternalVariable, Models",
+                                  "VariableName": "[Manager].Script.surfaceSWFrac",
+                                  "Name": "SWFrac",
                                   "ResourceName": null,
                                   "Children": [],
                                   "Enabled": true,
@@ -678,7 +667,7 @@
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
               "Start": "FirstFlowersSet",
-              "End": "FirstPodsVisible",
+              "End": "FirstPodsVisiable",
               "IsEmerged": true,
               "Name": "FirstPodsDeveloping",
               "ResourceName": null,
@@ -726,23 +715,11 @@
                           "ResourceName": null,
                           "Children": [
                             {
-                              "$type": "Models.Functions.SoilVarAggregateToDepthFunction, Models",
-                              "TopDepth": 0.0,
-                              "BottomDepth": 200.0,
-                              "aggregationMethod": 0,
-                              "Name": "SoilVarAggregateToDepthFunction",
+                              "$type": "Models.Functions.ExternalVariable, Models",
+                              "VariableName": "[Manager].Script.surfaceSWFrac",
+                              "Name": "SWFrac",
                               "ResourceName": null,
-                              "Children": [
-                                {
-                                  "$type": "Models.Functions.SoilWaterScale, Models",
-                                  "LLModel": 1,
-                                  "Name": "SoilWaterScale",
-                                  "ResourceName": null,
-                                  "Children": [],
-                                  "Enabled": true,
-                                  "ReadOnly": false
-                                }
-                              ],
+                              "Children": [],
                               "Enabled": true,
                               "ReadOnly": false
                             }
@@ -773,8 +750,8 @@
             },
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
-              "Start": "FirstPodsVisible",
-              "End": "FirstGrainsVisible",
+              "Start": "FirstPodsVisiable",
+              "End": "FirstGrainsVisiable",
               "IsEmerged": true,
               "Name": "FirstGrainsDeveloping",
               "ResourceName": null,
@@ -804,7 +781,7 @@
             },
             {
               "$type": "Models.PMF.Phen.GenericPhase, Models",
-              "Start": "FirstGrainsVisible",
+              "Start": "FirstGrainsVisiable",
               "End": "TerminalNode",
               "IsEmerged": true,
               "Name": "FirstGrainsFilling",
@@ -1071,7 +1048,7 @@
             },
             {
               "$type": "Models.Functions.OnEventFunction, Models",
-              "SetEvent": "FirstBudsVisible",
+              "SetEvent": "FirstBudsVisiable",
               "ReSetEvent": "never",
               "Name": "StartBuddingDAS",
               "ResourceName": null,
@@ -1149,7 +1126,7 @@
             },
             {
               "$type": "Models.Functions.OnEventFunction, Models",
-              "SetEvent": "FirstPodsVisible",
+              "SetEvent": "FirstPodsVisiable",
               "ReSetEvent": "never",
               "Name": "StartPoddingDAS",
               "ResourceName": null,
@@ -1292,7 +1269,7 @@
             },
             {
               "$type": "Models.Functions.OnEventFunction, Models",
-              "SetEvent": "FirstBudsVisible",
+              "SetEvent": "FirstBudsVisiable",
               "ReSetEvent": "never",
               "Name": "StartBuddingTt",
               "ResourceName": null,
@@ -1370,7 +1347,7 @@
             },
             {
               "$type": "Models.Functions.OnEventFunction, Models",
-              "SetEvent": "FirstPodsVisible",
+              "SetEvent": "FirstPodsVisiable",
               "ReSetEvent": "never",
               "Name": "StartPoddingTt",
               "ResourceName": null,
@@ -1536,7 +1513,7 @@
             },
             {
               "$type": "Models.Functions.AccumulateFunction, Models",
-              "StartStageName": "FirstGrainsVisible",
+              "StartStageName": "FirstGrainsVisiable",
               "EndStageName": "LastGrainsFilled",
               "ResetStageName": null,
               "FractionRemovedOnCut": 0.0,
@@ -1641,7 +1618,7 @@
                   "Children": [
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisible",
+                      "Start": "FirstGrainsVisiable",
                       "End": "LastGrainsFilled",
                       "Name": "Structural",
                       "ResourceName": null,
@@ -1660,7 +1637,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisible",
+                      "Start": "FirstGrainsVisiable",
                       "End": "LastGrainsFilled",
                       "Name": "Metabolic",
                       "ResourceName": null,
@@ -1679,7 +1656,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisible",
+                      "Start": "FirstGrainsVisiable",
                       "End": "LastGrainsFilled",
                       "Name": "Storage",
                       "ResourceName": null,
@@ -1998,7 +1975,7 @@
                   "Children": [
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisible",
+                      "Start": "FirstGrainsVisiable",
                       "End": "LastGrainsFilled",
                       "Name": "Structural",
                       "ResourceName": null,
@@ -2017,7 +1994,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisible",
+                      "Start": "FirstGrainsVisiable",
                       "End": "LastGrainsFilled",
                       "Name": "Metabolic",
                       "ResourceName": null,
@@ -2036,7 +2013,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisible",
+                      "Start": "FirstGrainsVisiable",
                       "End": "LastGrainsFilled",
                       "Name": "Storage",
                       "ResourceName": null,
@@ -2609,7 +2586,7 @@
               "Children": [
                 {
                   "$type": "Models.Functions.PhaseLookupValue, Models",
-                  "Start": "FirstGrainsVisible",
+                  "Start": "FirstGrainsVisiable",
                   "End": "LastGrainsFilled",
                   "Name": "TotalDMDemand",
                   "ResourceName": null,
@@ -2673,7 +2650,7 @@
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
                       "Start": "Emergence",
-                      "End": "FirstGrainsVisible",
+                      "End": "FirstGrainsVisiable",
                       "Name": "NonReproductive",
                       "ResourceName": null,
                       "Children": [
@@ -2693,7 +2670,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisible",
+                      "Start": "FirstGrainsVisiable",
                       "End": "LastGrainsFilled",
                       "Name": "Reproductive",
                       "ResourceName": null,
@@ -2748,7 +2725,7 @@
                                 },
                                 {
                                   "$type": "Models.Functions.AggregateOverMultiplePhases, Models",
-                                  "StartStageName": "FirstGrainsVisible",
+                                  "StartStageName": "FirstGrainsVisiable",
                                   "EndStageName": "LastGrainsFilled",
                                   "Method": 0,
                                   "Name": "TTRemaining",
@@ -4107,7 +4084,7 @@
               "AccumulateToday": false,
               "AccumulateEventName": null,
               "NameOfPlantToLink": "Chickpea",
-              "StartStageName": "FirstBudsVisible",
+              "StartStageName": "FirstBudsVisiable",
               "EndStageName": "TerminalNode",
               "StartEventName": null,
               "EndEventName": null,
@@ -4736,7 +4713,7 @@
                             {
                               "$type": "Models.Functions.PhaseLookupValue, Models",
                               "Start": "Emergence",
-                              "End": "FirstPodsVisible",
+                              "End": "FirstPodsVisiable",
                               "Name": "Vegetative",
                               "ResourceName": null,
                               "Children": [
@@ -4756,7 +4733,7 @@
                             },
                             {
                               "$type": "Models.Functions.PhaseLookupValue, Models",
-                              "Start": "FirstPodsVisible",
+                              "Start": "FirstPodsVisiable",
                               "End": "HarvestRipe",
                               "Name": "Reproductive",
                               "ResourceName": null,
@@ -5246,7 +5223,7 @@
                 {
                   "$type": "Models.Functions.PhaseLookupValue, Models",
                   "Start": "Emergence",
-                  "End": "FirstBudsVisible",
+                  "End": "FirstBudsVisiable",
                   "Name": "Vegetative",
                   "ResourceName": null,
                   "Children": [
@@ -5294,7 +5271,7 @@
                 },
                 {
                   "$type": "Models.Functions.PhaseLookupValue, Models",
-                  "Start": "FirstBudsVisible",
+                  "Start": "FirstBudsVisiable",
                   "End": "HarvestRipe",
                   "Name": "Reproductive",
                   "ResourceName": null,
@@ -5329,7 +5306,7 @@
                             },
                             {
                               "$type": "Models.Functions.AggregateOverMultiplePhases, Models",
-                              "StartStageName": "FirstBudsVisible",
+                              "StartStageName": "FirstBudsVisiable",
                               "EndStageName": "HarvestRipe",
                               "Method": 0,
                               "Name": "TtRemaining",
@@ -6936,7 +6913,7 @@
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
                       "Start": "Emergence",
-                      "End": "FirstGrainsVisible",
+                      "End": "FirstGrainsVisiable",
                       "Name": "early",
                       "ResourceName": null,
                       "Children": [
@@ -6956,7 +6933,7 @@
                     },
                     {
                       "$type": "Models.Functions.PhaseLookupValue, Models",
-                      "Start": "FirstGrainsVisible",
+                      "Start": "FirstGrainsVisiable",
                       "End": "TerminalNode",
                       "Name": "late",
                       "ResourceName": null,
@@ -7654,7 +7631,7 @@
                   "Children": [
                     {
                       "$type": "Models.Functions.HoldFunction, Models",
-                      "WhenToHold": "FirstGrainsVisible",
+                      "WhenToHold": "FirstGrainsVisiable",
                       "Name": "Fixation",
                       "ResourceName": null,
                       "Children": [
@@ -8906,7 +8883,7 @@
               "AccumulateToday": false,
               "AccumulateEventName": null,
               "NameOfPlantToLink": "Chickpea",
-              "StartStageName": "FirstBudsVisible",
+              "StartStageName": "FirstBudsVisiable",
               "EndStageName": "TerminalNode",
               "StartEventName": null,
               "EndEventName": null,
