@@ -1,4 +1,5 @@
-﻿using Models.CLEM.Interfaces;
+using Models.CLEM.Extras;
+using Models.CLEM.Interfaces;
 using Models.Core;
 using Models.Core.Attributes;
 using System;
@@ -9,7 +10,7 @@ using System.IO;
 namespace Models.CLEM.Groupings
 {
     ///<summary>
-    /// A component to determine how many of the filtered group to use
+    /// Provides a sub-set of individuals from a filtered group.
     ///</summary> 
     [Serializable]
     [ViewName("UserInterface.Views.GridView")]
@@ -22,30 +23,30 @@ namespace Models.CLEM.Groupings
     public class TakeFromFiltered : CLEMModel, IValidatableObject
     {
         /// <summary>
-        /// Take style
+        /// Gets or sets a value specifying the take style.
         /// </summary>
         [Description("Style")]
         [Required]
         public TakeFromFilterStyle TakeStyle { get; set; }
 
         /// <summary>
-        /// Take position
+        /// Gets or sets a value specifying the take position.
         /// </summary>
         [Description("From")]
         [Required]
         public TakeFromFilteredPositionStyle TakePositionStyle { get; set; } = TakeFromFilteredPositionStyle.Start;
 
         /// <summary>
-        /// Value to take
+        /// Gets or sets the number to take or skip.
         /// </summary>
         [Description("Value")]
         public float Value { get; set; } = 1.0f;
 
         /// <summary>
-        /// Method to calculate the number required based on style and population size
+        /// Calculates the number required based on style and population size.
         /// </summary>
-        /// <param name="groupSize">The number of individuals in the group</param>
-        /// <returns>Number to take</returns>
+        /// <param name="groupSize">The number of individuals in the group.</param>
+        /// <returns>Number to take.</returns>
         public int NumberToTake(int groupSize)
         {
             int numberToTake;
@@ -56,59 +57,6 @@ namespace Models.CLEM.Groupings
             return Math.Min(numberToTake, groupSize);
         }
 
-        ///// <summary>
-        ///// Convert sort to string
-        ///// </summary>
-        ///// <returns></returns>
-        //public override string ToString()
-        //{
-        //    return takeString(false);
-        //}
-
-        ///// <summary>
-        ///// Convert sort to html string
-        ///// </summary>
-        ///// <returns></returns>
-        //public string ToHtmlString()
-        //{
-        //    return takeString(true);
-        //}
-
-        //private string takeString(bool htmlTags)
-        //{
-        //    using StringWriter takeWriter = new();
-        //    string cssSet = "";
-        //    string cssError = "";
-        //    string cssClose = "";
-        //    if (htmlTags)
-        //    {
-        //        cssSet = "<span class = \"filterset\">";
-        //        cssError = "<span class = \"filtererror\">";
-        //        cssClose = "</span>";
-        //    }
-        //    bool isTake = (TakeStyle.ToString().Contains("Take"));
-        //    bool isIndividuals = (TakeStyle == TakeFromFilterStyle.TakeIndividuals || TakeStyle == TakeFromFilterStyle.SkipIndividuals);
-        //    takeWriter.Write((isTake) ? $"Take: " : "Skip: ");
-        //    string errorString = "";
-        //    if (Value < 0 || (isIndividuals & Value > 1))
-        //    {
-        //        errorString = "Invalid";
-        //    }
-
-        //    if (errorString != "")
-        //    {
-        //        takeWriter.Write($"{cssError}{errorString}{cssClose}");
-        //    }
-        //    else
-        //    {
-        //        takeWriter.Write(cssSet);
-        //        takeWriter.Write((!isIndividuals ? Value.ToString("P0") : $"{Convert.ToInt32(Value)}"));
-        //        takeWriter.Write(cssClose);
-        //        takeWriter.WriteLine(((!isIndividuals) ? "" : " individuals"));
-        //    }
-        //    return takeWriter.ToString();
-        //}
-
         #region validation
         /// <inheritdoc/>
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
@@ -116,7 +64,7 @@ namespace Models.CLEM.Groupings
             bool isProportion = (TakeStyle == TakeFromFilterStyle.TakeProportion || TakeStyle == TakeFromFilterStyle.SkipProportion);
             if (Value == 0)
             {
-                yield return new ValidationResult($"Provide a {((isProportion) ? "proportion" : "number of individuals")} greater than 0 for [f={Name}] in [f={(Parent as CLEMModel).NameWithParent}]", new string[] { "Invalid value to take from filter" });
+                yield return new ValidationResult($"Provide a {((isProportion) ? "proportion" : "number of individuals")} greater than 0 for [f={Name}] in [f={(Parent as CLEMModel).NameWithParent}]", ["Invalid value to take from filter"]);
             }
 
             if (isProportion)
@@ -125,7 +73,7 @@ namespace Models.CLEM.Groupings
                 {
                     bool isTake = (TakeStyle.ToString().Contains("Take"));
 
-                    yield return new ValidationResult($"The proportion to {(isTake ? "take" : "skip")} from [f={Name}] in [f={(Parent as CLEMModel).NameWithParent}] must be less than or equal to 1", new string[] { $"Invalid proportion to {(isTake ? "take" : "skip")} from filter" });
+                    yield return new ValidationResult($"The proportion to {(isTake ? "take" : "skip")} from [f={Name}] in [f={(Parent as CLEMModel).NameWithParent}] must be less than or equal to 1", [$"Invalid proportion to {(isTake ? "take" : "skip")} from filter"]);
                 }
             }
         }

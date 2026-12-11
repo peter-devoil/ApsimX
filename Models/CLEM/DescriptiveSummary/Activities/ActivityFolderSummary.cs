@@ -1,22 +1,16 @@
-﻿using Models.CLEM.Activities;
+using Models.CLEM.Activities;
 using Models.CLEM.Resources;
 
-namespace Models.CLEM.DescriptiveSummary;
+namespace Models.CLEM.DescriptiveSummary.Activities;
 
 /// <summary>
-/// Activity Folder component descriptive summary
+/// Represents activity Folder component descriptive summary.
 /// </summary>
 public class ActivityFolderSummary : DescriptiveSummaryProviderBase<ActivityFolder>
 {
     /// <inheritdoc/>
     public override void BuildSummary()
     {
-        generator.AddBlockWithText($"{ModelTyped.Name} folder {((ModelTyped.Enabled == false) ? " - DISABLED!" : "")}", "folder");
-    }
-
-    /// <inheritdoc/>
-    public override void CreateSummaryOpeningBlocks()
-    {
-        generator.OpenBlock("activityborder", styleString: $"opacity: {SummaryOpacity()};", id: $"{ModelTyped.Name}_main");
+        Generator.Append($"<h3>{ModelTyped.Name} folder {((ModelTyped.Enabled == false) ? " - DISABLED!" : "")}</h3>");
     }
 }

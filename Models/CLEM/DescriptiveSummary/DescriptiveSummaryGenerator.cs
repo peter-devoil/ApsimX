@@ -11,31 +11,33 @@ using System.Text;
 namespace Models.CLEM.DescriptiveSummary;
 
 /// <summary>
-/// Helper to write per-component descriptive summary files to disk.
+/// Represents helper to write per-component descriptive summary files to disk.
 /// </summary>
 public class DescriptiveSummaryGenerator
 {
-    private List<(string tag, string id, bool disabled)> openBlockIds = [];
+    /// <summary>Represents the <c>tag</c> value.</summary>
+    private readonly List<(string tag, string id, bool disabled)> openBlockIds = [];
 
+    /// <summary>Cached value used for sb.</summary>
     private StringBuilder sb;
 
     /// <summary>
-    /// Determine the current indent index based on open divs
+    /// Gets the determine the current indent index based on open divs.
     /// </summary>
     public int IndentIndex { get { return openBlockIds.Count; } }
 
     /// <summary>
-    /// Returns a sequence of tab characters representing the current indent index
+    /// Gets the returns a sequence of tab characters representing the current indent index.
     /// </summary>
     public string GetIndentTabs { get { return new string('\t', Math.Max(0, IndentIndex)); } }
 
     /// <summary>
-    /// Dark mode switch
+    /// Gets or sets a value specifying whether dark mode switch.
     /// </summary>
     public bool IsDarkMode { get; set; } = false;
 
     /// <summary>
-    /// Identifies that we are in a disabled state
+    /// Gets a value indicating whether identifies that we are in a disabled state.
     /// </summary>
     public bool CurrentlyDisabled
     {
@@ -46,12 +48,12 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Format type for output file
+    /// Gets or sets a value specifying the format type for output file.
     /// </summary>
     public DescriptiveSummaryFormat OutputFormat { get; set; } = DescriptiveSummaryFormat.HTML;
 
     /// <summary>
-    /// Constructor
+    /// Initialises a new instance of the <see cref="DescriptiveSummaryGenerator"/> class with the specified parameters.
     /// </summary>
     public DescriptiveSummaryGenerator(DescriptiveSummaryFormat format, bool isDarkMode)
     {
@@ -173,11 +175,11 @@ public class DescriptiveSummaryGenerator
         ".filterItem .entryValue {font-size:0.9em;}" +
         ".error.filteritem {border-color:[Font-FilterError]; background-color:[Background-ErrorFilter]; color:[Font-FilterError]; font-weight:bold; }" +
         ".filteritemstitle {float:left; margin-right:5px;}" +
-        ".childTitle {margin:10px 0px 5px 0px; font-weight:bold;}" + //  font-size:0.9em;
+        ".childTitle {margin:10px 0px 5px 0px; font-weight:bold;}" + 
         ".filter.childTitle {color:[Font-Filter];}" +
         ".resource.childTitle {color:[Headings-Res];}" +
 
-        ".childgrouplabel {padding:5px 0px 5px 0px; margin-bottom: 10px;}" + //color:#666666; font-style: italic; font-size:0.9em;
+        ".childgrouplabel {padding:5px 0px 5px 0px; margin-bottom: 10px;}" + 
         ".childgroupborder {border-width:0px; border-style:solid; padding:10px; margin:10px 0px 5px 0px; border-radius:5px; }" +
         ".rotationgroup.childgroupborder {border-color:[GroupBorder-Rotation]; background-color:[GroupBackground-Rotation]; border-width:1px; }" +
         ".activitygroup.childgroupborder {border-color:[GroupBorder-Act]; background-color:[GroupBackground-Act]; border-width:1px; }" +
@@ -194,10 +196,11 @@ public class DescriptiveSummaryGenerator
         ".infoBanner.warning {background-color:[BannerBackground-Warning]; color:[BannerFont-Warning];}" +
         ".infoBanner.error {background-color:[BannerBackground-Error]; color:[BannerFont-Error];}" +
 
-        ".detailsnote {font-weight:bold; margin:5px 0px 5px 0px; padding:5px; }" + //font - style:italic; font-size:0.8em; 
+        ".detailsnote {font-weight:bold; margin:5px 0px 5px 0px; padding:5px; }" + 
         ".resource .childgroupborder .detailsnote {border-color:[GroupBorder-Res]; background-color:[GroupBackground-Res]; border-width:1px; }" +
         
-        ".activityborder {border-color:[GroupBackground-Act]; border-width:2px; border-style:none none none solid; padding:0px 0px 0px 10px; margin-bottom:15px; }" +
+        ".activityborder {border-color:[GroupBorder-Act]; border-width:2px; border-style:none none none solid; padding:0px 0px 0px 10px; margin-bottom:15px; }" +
+        ".resourceborder {border-color:[GroupBorder-Res]; border-width:2px; border-style:none none none solid; padding:0px 0px 0px 10px; margin-bottom:15px; }" +
         "";
 
     readonly static Dictionary<string, (string light, string dark)> CLEMcolours = new()
@@ -209,7 +212,8 @@ public class DescriptiveSummaryGenerator
         { "FontLight", ("floralwhite","#281A0E") },
     };
 
-    private Dictionary<string, (string light, string dark)> colours = new()
+    /// <summary>Provides the <c>string</c> operation.</summary>
+    private readonly Dictionary<string, (string light, string dark)> colours = new()
     {
         { "BodyBackground", ("white", "#101010") },
         { "BodyFont", ("black", "#d0d0d0") },
@@ -320,8 +324,12 @@ public class DescriptiveSummaryGenerator
     };
 
     /// <summary>
-    /// Method to generate the descriptive summary for a specified component.
+    /// Provides generate the descriptive summary for a specified component.
     /// </summary>
+    /// <param name="componentRoot">The componentRoot.</param>
+    /// <param name="filename">The filename.</param>
+    /// <param name="dark">The dark.</param>
+    /// <param name="format">The format.</param>
     public void GenerateSummaryForComponentAndChildren(IModel componentRoot, string filename, bool? dark = null, DescriptiveSummaryFormat? format = null)
     {
         ArgumentNullException.ThrowIfNull(componentRoot);
@@ -344,7 +352,7 @@ public class DescriptiveSummaryGenerator
         if (textToWrite.Contains("<canvas"))
         {
             Assembly assembly = Assembly.GetExecutingAssembly();
-            StreamReader textStreamReader = new StreamReader(assembly.GetManifestResourceStream("Models.Resources.CLEM.Chart.min.js"));
+            StreamReader textStreamReader = new(assembly.GetManifestResourceStream("Models.Resources.CLEM.Chart.min.js"));
             textToWrite = textToWrite.Replace("<!-- graphscript -->", $"<script>{textStreamReader.ReadToEnd()}</script>");
             textToWrite = UpdateCSSColours(textToWrite, graphColours);
         }
@@ -352,6 +360,9 @@ public class DescriptiveSummaryGenerator
     }
 
     // Recursively visit model and its children, appending descriptive summary fragments.
+    /// <summary>Provides the <c>AppendSummariesRecursively</c> operation.</summary>
+    /// <param name="model">The model.</param>
+    /// <param name="level">The level.</param>
     private void AppendSummariesRecursively(IModel model, int level)
     {
         if (model == null) return;
@@ -421,6 +432,10 @@ public class DescriptiveSummaryGenerator
         }
     }
 
+    /// <summary>Provides the <c>GetChildDescriptiveSummaries</c> operation.</summary>
+    /// <param name="provider">The provider.</param>
+    /// <param name="componentGroup">The componentGroup.</param>
+    /// <param name="markdown2Html">The markdown2Html.</param>
     private void GetChildDescriptiveSummaries(IDescriptiveSummaryProvider provider, ChildComponentGroup componentGroup, Func<string, string> markdown2Html = null)
     {
         if (!componentGroup.SelectedModels.Any() && string.IsNullOrEmpty(componentGroup.Missing)) return;
@@ -439,7 +454,7 @@ public class DescriptiveSummaryGenerator
                     case Memo memo:
                         if (provider.ReportMemosType == DescriptiveSummaryMemoReportingType.InPlace)
                         {
-                            AddMemos(new List<Memo> { memo });
+                            AddMemos([memo]);
                         }
                         break;
                     case IModel _:
@@ -460,12 +475,10 @@ public class DescriptiveSummaryGenerator
         }
     }
 
-    /// <summary>
-    /// Method to determine if notes property need to be displayed
-    /// </summary>
-    /// <param name="text">Note text</param>
-    /// <param name="useSimpleFormat">Switch to use the simple format style</param>
-    /// <param name="title">Label for title area</param>
+    /// <summary>Provides determine if notes property need to be displayed.</summary>
+    /// <param name="text">Note text.</param>
+    /// <param name="useSimpleFormat">Switch to use the simple format style.</param>
+    /// <param name="title">Label for title area.</param>
     private void AddNotes(string text, bool useSimpleFormat = false, string title = "Notes")
     {
         if (!string.IsNullOrEmpty(text))
@@ -482,10 +495,8 @@ public class DescriptiveSummaryGenerator
         }
     }
 
-    /// <summary>
-    /// Method to add memos
-    /// </summary>
-    /// <param name="memos">The list of memos to be added</param>
+    /// <summary>Provides add memos.</summary>
+    /// <param name="memos">The list of memos to be added.</param>
     private void AddMemos(IEnumerable<Memo> memos)
     {
         foreach (var memo in memos)
@@ -494,7 +505,10 @@ public class DescriptiveSummaryGenerator
         }
     }
 
-    private string MakeSafeFileName(string name)
+    /// <summary>Provides the <c>MakeSafeFileName</c> operation.</summary>
+    /// <param name="name">The name.</param>
+    /// <returns>The resulting value.</returns>
+    private static string MakeSafeFileName(string name)
     {
         if (string.IsNullOrEmpty(name)) return "Unnamed";
         var invalids = Path.GetInvalidFileNameChars();
@@ -502,9 +516,9 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Adds specified string to output stream
+    /// Adds specified string to output stream.
     /// </summary>
-    /// <param name="text">Text to add to output</param>
+    /// <param name="text">Text to add to output.</param>
     public void Append(string text)
     { 
         if (text.Length > 0)
@@ -518,25 +532,26 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Adds a line break to output stream (e.g. br tag for html)
+    /// Adds a line break to output stream (e.g. br tag for html).
     /// </summary>
     public void AddLineBreak()
     {
         if (OutputFormat == DescriptiveSummaryFormat.HTML)
         {
-            sb.AppendLine($"{GetIndentTabs}<br>");
+            sb.AppendLine($"{GetIndentTabs}<br/>");
         }
     }
 
     /// <summary>
-    /// Returns a line break snippet for the current output format including carriage return characters (e.g. br tag for html)
+    /// Returns a line break snippet for the current output format including carriage return characters (e.g. br tag for html).
     /// </summary>
+    /// <returns>The resulting value.</returns>
     public string DisplayLineBreak()
     {
         string htmlTag = "";
         if (OutputFormat == DescriptiveSummaryFormat.HTML)
         {
-            htmlTag = "<br>";
+            htmlTag = "<br/>";
         }
         return $"{htmlTag}{Environment.NewLine}{GetIndentTabs}";
     }
@@ -545,20 +560,20 @@ public class DescriptiveSummaryGenerator
     /// Returns the plural suffix for a given count.
     /// </summary>
     /// <param name="count">The count to evaluate. A count not 1 (negative, zero, or > 1) identifies the plural.</param>
-    /// <param name="word">The word to use (default empty to only return suffix)</param>
-    /// <param name="singularSuffix">Specify the singular suffix (default is empty string)</param>
-    /// <param name="pluralSuffix">Specify the plural suffix (default is 's")</param>
-    /// <returns>Returns the singular or plural word based on the specified count</returns>
-    public string DisplayPlural(int count, string word = "", string singularSuffix = "", string pluralSuffix = "s")
+    /// <param name="word">The word to use (default empty to only return suffix).</param>
+    /// <param name="singularSuffix">Specify the singular suffix (default is empty string).</param>
+    /// <param name="pluralSuffix">Specify the plural suffix (default is 's").</param>
+    /// <returns>Returns the singular or plural word based on the specified count.</returns>
+    public static string DisplayPlural(int count, string word = "", string singularSuffix = "", string pluralSuffix = "s")
     {
         return $"{word}{((count == 1) ? singularSuffix : pluralSuffix)}";
     }
 
     /// <summary>
-    /// Provide a bold formatted text snippet
+    /// Provides provide a bold formatted text snippet.
     /// </summary>
-    /// <param name="text">Text to bold</param>
-    /// <returns>Formatted snippet</returns>
+    /// <param name="text">Text to bold.</param>
+    /// <returns>Formatted snippet.</returns>
     public string DisplayBold(string text)
     {
         if (OutputFormat == DescriptiveSummaryFormat.HTML)
@@ -568,10 +583,10 @@ public class DescriptiveSummaryGenerator
     }   
 
     /// <summary>
-    /// Provide a italic formatted text snippet
+    /// Provides provide a italic formatted text snippet.
     /// </summary>
-    /// <param name="text">Text to italicize</param>
-    /// <returns>Formatted snippet</returns>
+    /// <param name="text">Text to italicize.</param>
+    /// <returns>Formatted snippet.</returns>
     public string DisplayItalic(string text)
     {
         if (OutputFormat == DescriptiveSummaryFormat.HTML)
@@ -581,10 +596,10 @@ public class DescriptiveSummaryGenerator
     }   
 
     /// <summary>
-    /// Provide a superscript formatted text snippet
+    /// Provides provide a superscript formatted text snippet.
     /// </summary>
-    /// <param name="text">Text to format as superscript</param>
-    /// <returns>Formatted snippet</returns>
+    /// <param name="text">Text to format as superscript.</param>
+    /// <returns>Formatted snippet.</returns>
     public string DisplaySuperScript(string text)
     {
         if (OutputFormat == DescriptiveSummaryFormat.HTML)
@@ -594,10 +609,10 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Provide a subscript formatted text snippet
+    /// Provides provide a subscript formatted text snippet.
     /// </summary>
-    /// <param name="text">Text to format as subscript</param>
-    /// <returns>Formatted snippet</returns>
+    /// <param name="text">Text to format as subscript.</param>
+    /// <returns>Formatted snippet.</returns>
     public string DisplaySubScript(string text)
     {
         if (OutputFormat == DescriptiveSummaryFormat.HTML)
@@ -607,10 +622,10 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Add a formatted parameter value entry
+    /// Provides add a formatted parameter value entry.
     /// </summary>
-    /// <param name="name">Name of parameter group</param>
-    /// <param name="text">Formatted text to display</param>
+    /// <param name="name">Name of parameter group.</param>
+    /// <param name="text">Formatted text to display.</param>
     public void AddSummaryParameterSnippet(string name, string text)
     {
         using (OpenBlock("entryHolder clearfix"))
@@ -619,6 +634,11 @@ public class DescriptiveSummaryGenerator
             AddBlockWithText(name, "parametername");
         }
     }
+    
+    /// <summary>Provides the <c>UpdateCSSColours</c> operation.</summary>
+    /// <param name="css">The css.</param>
+    /// <param name="dictionaryOfColours">The dictionaryOfColours.</param>
+    /// <returns>The resulting value.</returns>
     private string UpdateCSSColours(string css, Dictionary<string, (string light, string dark)> dictionaryOfColours)
     {
         // for each key in colours, replace in cssText
@@ -639,8 +659,9 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Create a table with specified columns
+    /// Provides create a table with specified columns.
     /// </summary>
+    /// <param name="columnHeadingLabels">The columnHeadingLabels.</param>
     public void CreateTable(IEnumerable<string> columnHeadingLabels)
     {
         string openTag = "|";
@@ -668,7 +689,7 @@ public class DescriptiveSummaryGenerator
         if (OutputFormat == DescriptiveSummaryFormat.Markdown)
         {
             sb.Append(GetIndentTabs+openTag);
-            foreach (var label in columnHeadingLabels)
+            foreach (string _ in columnHeadingLabels)
             {
                 sb.Append($"------{cellWrapEnd}");
             }
@@ -677,10 +698,10 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Adds a new row to an open table passing the column values
+    /// Adds a new row to an open table passing the column values.
     /// </summary>
-    /// <param name="columnValues">The string value to place in each cell</param>
-    /// <param name="enabled">A switch to determine if the row is enabled</param>
+    /// <param name="columnValues">The string value to place in each cell.</param>
+    /// <param name="enabled">A switch to determine if the row is enabled.</param>
     public void AddTableRow(IEnumerable<(string, bool)> columnValues, bool enabled)
     {
         string openTag = "|";
@@ -708,7 +729,7 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Close a table
+    /// Provides close a table.
     /// </summary>
     public void CloseTable()
     {
@@ -728,6 +749,8 @@ public class DescriptiveSummaryGenerator
         }
     }
 
+    /// <summary>Provides the <c>AddHTMLHeader</c> operation.</summary>
+    /// <param name="title">The title.</param>
     private void AddHTMLHeader(string title)
     {
         if (OutputFormat != DescriptiveSummaryFormat.HTML)
@@ -742,6 +765,7 @@ public class DescriptiveSummaryGenerator
         sb.AppendLine("<body>\r\n<!-- CLEMZoneBody -->");
     }
 
+    /// <summary>Provides the <c>AddHTMLFooter</c> operation.</summary>
     private void AddHTMLFooter()
     {
         if (OutputFormat != DescriptiveSummaryFormat.HTML)
@@ -751,6 +775,8 @@ public class DescriptiveSummaryGenerator
         sb.AppendLine("</html>");
     }
 
+    /// <summary>Provides the <c>AddDetails</c> operation.</summary>
+    /// <param name="component">The component.</param>
     private void AddDetails(IModel component)
     {
         AddBlockWithText($"{GetIndentTabs}You will need to keep refreshing this page to see changes relating to the last component selected", "detailsnote");
@@ -764,22 +790,20 @@ public class DescriptiveSummaryGenerator
 
         using (OpenBlock("componentContent"))
         {
-            //Model sim = (component as Model).Node.FindParent<Simulation>(relativeTo: component as Model, recurse: true);
-            //AddBlockWithText(sb, "entryHolder", $"{GetIndentTabs}Simulation: {sim.Name}");
-            AddBlockWithText($"{GetIndentTabs}Summary last created on {DateTime.Now.ToShortDateString()} at {DateTime.Now.ToShortTimeString()}");
+            AddBlockWithText($"{GetIndentTabs}Summary last created on {DateTime.Now:d} at {DateTime.Now:t}");
         }
     }
 
     /// <summary>
-    /// Add a block with specified text
+    /// Provides add a block with specified text.
     /// </summary>
-    /// <param name="text"></param>
-    /// <param name="classString"></param>
-    /// <param name="styleString"></param>
-    /// <param name="disabled"></param>
-    /// <param name="tag">HTML block type</param>
-    /// <param name="addTopBottomMargin"></param>
-    /// <param name="ignore"></param>
+    /// <param name="text">The text.</param>
+    /// <param name="classString">The classString.</param>
+    /// <param name="styleString">The styleString.</param>
+    /// <param name="disabled">The disabled.</param>
+    /// <param name="tag">HTML block type.</param>
+    /// <param name="addTopBottomMargin">The addTopBottomMargin.</param>
+    /// <param name="ignore">The ignore.</param>
     public void AddBlockWithText(string text, string classString = "",string styleString = "", bool disabled = false, string tag = "div", bool addTopBottomMargin = true, bool ignore = false)
     {
         using (OpenBlock(classString, styleString, tag: tag, disabled: disabled))
@@ -791,6 +815,14 @@ public class DescriptiveSummaryGenerator
     /// <summary>
     /// Opens a block and returns an IDisposable that will close it when disposed.
     /// </summary>
+    /// <param name="classString">The classString.</param>
+    /// <param name="styleString">The styleString.</param>
+    /// <param name="id">The id.</param>
+    /// <param name="disabled">The disabled.</param>
+    /// <param name="tag">The tag.</param>
+    /// <param name="addTopBottomMargin">The addTopBottomMargin.</param>
+    /// <param name="allowIgnore">The allowIgnore.</param>
+    /// <returns>The resulting value.</returns>
     public IDisposable OpenBlock(string classString = "", string styleString = "",
         string id = "", bool disabled = false, string tag = "div", bool addTopBottomMargin = true, bool allowIgnore = false)
     {
@@ -833,9 +865,9 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Close the most recently opened block and check id matches if provided.
+    /// Provides close the most recently opened block and check id matches if provided.
     /// </summary>
-    /// <param name="id">Label to identify the next block to close</param>
+    /// <param name="id">Label to identify the next block to close.</param>
     public void CloseMostRecentBlock(string id = "")
     {
         if (openBlockIds.Count == 0) return;
@@ -863,21 +895,19 @@ public class DescriptiveSummaryGenerator
         }
     }
 
-    /// <summary>
-    /// Small disposable used to close a div when the using scope ends.
-    /// </summary>
-    private sealed class BlockScope : IDisposable
+    /// <summary>Represents small disposable used to close a div when the using scope ends.</summary>
+    private sealed class BlockScope(DescriptiveSummaryGenerator parent, bool ignore = false) : IDisposable
     {
-        private readonly DescriptiveSummaryGenerator parent;
-        private readonly bool ignore;
+        /// <summary>Provides the <c>parent</c> operation.</summary>
+        private readonly DescriptiveSummaryGenerator parent = parent ?? throw new ArgumentNullException(nameof(parent));
+        /// <summary>Represents the <c>ignore</c> value.</summary>
+        private readonly bool ignore = ignore;
+        /// <summary>Indicates whether disposed.</summary>
         private bool disposed;
 
-        public BlockScope(DescriptiveSummaryGenerator parent, bool ignore = false)
-        {
-            this.parent = parent ?? throw new ArgumentNullException(nameof(parent));
-            this.ignore = ignore;
-        }
-
+        /// <summary>
+        /// Provides the <c>Dispose</c> operation.
+        /// </summary>
         public void Dispose()
         {
             if (disposed) return;
@@ -890,12 +920,12 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Create an error link snipped with specified text
+    /// Provides create an error link snipped with specified text.
     /// </summary>
-    /// <param name="errorString"></param>
-    /// <param name="htmlTags"></param>
-    /// <returns></returns>
-    public string DisplayErrorSnippet(string errorString = "Error", bool htmlTags = true)
+    /// <param name="errorString">The errorString.</param>
+    /// <param name="htmlTags">The htmlTags.</param>
+    /// <returns>The <see cref="string"/> value.</returns>
+    public static string DisplayErrorSnippet(string errorString = "Error", bool htmlTags = true)
     {
         string htmlStart = String.Empty;
         string htmlEnd = (htmlTags) ? "</span>" : string.Empty;
@@ -907,17 +937,17 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Create a html snippet for a given value
+    /// Create a html snippet for a given value.
     /// </summary>
-    /// <param name="value">The value to report</param>
-    /// <param name="errorString">Error text when missing</param>
-    /// <param name="entryStyle">Style of snippet</param>
-    /// <param name="htmlTags">Include html tags</param>
-    /// <param name="warnZero">Format as warning ? 0 if zero</param>
-    /// <param name="errorNotSet">Format as error if value not set or default</param>
+    /// <param name="value">The value to report.</param>
+    /// <param name="errorString">Error text when missing.</param>
+    /// <param name="entryStyle">Style of snippet.</param>
+    /// <param name="htmlTags">Include html tags.</param>
+    /// <param name="warnZero">Format as warning ? 0 if zero.</param>
+    /// <param name="errorNotSet">Format as error if value not set or default.</param>
     /// <param name="spanClass">Override the default 'setvalue' class to use.</param>
-    /// <returns>HTML span snippet</returns>
-    public string DisplaySummaryValueSnippet<T>(T value, string errorString = "Not set", HTMLSummaryStyle entryStyle = HTMLSummaryStyle.Default, bool htmlTags = true, bool warnZero = false, bool errorNotSet = false, string spanClass = "")
+    /// <returns>HTML span snippet.</returns>
+    public static string DisplaySummaryValueSnippet<T>(T value, string errorString = "Not set", HTMLSummaryStyle entryStyle = HTMLSummaryStyle.Default, bool htmlTags = true, bool warnZero = false, bool errorNotSet = false, string spanClass = "")
     {
         string errorClass = "errorValue";
         switch (entryStyle)
@@ -1011,7 +1041,7 @@ public class DescriptiveSummaryGenerator
         if (!zeroFound && !isMissingOrEmpty && !isNaN && value.ToString() != "NaN")
         {
             // Format numerics using current culture with appropriate grouping and decimal separators.
-            string formatted = null;
+            string formatted;
             try
             {
                 TypeCode tc = Type.GetTypeCode(value.GetType());
@@ -1067,15 +1097,15 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Create a summary html snippet from a list of values
+    /// Create a summary html snippet from a list of values.
     /// </summary>
-    /// <param name="value">A list of value to report</param>
-    /// <param name="errorString">Error text when missing</param>
-    /// <param name="entryStyle">Style of snippet</param>
-    /// <param name="htmlTags">Include html tags</param>
-    /// <param name="warnZero">Display warning if value is zero</param>
-    /// <returns>HTML span snippet</returns>
-    public string DisplaySummaryValueSnippet<T>(IList<T> value, string errorString = "Not set", HTMLSummaryStyle entryStyle = HTMLSummaryStyle.Default, bool htmlTags = true, bool warnZero = false)
+    /// <param name="value">A list of value to report.</param>
+    /// <param name="errorString">Error text when missing.</param>
+    /// <param name="entryStyle">Style of snippet.</param>
+    /// <param name="htmlTags">Include html tags.</param>
+    /// <param name="warnZero">Display warning if value is zero.</param>
+    /// <returns>HTML span snippet.</returns>
+    public static string DisplaySummaryValueSnippet<T>(IList<T> value, string errorString = "Not set", HTMLSummaryStyle entryStyle = HTMLSummaryStyle.Default, bool htmlTags = true, bool warnZero = false)
     {
         string result = string.Empty;
         if (value.Any())
@@ -1094,14 +1124,14 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Create a summary resource type link as html snippet
+    /// Provides create a summary resource type link as html snippet.
     /// </summary>
-    /// <param name="value">The value to report</param>
-    /// <param name="errorString">Error text when missing</param>
-    /// <param name="htmlTags">Include html tags</param>
-    /// <param name="nullGeneralYards">replace empty with general yards</param>
-    /// <returns>HTML span snippet</returns>
-    public string DisplaySummaryResourceTypeSnippet(string value, string errorString = "Not set", bool htmlTags = true, bool nullGeneralYards = false)
+    /// <param name="value">The value to report.</param>
+    /// <param name="errorString">Error text when missing.</param>
+    /// <param name="htmlTags">Include html tags.</param>
+    /// <param name="nullGeneralYards">Replace empty with general yards.</param>
+    /// <returns>HTML span snippet.</returns>
+    public static string DisplaySummaryResourceTypeSnippet(string value, string errorString = "Not set", bool htmlTags = true, bool nullGeneralYards = false)
     {
         string spanClass = "resourceValue";
         string errorClass = "errorValue";
@@ -1130,23 +1160,19 @@ public class DescriptiveSummaryGenerator
     }
 
     /// <summary>
-    /// Get the file extension to use based on the descriptive summary format provided.
+    /// Provides get the file extension to use based on the descriptive summary format provided.
     /// </summary>
-    /// <param name="format">Descriptive summary format required</param>
-    /// <returns>file extension with full stop</returns>
+    /// <param name="format">Descriptive summary format required.</param>
+    /// <returns>File extension with full stop.</returns>
     public static string FileExtensionToUse(DescriptiveSummaryFormat format)
     {
-        switch (format)
+        return format switch
         {
-            case DescriptiveSummaryFormat.HTML:
-                return ".html";
-            case DescriptiveSummaryFormat.Markdown:
-                return ".md";
-            case DescriptiveSummaryFormat.Text:
-                return ".txt";
-            default:
-                return ".txt";
-        }
+            DescriptiveSummaryFormat.HTML => ".html",
+            DescriptiveSummaryFormat.Markdown => ".md",
+            DescriptiveSummaryFormat.Text => ".txt",
+            _ => ".txt",
+        };
     }
 
 }

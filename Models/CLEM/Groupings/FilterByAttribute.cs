@@ -1,4 +1,5 @@
-﻿using Models.CLEM.Interfaces;
+using Models.CLEM.Extras;
+using Models.CLEM.Interfaces;
 using Models.CLEM.Resources;
 using Models.Core;
 using Models.Core.Attributes;
@@ -13,7 +14,7 @@ using System.Reflection;
 namespace Models.CLEM.Groupings
 {
     ///<summary>
-    /// Individual filter rule based on Attribute exists or associated value
+    /// Represents individual filter rule based on Attribute exists or associated value.
     ///</summary> 
     [Serializable]
     [ViewName("UserInterface.Views.GridView")]
@@ -26,7 +27,7 @@ namespace Models.CLEM.Groupings
     public class FilterByAttribute : Filter, IValidatableObject
     {
         /// <summary>
-        /// Attribute tag to filter by
+        /// Gets or sets the attribute tag to filter by.
         /// </summary>
         [Description("Attribute tag")]
         [Core.Display(Order = 1)]
@@ -34,7 +35,7 @@ namespace Models.CLEM.Groupings
         public string AttributeTag { get; set; }
 
         /// <summary>
-        /// Style to assess attribute
+        /// Gets or sets a value specifying an event handler responding to <c>Commencing</c> for Style to assess attribute.
         /// </summary>
         [Description("Assessment style")]
         [Core.Display(Order = 4)]
@@ -45,8 +46,8 @@ namespace Models.CLEM.Groupings
         [EventSubscribe("Commencing")]
         protected void OnSimulationCommencing(object sender, EventArgs e)
         {
-            List<ValidationResult> results = new List<ValidationResult>();
-            ValidationContext context = new ValidationContext(this, null, null);
+            List<ValidationResult> results = [];
+            ValidationContext context = new(this, null, null);
             if (Validator.TryValidateObject(this, context, results, true))
             {
                 Initialise();
@@ -140,62 +141,8 @@ namespace Models.CLEM.Groupings
         /// <inheritdoc/>
         public override void BuildRule()
         {
-            if (Rule is null)
-            {
-                Rule = Compile<IFilterable>();
-            }
+            Rule ??= Compile<IFilterable>();
         }
-
-        ///// <summary>
-        ///// Convert sort to string
-        ///// </summary>
-        ///// <returns></returns>
-        //public override string ToString()
-        //{
-        //    return FilterString(false);
-        //}
-
-        ///// <summary>
-        ///// Convert filter to html string
-        ///// </summary>
-        ///// <returns></returns>
-        //public string ToHTMLString()
-        //{
-        //    return FilterString(true);
-        //}
-
-        //private string FilterString(bool htmltags)
-        //{
-        //    using StringWriter filterWriter = new();
-        //    filterWriter.Write($"Filter:");
-        //    bool trueFalse = IsOperatorTrueFalseTest();
-        //    if (FilterStyle == AttributeFilterStyle.Exists | trueFalse)
-        //    {
-        //        bool nothingAdded = true;
-        //        if (trueFalse)
-        //        {
-        //            if (Operator == ExpressionType.IsFalse | Value?.ToString().ToLower() == "false")
-        //            {
-        //                filterWriter.Write(" does not have");
-        //                nothingAdded = false;
-        //            }
-        //        }
-
-        //        if (nothingAdded)
-        //        {
-        //            filterWriter.Write(" has");
-        //        }
-
-        //        filterWriter.Write($" attribute {CLEMModel.DisplaySummaryValueSnippet(AttributeTag, "No tag", htmlTags: htmltags, entryStyle: HTMLSummaryStyle.Filter)}");
-        //    }
-        //    else
-        //    {
-        //        filterWriter.Write($" Attribute {CLEMModel.DisplaySummaryValueSnippet(AttributeTag, "No tag", htmlTags: htmltags, entryStyle: HTMLSummaryStyle.Filter)}");
-        //        filterWriter.Write($" {CLEMModel.DisplaySummaryValueSnippet(OperatorToSymbol(), "Unknown operator", htmlTags: htmltags, entryStyle: HTMLSummaryStyle.Filter)}");
-        //        filterWriter.Write($" {CLEMModel.DisplaySummaryValueSnippet(Value?.ToString(), "No value", htmlTags: htmltags, entryStyle: HTMLSummaryStyle.Filter)}");
-        //    }
-        //    return filterWriter.ToString();
-        //}
 
         #region validation
         /// <inheritdoc/>
@@ -206,7 +153,7 @@ namespace Models.CLEM.Groupings
             {
                 if ((Value is null || Value.ToString() == "") & !(Operator == ExpressionType.IsTrue | Operator == ExpressionType.IsFalse))
                 {
-                    memberNames = new string[] { "Missing filter compare value" };
+                    memberNames = ["Missing filter compare value"];
                     yield return new ValidationResult($"A value to compare with the Attribute tag is required for [f={Name}] in [f={(Parent as CLEMModel).NameWithParent}]", memberNames);
                 }
             }
@@ -220,7 +167,7 @@ namespace Models.CLEM.Groupings
                         {
                             if (!bool.TryParse(Value.ToString(), out _))
                             {
-                                memberNames = new string[] { "Invalid value" };
+                                memberNames = ["Invalid value"];
                                 yield return new ValidationResult($"The value [{Value}] is not valid for the [{Operator}] operator selected for [f={Name}] in [f={(Parent as CLEMModel).NameWithParent}].{Environment.NewLine}Expecting True or False", memberNames);
                             }
                         }
@@ -232,14 +179,14 @@ namespace Models.CLEM.Groupings
                         {
                             if (!bool.TryParse(Value.ToString(), out _))
                             {
-                                memberNames = new string[] { "Invalid value" };
+                                memberNames = ["Invalid value"];
                                 yield return new ValidationResult($"The value [{Value}] is not valid for the [{Operator}] operator selected for [f={Name}] in [f={(Parent as CLEMModel).NameWithParent}].{Environment.NewLine}Expecting True or False, or blank entry", memberNames);
                             }
                         }
 
                         break;
                     default:
-                        memberNames = new string[] { "Invalid operator" };
+                        memberNames = ["Invalid operator"];
                         yield return new ValidationResult($"The [{Operator}] operator is not valid for attribute filtering using the [Exists] style for [f={Name}] in [f={(Parent as CLEMModel).NameWithParent}]{Environment.NewLine}Expecting [IsTrue], [IsFalse], [Equals] or [NotEquals]", memberNames);
                         break;
                 }

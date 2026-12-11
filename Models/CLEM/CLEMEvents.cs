@@ -1,4 +1,5 @@
-﻿using Models.CLEM.Activities;
+using Models.CLEM.Activities;
+using Models.CLEM.Extras;
 using Models.Core;
 using Models.Core.Attributes;
 using Newtonsoft.Json;
@@ -11,9 +12,8 @@ using System.Linq;
 namespace Models.CLEM
 {
     /// <summary>
-    /// Clock component to handle all CLEM specific timing events
+    /// Represents clock component to handle all CLEM specific timing events.
     /// </summary>
-    /// <version>1.0</version>
     [Serializable]
     [ViewName("UserInterface.Views.PropertyView")]
     [PresenterName("UserInterface.Presenters.PropertyPresenter")]
@@ -25,88 +25,120 @@ namespace Models.CLEM
     public class CLEMEvents : CLEMModel, IValidatableObject
     {
         /// <summary>
-        /// Access to the APSIM Clock (parent)
+        /// Access to the APSIM Clock (parent).
         /// </summary>
         [Link] public Clock Clock { get; set; }
 
-        /// <summary>CLEM initialise occurs once at start of simulation and is first chance for checking setup before use</summary>
+        /// <summary>CLEM initialise occurs once at start of simulation and is first chance for checking setup before use.</summary>
         public event EventHandler CLEMInitialise;
-        /// <summary>CLEM initialise Resources occurs once at start of simulation</summary>
+
+        /// <summary>CLEM initialise Resources occurs once at start of simulation.</summary>
         public event EventHandler CLEMInitialiseResource;
-        /// <summary>CLEM initialise Activity occurs once at start of simulation</summary>
+
+        /// <summary>CLEM initialise Activity occurs once at start of simulation.</summary>
         public event EventHandler CLEMInitialiseActivity;
-        /// <summary>CLEM validate all data entry</summary>
+
+        /// <summary>CLEM validate all data entry.</summary>
         public event EventHandler CLEMValidate;
-        /// <summary>CLEM start of timestep event</summary>
+
+        /// <summary>CLEM start of time step event.</summary>
         public event EventHandler CLEMStartOfTimeStep;
-        /// <summary>CLEM set labour availability after start of timestep and financial considerations.</summary>
+
+        /// <summary>CLEM set labour availability after start of time step and financial considerations.</summary>
         public event EventHandler CLEMUpdateLabourAvailability;
-        /// <summary>CLEM update pasture</summary>
+
+        /// <summary>CLEM update pasture.</summary>
         public event EventHandler CLEMUpdatePasture;
-        /// <summary>CLEM detach pasture</summary>
+
+        /// <summary>CLEM detach pasture.</summary>
         public event EventHandler CLEMDetachPasture;
-        /// <summary>CLEM pasture has been added and is ready for use</summary>
+
+        /// <summary>CLEM pasture has been added and is ready for use.</summary>
         public event EventHandler CLEMPastureReady;
-        /// <summary>CLEM cut and carry</summary>
+
+        /// <summary>CLEM cut and carry.</summary>
         public event EventHandler CLEMDoCutAndCarry;
-        /// <summary>CLEM allow any tasks needed prior to births such as last pregnancy energy calculations</summary>
+
+        /// <summary>CLEM allow any tasks needed prior to births such as last pregnancy energy calculations.</summary>
         public event EventHandler CLEMAnimalBeforeBreeding;
-        /// <summary>CLEM Do Animal (Ruminant and Other) Breeding and milk calculations</summary>
+
+        /// <summary>CLEM Do Animal (Ruminant and Other) Breeding and milk calculations.</summary>
         public event EventHandler CLEMAnimalBreeding;
-        /// <summary>Get potential intake. This includes suckling milk consumption</summary>
+
+        /// <summary>Get potential intake. This includes suckling milk consumption.</summary>
         public event EventHandler CLEMPotentialIntake;
-        /// <summary>Request and allocate resources to all Activities based on UI Tree order of priority. Some activities will obtain resources here and perform actions later</summary>
+
+        /// <summary>Request and allocate resources to all Activities based on UI Tree order of priority. Some activities will obtain resources here and perform actions later.</summary>
         public event EventHandler CLEMPostRuminantConsumption;
-        /// <summary>Evnt to allow Activities to collect manure created. Need to intercept manure creation to allow collection from APSIM paddock linkage</summary>
+
+        /// <summary>Evnt to allow Activities to collect manure created. Need to intercept manure creation to allow collection from APSIM paddock linkage.</summary>
         public event EventHandler CLEMCollectManure;
-        /// <summary>Request and perform the collection of manure after resources are allocated and manure produced in time step</summary>
+
+        /// <summary>Request and perform the collection of manure after resources are allocated and manure produced in time step.</summary>
         public event EventHandler CLEMGetResourcesRequired;
-        /// <summary>CLEM Calculate Animals (Ruminant and Other) milk production</summary>
+
+        /// <summary>CLEM Calculate Animals (Ruminant and Other) milk production.</summary>
         public event EventHandler CLEMAnimalMilkProduction;
-        /// <summary>CLEM Calculate Animals(Ruminant and Other) weight gain</summary>
+
+        /// <summary>CLEM Calculate Animals(Ruminant and Other) weight gain.</summary>
         public event EventHandler CLEMAnimalWeightGain;
-        /// <summary>CLEM Calculate Animals(Ruminant and Other) weight gain</summary>
-        public event EventHandler CLEMDailyASPIMForageTake;
-        /// <summary>CLEM Do Animal (Ruminant and Other) death</summary>
+
+        /// <summary>CLEM Do Animal (Ruminant and Other) death.</summary>
         public event EventHandler CLEMAnimalDeath;
-        /// <summary>CLEM Do Animal (Ruminant and Other) milking</summary>
+
+        /// <summary>CLEM Do Animal (Ruminant and Other) milking.</summary>
         public event EventHandler CLEMAnimalMilking;
-        /// <summary>CLEM Calculate ecological state after all deaths and before management</summary>
+
+        /// <summary>CLEM Calculate ecological state after all deaths and before management.</summary>
         public event EventHandler CLEMCalculateEcologicalState;
-        /// <summary>CLEM Do animal marking so complete before undertaking management decisions</summary>
+
+        /// <summary>CLEM Do animal marking so complete before undertaking management decisions.</summary>
         public event EventHandler CLEMAnimalMark;
-        /// <summary>CLEM Do Animal (Ruminant and Other) Herd Management (adjust breeders and sires etc.)</summary>
+
+        /// <summary>CLEM Do Animal (Ruminant and Other) Herd Management (adjust breeders and sires etc.).</summary>
         public event EventHandler CLEMAnimalManage;
-        /// <summary>CLEM stock animals to pasture availability or other metrics</summary>
+
+        /// <summary>CLEM stock animals to pasture availability or other metrics.</summary>
         public event EventHandler CLEMAnimalStock;
-        /// <summary>CLEM sell animals to market including transporting and labour</summary>
+
+        /// <summary>CLEM sell animals to market including transporting and labour.</summary>
         public event EventHandler CLEMAnimalSell;
-        /// <summary>CLEM buy animals including transporting and labour</summary>
+
+        /// <summary>CLEM buy animals including transporting and labour.</summary>
         public event EventHandler CLEMPreFinalise;
-        /// <summary>CLEM buy animals including transporting and labour</summary>
+
+        /// <summary>CLEM buy animals including transporting and labour.</summary>
         public event EventHandler CLEMAnimalBuy;
-        /// <summary>CLEM Age your resources (eg. Decompose Fodder, Age your labour, Age your Animals)</summary>
+
+        /// <summary>CLEM Age your resources (eg. Decompose Fodder, Age your labour, Age your Animals).</summary>
         public event EventHandler CLEMAgeResources;
-        /// <summary>CLEM event to calculate monthly herd summary</summary>
+
+        /// <summary>CLEM event to calculate monthly herd summary.</summary>
         public event EventHandler CLEMHerdSummary;
-        /// <summary>CLEM finalize time-step before end</summary>
+
+        /// <summary>CLEM finalize time step before end.</summary>
         public event EventHandler CLEMFinalizeTimeStep;
-        /// <summary>CLEM end of timestep event</summary>
+
+        /// <summary>CLEM end of time step event.</summary>
         public event EventHandler CLEMEndOfTimeStep;
-        /// <summary>CLEM event to ensure all pending transactions are processed</summary>
+
+        /// <summary>CLEM event to ensure all pending transactions are processed.</summary>
         public event EventHandler CLEMManagePendingTransactions;
 
+        /// <summary>The start of the time step.</summary>
         private DateTime timeStepStart;
+        
+        /// <summary>The end of the time step.</summary>
         private DateTime timeStepEnd;
 
         /// <summary>
-        /// CLEM time-step
+        /// Gets or sets a value specifying the time step type to use.
         /// </summary>
         [Description("Time-step")]
         public TimeStepTypes TimeStep { get; set; } = TimeStepTypes.Monthly;
 
         /// <summary>
-        /// Custom time-step (days)
+        /// Gets or sets the custom time step in days.
         /// </summary>
         [Description("Custom time-step (in days)")]
         [Core.Display(VisibleCallback = "IsCustomIntervalPropertyVisible")]
@@ -114,7 +146,7 @@ namespace Models.CLEM
         public int CustomTimeStep { get; set; }
 
         /// <summary>
-        /// Ecological indicators calculation interval (in months, 1 monthly, 12 annual)
+        /// Gets or sets the ecological indicators calculation interval (in months, 1 monthly, 12 annual).
         /// </summary>
         [System.ComponentModel.DefaultValueAttribute(12)]
         [Description("Ecological indicators interval (months)")]
@@ -122,7 +154,7 @@ namespace Models.CLEM
         public int EcologicalIndicatorsCalculationInterval { get; set; }
 
         /// <summary>
-        /// End of month to calculate ecological indicators
+        /// Gets or sets a value specifying the end of month to calculate ecological indicators.
         /// </summary>
         [System.ComponentModel.DefaultValueAttribute(7)]
         [Description("First month for ecological indicators")]
@@ -130,40 +162,43 @@ namespace Models.CLEM
         public MonthsOfYear EcologicalIndicatorsCalculationMonth { get; set; }
 
         /// <summary>
-        /// Custom interval (days)
+        /// Gets the current interval.
         /// </summary>
+        /// <remarks>
+        /// This will be based on the time step type, the current number of days in the current month (monthly), or the
+        /// custom time step provided.</remarks>
         [JsonIgnore]
         public int Interval { get; private set; }
 
         /// <summary>
-        /// The index of the current interval
+        /// Gets the index of the current interval.
         /// </summary>
         [JsonIgnore]
         public int IntervalIndex { get; private set; } = 0;
 
         /// <summary>
-        /// Month this ecological indicators calculation is next due.
+        /// Gets the month this ecological indicators calculation is next due.
         /// </summary>
         [JsonIgnore]
         public DateTime EcologicalIndicatorsNextDueDate { get; private set; }
 
         /// <summary>
-        /// The start date of the current time-step
+        /// Gets the start date of the current time step.
         /// </summary>
         [JsonIgnore]
         public DateTime TimeStepStart { get { return timeStepStart; } }
 
         /// <summary>
-        /// The end date of the current time-step
+        /// Gets the end date of the current time step.
         /// </summary>
         [JsonIgnore]
         public DateTime TimeStepEnd { get { return timeStepEnd; } }
 
         /// <summary>
-        /// Determine if the specified date is within the current time-step
+        /// Provides a value indicating whether a specified date is within the current time step.
         /// </summary>
-        /// <param name="date">The date to check</param>
-        /// <returns>True if date is in the current time-step</returns>
+        /// <param name="date">The date to check.</param>
+        /// <returns>True if the date is within the current time step, otherwise false.</returns>
         public bool IsDateInTimeStep(DateTime date)
         {
             if (date >= timeStepStart && date <= timeStepEnd)
@@ -177,11 +212,11 @@ namespace Models.CLEM
         }
 
         /// <summary>
-        /// Determine the number of days form start of the current time-step to specified date
+        /// Provides the number of days form start of the current time step to specified date.
         /// </summary>
-        /// <param name="date">The date to consider</param>
-        /// <param name="fromStart">Switch to calculate from the start</param>
-        /// <returns>The number of days</returns>
+        /// <param name="date">The date to consider.</param>
+        /// <param name="fromStart">A value indicating whether to calculate from the start.</param>
+        /// <returns>The number of days.</returns>
         public int DaysToDate(DateTime date, bool fromStart = true)
         {
             if (!IsDateInTimeStep(date))
@@ -200,10 +235,10 @@ namespace Models.CLEM
         }
 
         /// <summary>
-        /// Provides the date range of the time-step containing the specified date based on the time-step Interval and simulation start date
+        /// Provides the date range of the time step containing the specified date based on the time step Interval and simulation start date.
         /// </summary>
-        /// <param name="date">The date to find</param>
-        /// <returns>(start, end) DateTime Tuple containing the specified date</returns>
+        /// <param name="date">The date to find.</param>
+        /// <returns>(Start, end) DateTime Tuple containing the specified date.</returns>
         public (DateTime start, DateTime end) GetTimeStepRangeContainingDate(DateTime date)
         {
             switch (TimeStep)
@@ -220,6 +255,8 @@ namespace Models.CLEM
                     return (date, date);
             }
         }
+        /// <summary>Moves to a time step based on a date.</summary>
+        /// <param name="fromDate">The fromDate.</param>
         private void SetNextTimeStep(DateTime fromDate)
         {
             timeStepStart = fromDate;
@@ -235,10 +272,10 @@ namespace Models.CLEM
         }
 
         /// <summary>
-        /// Calculates the time-step interval index for a given date.
+        /// Calculates the time step interval index for a given date.
         /// </summary>
-        /// <param name="date"></param>
-        /// <returns></returns>
+        /// <param name="date">The date.</param>
+        /// <returns>Thew interval index.</returns>
         public int CalculateTimeStepIntervalIndex(DateTime date)
         {
             if (date < Clock.StartDate)
@@ -260,22 +297,22 @@ namespace Models.CLEM
         /// <summary>
         /// Determines whether the custom interval property is available based on TimeStepTypes set by user.
         /// </summary>
-        /// <returns>Boolean indicating whether to display custom interval property</returns>
+        /// <returns>True if the custom interval property should be displayed, otherwise false.</returns>
         public bool IsCustomIntervalPropertyVisible()
         {
             return TimeStep == TimeStepTypes.Custom;
         }
 
         /// <summary>
-        /// Method to determine if this is the month to calculate ecological indicators
+        /// Provides a value indicating if this is the month to calculate ecological indicators.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>True if ecological indicators calculation due, otherwise false.</returns>
         public bool IsEcologicalIndicatorsCalculationDue()
         {
             return IsDateInTimeStep(EcologicalIndicatorsNextDueDate);
         }
 
-        /// <summary>Data stores to clear at start of month</summary>
+        /// <summary>An event handler responding to <c>CLEMEndOfTimeStep</c> for handling the event.</summary>
         /// <param name="sender">The sender.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         [EventSubscribe("CLEMEndOfTimeStep")]
@@ -285,12 +322,19 @@ namespace Models.CLEM
                 EcologicalIndicatorsNextDueDate = EcologicalIndicatorsNextDueDate.AddMonths(EcologicalIndicatorsCalculationInterval);
         }
 
-        /// <summary>An event handler to perform any start of simulation tasks</summary>
+        /// <summary>An event handler responding to <c>StartOfSimulation</c> for handling the event.</summary>
         /// <param name="sender">The sender.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         [EventSubscribe("StartOfSimulation")]
         protected virtual void OnStartOfSimulation(object sender, EventArgs e)
         {
+            if (TimeStep == TimeStepTypes.Monthly)
+            {
+                DateTime checkEndDate = new(Clock.EndDate.Year, Clock.EndDate.Month, DateTime.DaysInMonth(Clock.EndDate.Year, Clock.EndDate.Month));
+                if (Clock.EndDate < checkEndDate)
+                    Clock.EndDate = checkEndDate;
+            }
+
             SetInterval();
             SetNextTimeStep(Clock.StartDate);
 
@@ -301,7 +345,23 @@ namespace Models.CLEM
         }
 
         /// <summary>
-        /// Method to define interval in days from TimeStepType
+        /// Provides initialisation for unit tests.
+        /// </summary>
+        public void OnStartUnitTest()
+        {
+            if (TimeStep == TimeStepTypes.Monthly)
+            {
+                DateTime checkEndDate = new(Clock.EndDate.Year, Clock.EndDate.Month, DateTime.DaysInMonth(Clock.EndDate.Year, Clock.EndDate.Month));
+                if (Clock.EndDate < checkEndDate)
+                    Clock.EndDate = checkEndDate;
+            }
+
+            SetInterval();
+            SetNextTimeStep(Clock.StartDate);
+        }
+
+        /// <summary>
+        /// Sets the interval in days based on the current Time Step Type.
         /// </summary>
         public void SetInterval()
         {
@@ -326,7 +386,7 @@ namespace Models.CLEM
             }
         }
 
-        /// <summary>Fire all setup CLEM events in order at the StartOfDay of start of time step date</summary>
+        /// <summary>An event handler responding to <c>StartOfDay</c> for handling the event.</summary>
         /// <param name="sender">The sender.</param>
         /// <param name="args">The <see cref="EventArgs"/> instance containing the event data.</param>
         [EventSubscribe("StartOfDay")]
@@ -344,15 +404,16 @@ namespace Models.CLEM
             }
         }
 
-        /// <summary>Fire ruminant growth ready to take pasture</summary>
+        /// <summary>An event handler responding to <c>DoManagement</c> for handling the event.</summary>
         /// <param name="sender">The sender.</param>
         /// <param name="args">The <see cref="EventArgs"/> instance containing the event data.</param>
-        [EventSubscribe("DoStock")]
-        protected virtual void OnAPSIMStock(object sender, EventArgs args)
+        [EventSubscribe("DoManagement")]
+        protected virtual void OnAPSIMDoManagement(object sender, EventArgs args)
         {
+            // trialing running these at the start of the time step to allow the daily inputs and outputs to be applied to APSIM models as they run through the CLEM interval.
             // CLEM events performed at the EndOfDay at end of the current time step
             // APSIM is now happy that the time step is over and so we can clean up CLEM and this will report all at end of time-step as previously occurred in monthly time steps.
-            if (Clock.Today == timeStepEnd)
+            if (Clock.Today == timeStepStart)
             {
                 CLEMPastureReady?.Invoke(this, args);
                 CLEMDoCutAndCarry?.Invoke(this, args);
@@ -363,18 +424,11 @@ namespace Models.CLEM
                 CLEMGetResourcesRequired?.Invoke(this, args);
                 CLEMAnimalWeightGain?.Invoke(this, args);
                 CLEMPostRuminantConsumption?.Invoke(this, args);
-            }
-
-            // allow access to daily time step of APSIM models to remove daily intake from forages when CLEM is not running on daily time step 
-            CLEMDailyASPIMForageTake?.Invoke(this, args);
-
-            if (Clock.Today == timeStepEnd)
-            {
                 CLEMCollectManure?.Invoke(this, args);
             }
         }
 
-        /// <summary>Fire all completion CLEM events in order at the EndOfDay of end of time step date</summary>
+        /// <summary>An event handler responding to <c>EndOfDay</c> for handling the event.</summary>
         /// <param name="sender">The sender.</param>
         /// <param name="args">The <see cref="EventArgs"/> instance containing the event data.</param>
         [EventSubscribe("EndOfDay")]
@@ -400,7 +454,7 @@ namespace Models.CLEM
                 CLEMFinalizeTimeStep?.Invoke(this, args);
                 CLEMEndOfTimeStep?.Invoke(this, args);
 
-                SetNextTimeStep(Clock.Today.AddDays(1));
+                SetNextTimeStep(timeStepStart.AddDays(Interval));
             }
         }
 
@@ -411,33 +465,33 @@ namespace Models.CLEM
         {
             if (Clock.StartDate.ToShortDateString() == "1/01/0001")
             {
-                string[] memberNames = new string[] { "Clock.StartDate" };
-                yield return new ValidationResult($"Invalid start date {Clock.StartDate.ToShortDateString()}", memberNames);
+                string[] memberNames = ["Clock.StartDate"];
+                yield return new ValidationResult($"Invalid start date {Clock.StartDate:d}", memberNames);
             }
             if (Clock.EndDate.ToShortDateString() == "1/01/0001")
             {
-                string[] memberNames = new string[] { "Clock.EndDate" };
-                yield return new ValidationResult($"Invalid end date {Clock.EndDate.ToShortDateString()}", memberNames);
+                string[] memberNames = ["Clock.EndDate"];
+                yield return new ValidationResult($"Invalid end date {Clock.EndDate:d}", memberNames);
             }
             if (Clock.EndDate <= Clock.StartDate)
             {
-                string[] memberNames = new string[] { "Clock.EndDate" };
-                yield return new ValidationResult($"Invalid end date {Clock.EndDate.ToShortDateString()}. End of simulation must be after the start of the simulation.", memberNames);
+                string[] memberNames = ["Clock.EndDate"];
+                yield return new ValidationResult($"Invalid end date {Clock.EndDate:d}. End of simulation must be after the start of the simulation.", memberNames);
             }
 
             if (TimeStep == TimeStepTypes.Monthly & Clock.StartDate.Day != 1)
             {
-                string[] memberNames = new string[] { "Clock.StartDate" };
-                yield return new ValidationResult($"CLEM must commence on the first day of a month when using monthly time step. Invalid start date {Clock.StartDate.ToShortDateString()}", memberNames);
+                string[] memberNames = ["Clock.StartDate"];
+                yield return new ValidationResult($"CLEM must commence on the first day of a month when using monthly time step. Invalid start date {Clock.StartDate:d}", memberNames);
             }
             if (TimeStep == TimeStepTypes.Custom & CustomTimeStep <= 0)
             {
-                string[] memberNames = new string[] { "Custom time-step" };
+                string[] memberNames = ["Custom time-step"];
                 yield return new ValidationResult($"A custom time-step greater than [0] must be supplied when using the custom time step style", memberNames);
             }
         }
 
-        /// <summary>An event handler to allow us to validate properties and setup</summary>
+        /// <summary>An event handler responding to <c>CLEMValidate</c> for handling the event.</summary>
         /// <param name="sender">The sender.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         [EventSubscribe("CLEMValidate")]
@@ -447,25 +501,42 @@ namespace Models.CLEM
                 return;
 
             // validation is performed here
-            // this is done by this component as it is outside of the CLEM/Market branch and needs to be handled itself.
-            if (Clock.StartDate.Year > 1) // avoid checking if clock not set.
+            // this is done by this component as it is outside of the CLEM/Market branch and needs to handle itself.
+            int loopCount = 0;
+            if (Clock.StartDate.Year > 1)
             {
                 if ((int)EcologicalIndicatorsCalculationMonth >= Clock.StartDate.Month)
                 {
-                    DateTime trackDate = new DateTime(Clock.StartDate.Year, (int)EcologicalIndicatorsCalculationMonth, Clock.StartDate.Day);
+                    DateTime trackDate = new(Clock.StartDate.Year, (int)EcologicalIndicatorsCalculationMonth, Clock.StartDate.Day);
                     while (trackDate.AddMonths(-EcologicalIndicatorsCalculationInterval) >= Clock.Today)
                     {
                         trackDate = trackDate.AddMonths(-EcologicalIndicatorsCalculationInterval);
+                        loopCount++;
+                        if (loopCount > 1000)
+                        {
+                            throw new ApsimXException(this, "Problem setting Ecological Indicators Calculation Month. Stuck in trackdate calculation loop. Please contact developers via APSIM GitHub Issues.");
+                        }
                     }
 
                     EcologicalIndicatorsNextDueDate = trackDate;
                 }
                 else
                 {
-                    EcologicalIndicatorsNextDueDate = new DateTime(Clock.StartDate.Year, (int)EcologicalIndicatorsCalculationMonth, Clock.StartDate.Day);
+                    int day = Clock.StartDate.Day;
+                    if (TimeStep == TimeStepTypes.Monthly)
+                    {
+                        day = 1;
+                    }
+
+                    EcologicalIndicatorsNextDueDate = new DateTime(Clock.StartDate.Year, (int)EcologicalIndicatorsCalculationMonth, day);
                     while (Clock.StartDate > EcologicalIndicatorsNextDueDate)
                     {
                         EcologicalIndicatorsNextDueDate = EcologicalIndicatorsNextDueDate.AddMonths(EcologicalIndicatorsCalculationInterval);
+                        loopCount++;
+                        if (loopCount > 1000)
+                        {
+                            throw new ApsimXException(this, "Problem setting Ecological Indicators Calculation Month. Stuck in trackdate calculation loop. Please contact developers via APSIM GitHub Issues.");
+                        }
                     }
                 }
             }
@@ -474,3 +545,5 @@ namespace Models.CLEM
         #endregion
     }
 }
+
+

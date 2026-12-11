@@ -1,6 +1,7 @@
 using APSIM.Numerics;
 using DocumentFormat.OpenXml.Bibliography;
 using Models.CLEM.Activities;
+using Models.CLEM.Extras;
 using Models.CLEM.Interfaces;
 using Models.Core;
 using Models.Core.Attributes;
@@ -17,7 +18,7 @@ namespace Models.CLEM.Resources
 {
 
     /// <summary>
-    /// This stores the initialisation parameters for a Cohort of a specific Ruminant Type.
+    /// Represents a cohort of individual ruminants.
     /// </summary>
     [Serializable]
     [ViewName("UserInterface.Views.PropertyView")]
@@ -30,42 +31,50 @@ namespace Models.CLEM.Resources
     [Version(1, 0, 1, "")]
     [HelpUri(@"Content/Features/Resources/Ruminants/RuminantInitialCohort.htm")]
     [MinimumTimeStepPermitted(TimeStepTypes.Daily)]
-    [ModelAssociations(associatedModels: new Type[] { typeof(RuminantParametersGeneral) }, associationStyles: new ModelAssociationStyle[] { ModelAssociationStyle.DescendentOfRuminantType })]
+    [ModelAssociations(associatedModels: [typeof(RuminantParametersGeneral)], associationStyles: [ModelAssociationStyle.DescendentOfRuminantType])]
     public class RuminantTypeCohort : CLEMModel, IValidatableObject
     {
+        /// <summary>The set previous conception value.</summary>
         private SetPreviousConception setPreviousConception = null;
+        
+        /// <summary>The ruminant herd component.</summary>
         [Link]
-        private RuminantHerd ruminantHerd = null;
+        private readonly RuminantHerd ruminantHerd = null;
+        
+        /// <summary>The resources holder component.</summary>
         [Link]
-        private ResourcesHolder resources = null;
+        private readonly ResourcesHolder resources = null;
 
         /// <summary>
-        /// Associated Ruminant Herd
+        /// Gets the associated Ruminant Herd.
         /// </summary>
         public RuminantHerd AssociatedHerd { get { return ruminantHerd; } }
 
         /// <summary>
-        /// Sex
+        /// Gets or sets a value specifying the sex.
         /// </summary>
         [Description("Sex")]
         [Required]
         public Sex Sex { get; set; }
 
         /// <summary>
-        /// Provides the age in a user friendly format of "years (optional), months (optional), days"
+        /// Gets or sets the age of the cohort.
         /// </summary>
         [Description("Age")]
         public AgeSpecifier AgeDetails { get; set; } = new int[] { 0, 12, 0 };
 
         /// <summary>
-        /// Standard deviation of starting age. Use 0 to use age specified only
+        /// Gets or sets the standard deviation of starting age.
         /// </summary>
+        /// <remarks>
+        /// Use 0 to use age specified only.
+        /// </remarks>
         [Description("Standard deviation of age (0 Age only)")]
         [Required, GreaterThanEqualValue(0)]
         public double AgeSD { get; set; }
 
         /// <summary>
-        /// Age in days
+        /// Gets the age in days.
         /// </summary>
         [JsonIgnore]
         public int Age 
@@ -79,7 +88,7 @@ namespace Models.CLEM.Resources
         }
 
         /// <summary>
-        /// Starting Number
+        /// Gets or sets the number of individuals.
         /// </summary>
         [Description("Number of individuals")]
         [Required, GreaterThanEqualValue(0)]
@@ -87,7 +96,7 @@ namespace Models.CLEM.Resources
         public double Number { get; set; } = 1;
 
         /// <summary>
-        /// Starting Weight
+        /// Gets or sets the live weight.
         /// </summary>
         [Description("Live weight (kg)")]
         [Units("kg")]
@@ -95,64 +104,93 @@ namespace Models.CLEM.Resources
         public double Weight { get; set; }
 
         /// <summary>
-        /// Standard deviation of starting weight. Use 0 to use starting weight only
+        /// Gets or sets the standard deviation of live weight.
         /// </summary>
+        /// <remarks>
+        /// Use 0 to use live weight only.
+        /// </remarks>
         [Description("Standard deviation of weight (0 weight only)")]
         [Required, GreaterThanEqualValue(0)]
         public double WeightSD { get; set; }
 
         /// <summary>
-        /// Style of calculating the intial fat and protein mass of the indivdiual
+        /// Gets or sets a value specifying the style of calculating the initial fat and protein mass of the individual.
         /// </summary>
         [Description("Style of assigning initial fat and protein")]
         [Required, GreaterThanEqualValue(0)]
         public InitialiseFatProteinAssignmentStyle InitialFatProteinStyle { get; set; } = InitialiseFatProteinAssignmentStyle.NotProvided;
 
         /// <summary>
-        /// Values to use in initialising initial fat and protein mass (fat, muscle protein, visceral protein (optional))
+        /// Gets or sets the values to use in initialising initial fat and protein mass.
         /// </summary>
+        /// <remarks>
+        /// Fat, muscle protein, visceral protein (optional).
+        /// </remarks>
         [Description("Values for assigning initial fat and protein")]
         public double[] InitialFatProteinValues { get; set; }
 
         /// <summary>
-        /// Is suckling?
+        /// Gets or sets a value specifying whether the individuals are suckling.
         /// </summary>
         [Description("Still suckling")]
         [Required]
         public bool Suckling { get; set; } = false;
 
         /// <summary>
-        /// Breeding sire?
+        /// Gets or sets a value specifying whether the individuals are breeding sires.
         /// </summary>
         [Description("Breeding sire?")]
         [Required]
         public bool Sire { get; set; } = false;
 
         /// <summary>
-        /// Display number of individuals
+        /// Gets a value indicating whether this cohort belongs to an initial cohorts list.
         /// </summary>
         public bool DisplayNumber { get { return Parent is RuminantInitialCohorts; } }
 
         /// <summary>
-        /// Define the proportion of fleece to include at creation
+        /// Gets or sets the proportion of fleece to include at creation.
         /// </summary>
         [Description("Proportion of size adjusted standard fleece weight present")]
         [Required, Proportion]
         public double ProportionFleecePresent { get; set; }
 
         /// <summary>
-        /// Managed pasture name to move to
+        /// Gets or sets the managed pasture in which to place individuals when created.
         /// </summary>
         [Description("Pasture to place on")]
         [Core.Display(Type = DisplayType.DropDown, Values = "GetResourcesAvailableByName", ValuesArgs = new object[] { new object[] { "Not specified", typeof(GrazeFoodStore) } })]
         public string ManagedPastureName { get; set; } = "Not specified";
 
         /// <summary>
-        /// Managed pasture to move to
+        /// Gets or sets the managed pasture component where individals are placed.
         /// </summary>
         public GrazeFoodStoreType ManagedPasture { get; set; }
 
-        /// <summary>An event handler to allow us to initialise ourselves.</summary>
+        /// <summary>An event handler responding to <c>CLEMInitialise</c> for handling the event.</summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        [EventSubscribe("CLEMInitialise")]
+        private void OnCLEMInitialiseWeight(object sender, EventArgs e)
+        {
+            // if weight = 0 then calculate weight from ruminant based on normalised weight for age
+            if (Weight == 0)
+            {
+                RuminantType parentRum = this.Node.FindParent<RuminantType>(recurse: true);
+                if (parentRum is null)
+                    return;
+
+                Ruminant ruminant;
+                if (Sex == Sex.Female)
+                    ruminant = new RuminantFemale(new DateTime(1900, 1, 1), parentRum.Parameters, Age, 0, 0, this);
+                else
+                    ruminant = new RuminantMale(new DateTime(1900, 1, 1), parentRum.Parameters, Age, 0, 0, this);
+
+                Weight = ruminant.Weight.NormalisedForAge;
+            }
+        }
+
+        /// <summary>An event handler responding to <c>CLEMInitialiseResource</c> for handling the event.</summary>
         /// <param name="sender">The sender.</param>
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         [EventSubscribe("CLEMInitialiseResource")]
@@ -164,50 +202,45 @@ namespace Models.CLEM.Resources
             {
                 ManagedPasture = resources.FindResourceType<ResourceBaseWithTransactions, IResourceType>(this, ManagedPastureName, OnMissingResourceActionTypes.ReportErrorAndStop, OnMissingResourceActionTypes.ReportErrorAndStop) as GrazeFoodStoreType;
             }
-            //if (ManagedPasture is null)
-            //{
-            //    if (Parent is RuminantInitialCohorts allCohorts && allCohorts.ManagedPasture is not null)
-            //    {
-            //        ManagedPasture = allCohorts.ManagedPasture;
-            //    }
-            //}
         }
 
         /// <summary>
-        /// Create the individual ruminant animals using the Cohort parameterisations.
+        /// Creates the individual ruminants using the cohort details.
         /// </summary>
-        /// <param name="initialAttributes">The initial attributes found from parent</param>
-        /// <param name="date">The date these individuals are created</param>
-        /// <param name="ruminantType">The breed parameters if overwritten</param>
-        /// <returns>List of ruminants</returns>
+        /// <param name="initialAttributes">The initial attributes found from parent.</param>
+        /// <param name="date">The date these individuals are created.</param>
+        /// <param name="ruminantType">The breed parameters if overwritten.</param>
+        /// <returns>List of ruminants.</returns>
         public List<Ruminant> CreateIndividuals(List<ISetAttribute> initialAttributes, DateTime date, RuminantType ruminantType = null)
         {
-            List<ISetAttribute> localAttributes = new ();
+            List<ISetAttribute> localAttributes = [];
             // add any whole herd attributes
             if (initialAttributes != null)
                 localAttributes.AddRange(initialAttributes);
             // Add any attributes defined at the cohort level
-            localAttributes.AddRange(Structure.FindChildren<ISetAttribute>().ToList());
+            localAttributes.AddRange([.. Structure.FindChildren<ISetAttribute>()]);
 
             return CreateIndividuals(Convert.ToInt32(this.Number, CultureInfo.InvariantCulture), localAttributes, date, ruminantType);
         }
 
         /// <summary>
-        /// Create the individual ruminant animals using the Cohort parameterisations.
+        /// Creates the individual ruminants using the cohort details and assigning unique ids.
         /// </summary>
-        /// <param name="number">The number of individuals to create</param>
-        /// <param name="initialAttributes">The initial attributes found from parent and this cohort</param>
-        /// <param name="date">The date these individuals are created</param>
-        /// <param name="ruminantType">The breed parameters if overwritten</param>
-        /// <param name="getUniqueID">Switch to determine if unique id is assigned. Not needed when added to purchase list</param>
-        /// <returns>List of ruminants</returns>
+        /// <param name="number">The number of individuals to create.</param>
+        /// <param name="initialAttributes">The initial attributes found from parent and this cohort.</param>
+        /// <param name="date">The date these individuals are created.</param>
+        /// <param name="ruminantType">The breed parameters if overwritten.</param>
+        /// <param name="getUniqueID">
+        /// A value specifying if a unique id is assigned. Not needed when added to purchase list.
+        /// </param>
+        /// <returns>List of ruminants.</returns>
         public List<Ruminant> CreateIndividuals(int number, List<ISetAttribute> initialAttributes, DateTime date, RuminantType ruminantType = null, bool getUniqueID = true)
         {
             if (number <= 0) 
-                return new();
+                return [];
 
-            List<Ruminant> individuals = new();
-            initialAttributes ??= new();
+            List<Ruminant> individuals = [];
+            initialAttributes ??= [];
             setPreviousConception = Structure.FindChild<SetPreviousConception>();
 
             RuminantType parent = ruminantType;
@@ -242,6 +275,10 @@ namespace Models.CLEM.Resources
             return individuals;
         }
 
+        /// <summary>Selects a weight from a normal distribution.</summary>
+        /// <param name="mean">The mean weight.</param>
+        /// <param name="sd">The standard deviation.</param>
+        /// <returns>A weight to use.</returns>
         private double GetWeightFromNormalDistribution(double mean, double sd)
         {
             if (sd == 0)
@@ -268,22 +305,22 @@ namespace Models.CLEM.Resources
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if (Age == 0)
-                yield return new ValidationResult($"New born individuals [Age = 0] are not permitted in initial herd for [r={NameWithParent}]", new string[] { "AgeDetails" });
+                yield return new ValidationResult($"New born individuals [Age = 0] are not permitted in initial herd for [r={NameWithParent}]", ["AgeDetails"]);
 
-            string[] valueLabels = new string[] { "Fat", "Muscle protein", "Visceral protein" };
+            string[] valueLabels = ["Fat", "Muscle protein", "Visceral protein"];
             if (ruminantHerd.RuminantGrowActivity.IncludeFatAndProtein == false)
                 yield break; 
 
             if(InitialFatProteinStyle == InitialiseFatProteinAssignmentStyle.NotProvided)
             {
-                yield return new ValidationResult($"Initial fat and protein values are required in all [r=RuminantTypeCohort] for the specified ruminant growth model.{Environment.NewLine}Set the Style of assigning initial fat and protein in all [r=Cohorts] of [r=InitialCohortList] and [SpecifyRuminant] components.", new string[] { "InitialFatProteinValues" });
+                yield return new ValidationResult($"Initial fat and protein values are required in all [r=RuminantTypeCohort] for the specified ruminant growth model.{Environment.NewLine}Set the Style of assigning initial fat and protein in all [r=Cohorts] of [r=InitialCohortList] and [SpecifyRuminant] components.", ["InitialFatProteinValues"]);
             }
 
             if (InitialFatProteinValues is null)
             {
                 if (InitialFatProteinStyle == InitialiseFatProteinAssignmentStyle.EstimateFromRelativeCondition)
                     yield break;
-                yield return new ValidationResult("Initial fat and protein values are required in all [r=RuminantTypeCohort] for the specified ruminant growth model", new string[] { "InitialFatProteinValues" });
+                yield return new ValidationResult("Initial fat and protein values are required in all [r=RuminantTypeCohort] for the specified ruminant growth model", ["InitialFatProteinValues"]);
                 yield break;
             }
 
@@ -303,7 +340,7 @@ namespace Models.CLEM.Resources
 
             if (InitialFatProteinValues is not null && InitialFatProteinValues.Length < entries)
             {
-                yield return new ValidationResult($"Insufficient values provided for initial fat and protein mass. {entries} values are required for specified ruminant growth model", new string[] { "InitialFatProteinValues" });
+                yield return new ValidationResult($"Insufficient values provided for initial fat and protein mass. {entries} values are required for specified ruminant growth model", ["InitialFatProteinValues"]);
             }
 
             // if proportion check all values are 0-1
@@ -313,19 +350,10 @@ namespace Models.CLEM.Resources
                 {
                     if (InitialFatProteinValues[i] < 0 | InitialFatProteinValues[i] > 1)
                     {
-                        yield return new ValidationResult($"Value for initial [{valueLabels[i]}] proportion of empty body weight must be between 0 and 1", new string[] { "InitialFatProteinValues" });
+                        yield return new ValidationResult($"Value for initial [{valueLabels[i]}] proportion of empty body weight must be between 0 and 1", ["InitialFatProteinValues"]);
                     }
                 }
             }
-
-            //// check paddock exists if used.
-            //if (ManagedPastureName is not null && ManagedPastureName != "" && ManagedPastureName.StartsWith("Not specified") == false)
-            //{
-            //    GrazeFoodStoreType grazeFoodStore = FindInScope<GrazeFoodStoreType>(ManagedPastureName);
-            //    if (grazeFoodStore == null)
-            //        yield return new ValidationResult($"Could not find the GrazeFoodStore (pasture) in which to place new individuals from {this.NameWithParent}", new string[] { "ManagedPastureName" });
-            //}
-
             // ToDo check that fleece prop hasn't been set when no wool growth included.
         }
 
@@ -333,6 +361,9 @@ namespace Models.CLEM.Resources
 
     }
 }
+
+
+
 
 
 

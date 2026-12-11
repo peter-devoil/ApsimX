@@ -1,3 +1,4 @@
+using Models.CLEM.Extras;
 using Models.CLEM.Activities;
 using Models.CLEM.Interfaces;
 using Models.CLEM.Resources;
@@ -13,20 +14,21 @@ namespace Models.CLEM.DescriptiveSummary;
 /// managing summary blocks and formatting options.
 /// </summary>
 /// <remarks>This class defines the core functionality for building descriptive summaries,  including methods for
-/// opening and closing summary blocks, generating headers,  and formatting summaries based on the provided model. It is
+/// Opening and closing summary blocks, generating headers,  and formatting summaries based on the provided model. It is
 /// designed to be  extended by derived classes to customize the summary generation process.</remarks>
 public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
 {
     /// <inheritdoc/>
     protected DescriptiveSummaryGenerator generator = null!;
+    
     /// <inheritdoc/>
-    protected readonly List<string> openingBlocks = new List<string>();
+    protected readonly List<string> openingBlocks = [];
+    
     /// <inheritdoc/>
-    protected readonly List<string> innerBlocks = new List<string>();
+    protected readonly List<string> innerBlocks = [];
 
     /// <summary>
-    /// The model instance the provider is currently summarising. Set by the resolver or when the
-    /// interface entry points are invoked.
+    /// Gets or sets the model instance the provider is currently summarising. Set by the resolver or when the interface entry points are invoked.
     /// </summary>
     public IModel Model { get; set; }
 
@@ -36,26 +38,26 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
     public CLEMModel CLEMModel => Model as CLEMModel;
 
     /// <summary>
-    /// Allow external code (or resolver) to set the model explicitly.
+    /// Provides allow external code (or resolver) to set the model explicitly.
     /// </summary>
-    /// <param name="model">Model instance</param>
+    /// <param name="model">Model instance.</param>
     public virtual void SetModel(IModel model)
     {
         Model = model ?? throw new ArgumentNullException(nameof(model));
-        CurrentAncestorList ??= new List<string>();
+        CurrentAncestorList ??= [];
     }
 
     /// <summary>
-    /// Method to set the current summary generator for the provider to use.
+    /// Provides set the current summary generator for the provider to use.
     /// </summary>
-    /// <param name="generator">Descriptive summary generator to use</param>
+    /// <param name="generator">Descriptive summary generator to use.</param>
     /// <exception cref="ArgumentNullException"></exception>
     public virtual void SetGenerator(DescriptiveSummaryGenerator generator)
     {
         this.generator = generator ?? throw new ArgumentNullException(nameof(generator));
         openingBlocks.Clear();
         innerBlocks.Clear();
-        CurrentAncestorList ??= new List<string>();
+        CurrentAncestorList ??= [];
     }
 
     /// <inheritdoc/>
@@ -70,8 +72,9 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
 
     /// <inheritdoc/>
     public HTMLSummaryStyle SummaryStyle { get; set; } = HTMLSummaryStyle.Default;
+    
     /// <inheritdoc/>
-    public List<string> CurrentAncestorList { get; set; } = new();
+    public List<string> CurrentAncestorList { get; set; } = [];
 
     /// <inheritdoc/>
     public int NestedLevel { get; set; } = 0;
@@ -81,6 +84,7 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
 
     /// <inheritdoc/>
     public bool FormatForParentControl => NestedLevel > 1; // generator.IndentIndex > 0; //CurrentAncestorList?.Count > 0;
+    
     /// <inheritdoc/>
     public DescriptiveSummaryMemoReportingType ReportMemosType { get; set; } = DescriptiveSummaryMemoReportingType.InPlace;
 
@@ -88,7 +92,7 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
     public virtual void BuildSummary()
     {
         if (Model is ResourceBaseWithTransactions)
-            generator.AddBlockWithText($"No details for {generator.DisplaySummaryResourceTypeSnippet(Model.GetType().Name)}.");
+            generator.AddBlockWithText($"No details for {DescriptiveSummaryGenerator.DisplaySummaryResourceTypeSnippet(Model.GetType().Name)}.");
         else
             generator.AddBlockWithText($"No details for {Model.GetType().Name}.");
     }
@@ -126,7 +130,7 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
             string units = (cm as IResourceType).Units;
             if (units != "NA")
             {
-                generator.AddBlockWithText($"This resource is measured in {generator.DisplaySummaryValueSnippet(units, errorNotSet: true)}", "entryHolder");
+                generator.AddBlockWithText($"This resource is measured in {DescriptiveSummaryGenerator.DisplaySummaryValueSnippet(units, errorNotSet: true)}", "entryHolder");
             }
 
         }
@@ -153,13 +157,10 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
 
         if (Model is CLEMActivityBase cmab)
         {
-            //string tooltip = "";
             string divText = "";
-
             switch (cmab.OnPartialResourcesAvailableAction)
             {
                 case OnPartialResourcesAvailableActionTypes.ReportErrorAndStop:
-                    //tooltip = "Error and Stop on insufficient resources";
                     divText = "Stop";
                     break;
                 case OnPartialResourcesAvailableActionTypes.SkipActivity:
@@ -217,6 +218,10 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
             {
                 SummaryStyle = HTMLSummaryStyle.Helper;
             }
+            else if (Model.GetType() == typeof(ActivitiesHolder))
+                SummaryStyle = HTMLSummaryStyle.Activity;
+            else if (Model.GetType() == typeof(ResourcesHolder))
+                SummaryStyle = HTMLSummaryStyle.Resource;
             else if (Model.GetType().IsSubclassOf(typeof(CLEMActivityBase)))
                 SummaryStyle = HTMLSummaryStyle.Activity;
             else if (Model is CLEMEvents)
@@ -224,7 +229,6 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
                 SummaryStyle = HTMLSummaryStyle.Default;
                 sub = true;
             }
-
         }
 
         switch (SummaryStyle)
@@ -270,33 +274,46 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
                 break;
         }
 
+        bool folder = false;
+        string classString = "";
+        if (Model.GetType().Name.Contains("Folder") || Model.GetType().Name.Contains("Holder"))
+        {
+            overall = $"{((SummaryStyle == HTMLSummaryStyle.Resource)?"resource":"activity")}border";
+            folder = true;
+        }
+        else
+        {
+            classString = $"holder{((sub == false) ? "main" : "sub")}";
+        }
+
         bool firstDisabledBlock = !Model.Enabled && generator.CurrentlyDisabled == false;
 
-        generator.OpenBlock($"holder{((sub == false) ? "main" : "sub")} {overall} {(firstDisabledBlock ? "disabledcomponent" : "")}", id: $"{Model.Name}_opening", disabled: !Model.Enabled);
+        generator.OpenBlock($"{classString} {overall} {(firstDisabledBlock ? "disabledcomponent" : "")}", id: $"{Model.Name}_opening", disabled: !Model.Enabled);
         openingBlocks.Add($"{Model.Name}_opening");
-        //using (generator.OpenBlock($"clearfix {overall}banner{extra}"))
-        using (generator.OpenBlock($"componentBanner {extra} clearfix")) //{extra}
+        if (folder == false)
         {
-            GetSummaryNameTypeHeader(firstDisabledBlock);
+            using (generator.OpenBlock($"componentBanner {extra} clearfix")) 
+            {
+                GetSummaryNameTypeHeader(firstDisabledBlock);
+            }
+            generator.OpenBlock($"componentContent {overall} {extra}", id: $"{Model.Name}_content");
+            openingBlocks.Add($"{Model.Name}_content");
         }
-        //generator.OpenBlock($"{overall}content{((extra != "") ? extra : "")}", id: $"{Model.Name}_content");
-        generator.OpenBlock($"componentContent {extra}", id: $"{Model.Name}_content");
-        openingBlocks.Add($"{Model.Name}_content");
     }
 
     /// <summary>
-    /// Provide a list of child types to include or ignore from summary for the given model
+    /// Provides provide a list of child types to include or ignore from summary for the given model.
     /// </summary>
-    /// <returns>List of child model groups to handle</returns>
+    /// <returns>List of child model groups to handle.</returns>
     public virtual List<ChildComponentGroup> GetChildrenInSummary()
     {
         return [];
     }
 
     /// <summary>
-    /// Provide a list of child types to include or ignore from summary for the given model
+    /// Provides provide a list of child types to include or ignore from summary for the given model.
     /// </summary>
-    /// <returns>Full list of child model groups to handle</returns>
+    /// <returns>Full list of child model groups to handle.</returns>
     public virtual IEnumerable<ChildComponentGroup> HandleChildrenInSummary()
     {
         var modelsToSummarise = GetChildrenInSummary();
@@ -322,8 +339,9 @@ public abstract class DescriptiveSummaryProvider : IDescriptiveSummaryProvider
     }
 
     /// <summary>
-    /// Returns the opacity value for this component in the summary display
+    /// Returns the opacity value for this component in the summary display.
     /// </summary>
+    /// <returns>The resulting value.</returns>
     public double SummaryOpacity()
     {
         return ((!Model.Enabled & (!FormatForParentControl | (FormatForParentControl & Model.Parent.Enabled))) ? 0.4 : 1.0);

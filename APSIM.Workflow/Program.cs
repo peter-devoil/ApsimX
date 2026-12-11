@@ -1,15 +1,15 @@
 using CommandLine;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Console;
 using System.Diagnostics;
 using Humanizer;
+using APSIM.Workflow.Verbs;
+using System.Threading;
+using System.Globalization;
 
 namespace APSIM.Workflow;
-
 
 /// <summary>
 /// Main program class for the APSIM.Workflow application.
@@ -23,7 +23,6 @@ public class Program
     public static List<string> apsimFilePaths = new();
 
     private static ILogger<Program> logger;
-
 
     /// <summary> Main entry point for APSIM.WorkFlow</summary>
     /// <param name="args">command line arguments</param>
@@ -39,56 +38,27 @@ public class Program
         });
         logger = loggerFactory.CreateLogger<Program>();
 
-        Parser.Default.ParseArguments<Options>(args).WithParsed(RunOptions).WithNotParsed(HandleParseError);
+        Parser.Default.ParseArguments<LocationsOptions, SimCountOptions, AzureJobsOptions, JobCompleteOptions>(args)
+            .WithParsed<LocationsOptions>(RunLocations)
+            .WithParsed<SimCountOptions>(RunSimCount)
+            .WithParsed<AzureJobsOptions>(RunAzureJobs)
+            .WithParsed<JobCompleteOptions>(RunJobComplete)
+            .WithNotParsed(HandleParseError);
 
         return exitCode;
     }
 
-
-    /// <summary>Runs the application with the specified options.</summary>
-    /// <param name="options"></param>
-    private static void RunOptions(Options options)
+    /// <summary>Prints the absolute paths of the validation files.</summary>
+    /// <param name="options">The locations options.</param>
+    private static void RunLocations(LocationsOptions options)
     {
         try
         {
-            if (options.SplitFiles != null)
-            {
-                FileSplitter.Run(options.DirectoryPath, options.SplitFiles, Path.GetDirectoryName(options.DirectoryPath) + "/", logger);
-                return;
-            }
-            else if (options.ValidationLocations)
-            {
-                if (options.Verbose)
-                    logger.LogInformation("Validation locations:");
+            if (options.Verbose)
+                logger.LogInformation("Validation locations:");
 
-                foreach (string dir in ValidationLocationUtility.GetValidationFilePaths())
-                {
-                    Console.WriteLine(dir);
-                }
-            }
-            else if (options.SimulationCount)
-            {
-                Console.WriteLine(ValidationLocationUtility.GetSimulationCount());
-            }
-            if (!string.IsNullOrEmpty(options.DirectoryPath))
-            {
-                Stopwatch stopwatch = new Stopwatch();
-                stopwatch.Start();
-                try
-                {
-                    PrepareAndSubmitWorkflowJob(options);
-                    stopwatch.Stop();
-                }
-                catch (Exception ex)
-                {
-                    logger.LogError($"Validation workflow error: {ex.Message}\n{ex.StackTrace}");
-                    stopwatch.Stop();
-                    logger.LogInformation($"Workflow failed after: {stopwatch.Elapsed.Humanize()}");
-                    exitCode = 1;
-                }
-
-                logger.LogInformation($"Validation workflow completed successfully in {stopwatch.Elapsed.Humanize()}");
-            }
+            foreach (string dir in ValidationLocationUtility.GetValidationFilePaths())
+                Console.WriteLine(dir);
         }
         catch (Exception ex)
         {
@@ -97,46 +67,115 @@ public class Program
         }
     }
 
-    private static void PrepareAndSubmitWorkflowJob(Options options)
+    /// <summary>Prints the number of simulations/validation locations available.</summary>
+    /// <param name="options">The simulation count options.</param>
+    private static void RunSimCount(SimCountOptions options)
     {
-        WorkFloFileUtilities.CreateValidationWorkFloFile(options);
-        if (options.Verbose)
-            logger.LogInformation("Validation workflow file created.");
-
-        bool zipFileCreated = PayloadUtilities.CreateZipFile(options.DirectoryPath, options.Verbose);
-        if (options.Verbose && zipFileCreated)
-            logger.LogInformation("Zip file created.");
-
-        if (zipFileCreated & exitCode == 0)
+        try
         {
-            if (options.Verbose)
-                logger.LogInformation("Submitting workflow job to Azure.");
-
-            PayloadUtilities.SubmitWorkFloJob(options.DirectoryPath).Wait();
+            Console.WriteLine(ValidationLocationUtility.GetValidationFilePaths().Length);
         }
-        else if (zipFileCreated & exitCode != 0)
+        catch (Exception ex)
         {
-            logger.LogError("There was an issue with the validation workflow. Please check the logs for more details.");
+            logger.LogError("Error: " + ex.Message);
+            exitCode = 1;
         }
-        else throw new Exception("There was an issue organising the files for submittal to Azure.\n");
-
-
-
     }
 
-    /// <summary>
-    /// Prints the contents of the split directory.
-    /// </summary>
-    /// <param name="splitDirectory">The path to the split directory.</param>
-    private static void PrintSplitDirectoryContents(string splitDirectory)
+    /// <summary>Notifies the A.V.A server that a job has completed.</summary>
+    /// <param name="options">The job complete options.</param>
+    private static void RunJobComplete(JobCompleteOptions options)
     {
-        logger.LogInformation(splitDirectory);
-        logger.LogInformation($"Files in {splitDirectory}:");
-        foreach (string file in Directory.GetFiles(splitDirectory))
+        try
         {
-            logger.LogInformation("  " + Path.GetFileName(file));
+            string payload = AvaUtilities.BuildPayload(
+                options.PullRequestNumber,
+                options.FullCommitHash,
+                options.JobPath,
+                options.JobTime,
+                AvaUtilities.ReadLogLines(options.LogFile));
+            using var client = new System.Net.Http.HttpClient();
+            AvaUtilities.PostAsync(client, payload, AvaUtilities.JobCompleteRoute).GetAwaiter().GetResult();
+            logger.LogInformation("A.V.A server notified that the job is complete.");
         }
-        logger.LogInformation("");
+        catch (Exception ex)
+        {
+            logger.LogError("Error: " + ex.Message);
+            exitCode = 1;
+        }
+    }
+
+    /// <summary>Creates the Azure pool and submits the validation jobs.</summary>
+    /// <param name="options">The Azure jobs options.</param>
+    private static void RunAzureJobs(AzureJobsOptions options)
+    {
+        Stopwatch stopwatch = new Stopwatch();
+        stopwatch.Start();
+        int jobCount = 0;
+        try
+        {
+            string[] validationPaths = ValidationLocationUtility.GetValidationFilePaths();
+            if (validationPaths.Length < 1)
+                throw new Exception("A list of validation paths must be provided to continue.");
+
+            // Create a pool name using the PR number and commit SHA.
+            string shortCommitSha = options.CommitHash.Substring(0, 6);
+            string poolName = $"{options.PullRequestNumber}-{shortCommitSha}";
+            string nowDateString = DateTime.UtcNow.ToString("yyyy-MM-dd-HH-mm-ss", CultureInfo.InvariantCulture);
+            string jobName = $"{nowDateString}-acceptance-tests-pr-{options.PullRequestNumber}";
+
+            // Create the environment variable dictionary for use further on
+            // from the environment variable string.
+            Dictionary<string, string> envDict = [];
+            foreach (string line in options.EnvString.Split(
+                [ "\r\n", "\n" ],
+                StringSplitOptions.RemoveEmptyEntries))
+            {
+                // Split only on the first '=' since values (e.g. base64 keys) may themselves contain '='.
+                string[] values = line.Split('=', 2);
+                envDict.Add(values[0], values[1]);
+            }
+
+            if (options.PreStartPool)
+            {
+                Azure.CreatePool(envDict["AZURE_PRIMARY_ACCESS_KEY"], poolName, isAutoscaling: false);
+                return;
+            }
+
+            // Add PO Stats specific environment variables
+            envDict.Add("AUTHOR", options.GitHubAuthorID);
+            envDict.Add("COMMIT_SHA", shortCommitSha);
+            envDict.Add("FULL_COMMIT_HASH", options.CommitHash);
+
+            logger.LogInformation($"An Azure batch pool called {poolName} successfully created!");
+            Azure.CreateJobs(
+                envDict["AZURE_PRIMARY_ACCESS_KEY"],
+                validationPaths,
+                envDict,
+                jobName,
+                envDict["AZURE_KEY1"],
+                options.PullRequestNumber,
+                poolName
+            );
+            logger.LogInformation($"Azure jobs successfully submitted!");
+            // Wait for a few minutes before resizing.
+            Thread.Sleep(TimeSpan.FromMinutes(5));
+            Azure.EnablePoolAutoReszing(envDict["AZURE_PRIMARY_ACCESS_KEY"], poolName);
+            logger.LogInformation($"Azure pool successfully resized!");
+            stopwatch.Stop();
+            logger.LogInformation($"Validation workflow completed successfully in {stopwatch.Elapsed.Humanize()}");
+        }
+        catch (Exception ex)
+        {
+            logger.LogError($"Validation workflow error: {ex.Message}\n{ex.StackTrace}");
+            stopwatch.Stop();
+            logger.LogInformation($"Workflow failed after: {stopwatch.Elapsed.Humanize()}");
+            exitCode = 1;
+        }
+        finally
+        {
+            Console.WriteLine(jobCount);
+        }
     }
 
 
@@ -149,16 +188,15 @@ public class Program
     {
         foreach (var error in errors)
         {
-            if (error as VersionRequestedError == null && error as HelpRequestedError == null && error as MissingRequiredOptionError == null)
+            if (error is not VersionRequestedError && error is not HelpRequestedError && error is not HelpVerbRequestedError)
             {
                 logger.LogError("Console error output: " + error.ToString());
                 logger.LogError("Trace error output: " + error.ToString());
             }
         }
 
-        if (!(errors.IsHelp() || errors.IsVersion() || errors.Any(e => e is MissingRequiredOptionError)))
+        // A missing required option must fail the job rather than silently succeed.
+        if (!(errors.IsHelp() || errors.IsVersion()))
             exitCode = 1;
     }
-
-
 }

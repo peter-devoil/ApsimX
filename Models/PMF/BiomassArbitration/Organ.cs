@@ -1,14 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using APSIM.Core;
+﻿using APSIM.Core;
 using APSIM.Numerics;
 using APSIM.Shared.Utilities;
 using BruTile;
 using Models.Core;
 using Models.Interfaces;
 using Models.PMF.Interfaces;
+using Models.Zones;
 using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Zone = Models.Core.Zone;
 
 namespace Models.PMF
@@ -183,6 +184,10 @@ namespace Models.PMF
         [JsonIgnore]
         public OrganNutrientsState Allocated { get; private set; }
 
+        /// <summary>Gets the biomass demanded for growth (represented actual growth)</summary>
+        [JsonIgnore]
+        public OrganNutrientsState Demand { get; private set; }
+
         /// <summary>Gets the biomass senesced (transferred from live to dead material)</summary>
         [JsonIgnore]
         public OrganNutrientsState Senesced { get; private set; }
@@ -346,6 +351,7 @@ namespace Models.PMF
             ReAllocated?.Clear();
             ReTranslocated?.Clear();
             Allocated?.Clear();
+            Demand?.Clear();
             Senesced?.Clear();
             Detached?.Clear();
             LiveRemoved?.Clear();
@@ -362,6 +368,7 @@ namespace Models.PMF
             ReAllocated?.Clear();
             ReTranslocated?.Clear();
             Allocated?.Clear();
+            Demand?.Clear();
             Senesced?.Clear();
             Detached?.Clear();
             LiveRemoved?.Clear();
@@ -378,6 +385,19 @@ namespace Models.PMF
         {
             RootNetworkObject = Structure.FindChild<RootNetwork>();
         }
+
+        /// <summary>Called when [simulation commencing].</summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
+        [EventSubscribe("StartOfFirstDay")]
+        protected void OnStartOfFirstDay(object sender, EventArgs e)
+        {
+            if (Live == null)
+            {
+                CreateBiomassObjects(new NutrientPoolsState(0, 0, 0), new NutrientPoolsState(0, 0, 0));
+            }
+        }
+        
 
         /// <summary>Called when [do daily initialisation].</summary>
         /// <param name="sender">The sender.</param>
@@ -435,11 +455,20 @@ namespace Models.PMF
                 InitialWt.Value() * (Nitrogen.ConcentrationOrFraction.Metabolic - Nitrogen.ConcentrationOrFraction.Structural),
                 InitialWt.Value() * (Nitrogen.ConcentrationOrFraction.Storage - Nitrogen.ConcentrationOrFraction.Metabolic));
 
+            CreateBiomassObjects(initC, initN);
+        }
+
+        /// <summary>
+        /// set up biomass structures for organ
+        /// </summary>
+        public void CreateBiomassObjects(NutrientPoolsState initC, NutrientPoolsState initN)
+        {
             Live = new OrganNutrientsState(initC, initN, Cconc);
             Dead = new OrganNutrientsState(Cconc);
             ReAllocated = new OrganNutrientsState(Cconc);
             ReTranslocated = new OrganNutrientsState(Cconc);
             Allocated = new OrganNutrientsState(Cconc);
+            Demand = new OrganNutrientsState(Cconc);
             Senesced = new OrganNutrientsState(Cconc);
             Detached = new OrganNutrientsState(Cconc);
             LiveRemoved = new OrganNutrientsState(Cconc);
@@ -447,7 +476,6 @@ namespace Models.PMF
             LiveToResidues = new OrganNutrientsState(Cconc);
             DeadToResidues = new OrganNutrientsState(Cconc);
             Respired = new OrganNutrientsState(Cconc);
-
         }
 
         /// <summary>Event from sequencer telling us to do our potential growth.</summary>
@@ -494,10 +522,11 @@ namespace Models.PMF
         {
             if (parentPlant.IsAlive)
             {
+                Demand.Set(carbon: Carbon.Demands, nitrogen: Nitrogen.Demands);
                 //Calculate biomass to be lost from senescene
                 if (SenescenceRate > 0)
                 {
-                    Senesced = Live *SenescenceRate;
+                    Senesced = Live * SenescenceRate;
                     Live -= Senesced;
 
                     //Catch the bits that were reallocated and add the bits that wernt into dead.
@@ -674,13 +703,15 @@ namespace Models.PMF
         private void AddSOMtoZones(double wt, double n, double fractionStanding = 0)
         {
             int zi = 0;
-
             if (dimensionsOverZones == null)
             {
                 Zone z = Structure.FindParent<Zone>(recurse: true);
+                double area = 1.0; // default area of 1 as model does mass / m2 by default.
+                if (z.GetType() == typeof(RectangularZone))
+                    area = z.Area;
                 ISurfaceOrganicMatter somZone = Structure.FindChild<ISurfaceOrganicMatter>(relativeTo: z);
-                somZone.Add(wt/(z.Area * Constants.ha2sm) * Constants.gPerSm2kgPerHa, 
-                    n/(z.Area * Constants.ha2sm) * Constants.gPerSm2kgPerHa, fractionStanding, parentPlant.PlantType, Name);
+                somZone.Add(wt/(area * Constants.ha2sm) * Constants.gPerSm2kgPerHa, 
+                    n/(area * Constants.ha2sm) * Constants.gPerSm2kgPerHa, fractionStanding, parentPlant.PlantType, Name);
             }
             else
             {

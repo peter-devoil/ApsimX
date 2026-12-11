@@ -1,4 +1,5 @@
-﻿using Models.CLEM.Interfaces;
+using Models.CLEM.Extras;
+using Models.CLEM.Interfaces;
 using Models.Core;
 using Models.Core.Attributes;
 using Newtonsoft.Json;
@@ -11,9 +12,9 @@ using Display = Models.Core.DisplayAttribute;
 
 namespace Models.CLEM.Groupings
 {
-    ///<summary>
-    /// Individual sort rule based on value of property or method
-    ///</summary> 
+    /// <summary>
+    /// Provides sorting of individuals based on the value of a property or method.
+    /// </summary>
     [Serializable]
     [ViewName("UserInterface.Views.PropertyView")]
     [PresenterName("UserInterface.Presenters.PropertyPresenter")]
@@ -24,6 +25,8 @@ namespace Models.CLEM.Groupings
     [MinimumTimeStepPermitted(TimeStepTypes.Daily)]
     public class SortByProperty : CLEMModel, ISort
     {
+        /// <summary>Provides the property names available from the parent filter group.</summary>
+        /// <returns>Provides the available property names.</returns>
         private IEnumerable<string> GetParameters() => Parent?.GetParameterNames().OrderBy(k => k);
 
         /// <inheritdoc/>
@@ -35,7 +38,7 @@ namespace Models.CLEM.Groupings
         }
 
         /// <summary>
-        /// Name of property to sort by
+        /// Gets or sets the name of the property to sort by.
         /// </summary>
         [Description("Property or method to use")]
         [Required]
@@ -47,43 +50,6 @@ namespace Models.CLEM.Groupings
         public System.ComponentModel.ListSortDirection SortDirection { get; set; } = System.ComponentModel.ListSortDirection.Ascending;
 
         /// <inheritdoc/>
-        public object OrderRule<T>(T t) => Parent.GetProperty(PropertyOfIndividual).First().GetValue(t, null);
-
-        ///// <summary>
-        ///// Convert sort to string
-        ///// </summary>
-        ///// <returns></returns>
-        //public override string ToString()
-        //{
-        //    return SortString(false);
-        //}
-
-        ///// <summary>
-        ///// Convert sort to html string
-        ///// </summary>
-        ///// <returns></returns>
-        //public string ToHTMLString()
-        //{
-        //    return SortString(true);
-        //}
-
-        //private string SortString(bool htmltags)
-        //{
-        //    string cssSet = "";
-        //    string cssClose = "";
-        //    if (htmltags)
-        //    {
-        //        cssSet = "<span class = \"filterset\">";
-        //        cssClose = "</span>";
-        //    }
-
-        //    using (StringWriter sortWriter = new StringWriter())
-        //    {
-        //        sortWriter.Write($"Sort: ");
-        //        sortWriter.Write($" {CLEMModel.DisplaySummaryValueSnippet(PropertyOfIndividual, "Not set", HTMLSummaryStyle.Filter, htmlTags: htmltags)}");
-        //        sortWriter.Write($" {cssSet}{SortDirection.ToString().ToLower()}{cssClose}");
-        //        return sortWriter.ToString();
-        //    }
-        //}
+        public object OrderRule<T>(T t) => Parent.GetPropertyValue(PropertyOfIndividual, t);
     }
 }
