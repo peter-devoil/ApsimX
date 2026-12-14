@@ -18,10 +18,10 @@ setwd("~/work/Projects/GRDC NaPA 2022/opt-chickpea/")
 DBDir <- "../TeamsFolder-20261123/"
 
 load("../NaPA-R/allApsim.RData")
-observedPartitioning <- observedPartitioning %>%
-  mutate(Clock.Today = as.Date(Clock.Today))
+#observedPartitioning <- observedPartitioning %>%
+#  mutate(Clock.Today = as.Date(Clock.Today))
 
-allApsim <- read_apsimx("./NaPA.db", value="all", simplify=FALSE)
+allApsim <- read_apsimx("./NaPA.db", simplify=FALSE)
 
 # Determine ISW
 # Copied vvvvvvvvvvvv

@@ -4,10 +4,11 @@ import os
 import io
 import subprocess 
 import pandas
+import pathlib
+HOME = os.getenv("HOME")
+APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net10.0/Models"
 
-cultivars = ["CBA_Captain", "PBA_Drummond", "PBA_HatTrick", "PBA_Striker"]
-
-
+# Lines with *** are csv for us. The rest is (random) diagnostics
 grpP = subprocess.run(
     args = ["/usr/bin/grep", "\\*\\*\\*" , "9 Yield.par" ],
     capture_output=True, text=True)
@@ -18,19 +19,27 @@ defaultPars = df.groupby(['Cultivar'])['Command'].apply(list).to_dict()
 lines = []
 
 # Load base apsimx
-lines.append(f'load {os.getwd()}/{apsimFileName}')
+lines.append(f'load {os.getcwd()}/NaPA.apsimx')
+
+lines.append(f'delete [Replacements].Chickpea')
+lines.append(f'add [Chickpea] from Chickpea.json to [Replacements]')
 
 # Build command list
-for cultivar_name in cultivars:
-    lines.append(f"add new Cultivar to [Replacements].Cultivars name {cultivar_name}")
-    lines.append(f'[Replacements].Cultivars.{cultivar_name}.Command = ')
+for cultivar_name in defaultPars.keys():
+    lines.append(f'delete [Replacements].Chickpea.Cultivars.{cultivar_name}')
+    lines.append(f"add new Cultivar to [Replacements].Chickpea.Cultivars name {cultivar_name}")
+    lines.append(f'[Replacements].Chickpea.Cultivars.{cultivar_name}.Command = ')
     for line in defaultPars[cultivar_name]:
-        lines.append(f'[Replacements].Cultivars.{cultivar_name}.Command += {line}')
+        lines.append(f'[Replacements].Chickpea.Cultivars.{cultivar_name}.Command += {line}')
 
-# Save and run
-#lines.append(f"save {os.path.join(runSpec['simulationPath'], runSpec['apsimFileName'])}")
-lines.append("run")
-#tmpApsimFileName = runSpec['apsimFileName'].replace(".apsimx", ".tmp.apsimx")
-#lines.append(f"delete {cultivar_name}")
+
+lines.append(f'save {os.getcwd()}/NaPA-all.apsimx')
+
+#lines.append("run")
     
-Path(os.path.join(runSpec['simulationPath'], runSpec['apply_path'])).write_text("\n".join(lines))
+pathlib.Path("NaPA.applyAll.txt").write_text("\n".join(lines))
+subprocess.run(
+        [ APSIM_EXE, "--apply", "NaPA.applyAll.txt" ],
+        text=True)
+
+

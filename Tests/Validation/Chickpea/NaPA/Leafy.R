@@ -19,8 +19,8 @@ setwd("~/work/Projects/GRDC NaPA 2022/opt-chickpea/")
 DBDir <- "../TeamsFolder-20261123/"
 
 load("./allApsim.RData")
-observedPartitioning <- observedPartitioning %>%
-  mutate(Clock.Today = as.Date(Clock.Today))
+#observedPartitioning <- observedPartitioning %>%
+#  mutate(Clock.Today = as.Date(Clock.Today))
 
 allApsim <- read_apsimx("./NaPA.db", simplify=FALSE)
 
@@ -160,19 +160,17 @@ if (FALSE) {
 # Area per mainstem node
 library(quantreg)
 z<-observedHarvests%>% 
-  select(SimulationName, Clock.Today, Chickpea.Leaf.Canopy.LAI) %>%
+  select(SimulationName, Clock.Today, Chickpea.Leaf.Canopy.LAI,  Chickpea.Leaf.NodeNumber) %>%
   merge(predicted %>% select(SimulationName, Variety, Year, Site) %>% unique()) %>%
-  merge(observedPartitioning %>%  #  filter(Site == "Gatton"), 
-          ungroup() %>%
-          select(SimulationName, Clock.Today, Chickpea.Leaf.NodeNumber),
-        all = T) %>%
   filter (!is.na(Clock.Today)) %>%
-  group_by(SimulationName)  %>%
+  #group_by(SimulationName, Clock.Today)  %>%
   filter(Chickpea.Leaf.Canopy.LAI < 6)
  
 ggplot(z,# %>% filter(Site %in% c("xGatton", "Bolgart")), 
        aes(y=Chickpea.Leaf.Canopy.LAI, x=Chickpea.Leaf.NodeNumber)) + 
   geom_point(aes(colour=Variety)) + 
+  geom_line(aes(group=SimulationName, colour=Variety)) + 
+  
   #geom_line(aes(group=SimulationName, colour=paste(Site, Year))) +
   #geom_line(data=data.frame(x=c(5, 37.5), y=c(0, 5)), aes(x,y)) +
   #geom_line(data=data.frame(x=c(25, 37.5), y=c(1, 5)), aes(x,y)) +

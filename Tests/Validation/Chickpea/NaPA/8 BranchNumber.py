@@ -25,13 +25,12 @@ from pathlib import Path
 plt.ioff()
 
 # Gather the previously derived parameters parameters into a dict     
-#grpP = subprocess.run(
-#    args = ["/usr/bin/grep", "\\*\\*\\*" , "5 Maturity.par" ],
-#    capture_output=True, text=True)
-#csvString = grpP.stdout.replace("***,", "")
-#df = pd.read_csv(io.StringIO(csvString))
-#defaultPars = df.groupby(['Cultivar'])['Command'].apply(list).to_dict()
-defaultPars = {}
+grpP = subprocess.run(
+    args = ["/usr/bin/grep", "\\*\\*\\*" , "7h LAI.par" ],
+    capture_output=True, text=True)
+csvString = grpP.stdout.replace("***,", "")
+df = pd.read_csv(io.StringIO(csvString))
+defaultPars = df.groupby(['Cultivar'])['Command'].apply(list).to_dict()
 
 # ggplot(observedPartitioning) + geom_point(aes(x=Chickpea.Leaf.NodeNumber, y= Chickpea.Leaf.BranchNumber))
 #'[Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.BranchingRate.XYPairs.X = 0, 10, 37, 50"
@@ -50,22 +49,22 @@ paramNames = [
 #y = 0, 0, 1, 1
 
 space_dims = [
-        Real(15.0, 40.0, name=paramNames[0]), 
-        Real(0.0, 25.0, name=paramNames[1]),
+        Real(0.0, 1.0, name=paramNames[0]), 
+        Real(0.0, 1.0, name=paramNames[1]),
         Real(0.0, 1.0, name=paramNames[2]),
         
-        Real(0.0, 1.0, name=paramNames[0]),
-        Real(0.0, 1.0, name=paramNames[1]), 
-        Real(0.0, 1.0, name=paramNames[2]), 
+        Real(0.0, 1.0, name=paramNames[3]),
+        Real(0.0, 1.0, name=paramNames[4]), 
+        Real(0.0, 1.0, name=paramNames[5]), 
         
-        Real(0.0, 1.0, name=paramNames[0]),
-        Real(0.0, 1.0, name=paramNames[1]),
-        Real(0.0, 1.0, name=paramNames[2]) 
+        Real(0.0, 1.0, name=paramNames[6]),
+        Real(0.0, 1.0, name=paramNames[7]),
+        Real(0.0, 1.0, name=paramNames[8]) 
 ]
 space = Space(space_dims)
 
 # Expert guess (must be list of lists)
-expert_guesses = [[ 30, 5, 0.1, 
+expert_guesses = [[ 0.3, 0.3, 0.1, 
                     0.3, 0.3, 0.9,
                     0.3, 0.2, 0.8
                    ]]
@@ -80,7 +79,7 @@ max_stages = 2#10
 
 HOME = os.getenv("HOME")
 FITTING_VARIABLES = ['Chickpea.Leaf.BranchNumber'] #[Chickpea].AboveGround.Wt
-APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net8.0/Models"
+APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net10.0/Models"
 
 def write_cultivar_apply_file(runSpec: dict, parameters: dict):
     """
@@ -101,48 +100,40 @@ def write_cultivar_apply_file(runSpec: dict, parameters: dict):
     lines.append(f"[DataStore].ObsPred.PredictedTableName = DailyReport")
     lines.append(f"[DataStore].ObsPred.FieldName2UsedForMatch = Clock.Today")
 
-    #for cultivar_name in runSpec["cultivarNames"]:
-    #    # Build command list
-    #    lines.append(f"add new Cultivar to Replacements name {cultivar_name}")
-    #for line in defaultPars[cultivar_name]:
-    #    lines.append(f'[Replacements].{cultivar_name}.Command += {line}')
+    # Build command list
+    
     for cultivar_name in runSpec["cultivarNames"]:
-        lines.append(f"add {cultivar_name} to Replacements")
-        #for key, value in parameters.items():
-        #    lines.append(f'[Replacements].{cultivar_name}.Command += {variable_paths[key]} = {value}')
+        lines.append(f"add new Cultivar to Replacements.Cultivars name {cultivar_name}")
+        lines.append(f'[Replacements].Cultivars.{cultivar_name}.Command = ')
+        for line in defaultPars[cultivar_name]:
+            lines.append(f'[Replacements].Cultivars.{cultivar_name}.Command += {line}')
 
         x1 = parameters['Temp_X1']
         x2 = max(parameters['Temp_X1'], 
                  min(40.0, parameters['Temp_X1'] + parameters['Temp_dX2']))
         y2 = parameters['Temp_Y2']
-        lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.TemperatureFactor.XYPairs.X =   {str(x1)}, {str(x2)}"), 
-        lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.TemperatureFactor.XYPairs.Y =   1,         {str(y2)}"), 
+        lines.append(f"[Replacements].Cultivars.{cultivar_name}.Command += [Leaf].BranchNumber.CumulativeBranching.DeltaBranch.TemperatureFactor.XYPairs.X =   {str(x1)}, {str(x2)}"), 
+        lines.append(f"[Replacements].Cultivars.{cultivar_name}.Command += [Leaf].BranchNumber.CumulativeBranching.DeltaBranch.TemperatureFactor.XYPairs.Y =   1,         {str(y2)}"), 
 
         x1 = parameters['Water_X1']
         x2 = max(parameters['Water_X1'], 
                      min(1.0, parameters['Water_X1'] + parameters['Water_dX2']))
         y1 = parameters['Water_Y2']
-        lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.WaterFactor.XYPairs.X =  {str(x1)}, {str(x2)}"), 
-        lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.WaterFactor.XYPairs.Y =  {str(y1)}, 1"), 
+        lines.append(f"[Replacements].Cultivars.{cultivar_name}.Command += [Leaf].BranchNumber.CumulativeBranching.DeltaBranch.WaterFactor.XYPairs.X =  {str(x1)}, {str(x2)}"), 
+        lines.append(f"[Replacements].Cultivars.{cultivar_name}.Command += [Leaf].BranchNumber.CumulativeBranching.DeltaBranch.WaterFactor.XYPairs.Y =  {str(y1)}, 1"), 
 
         x1 = parameters['Cover_X1']
         x2 = max(parameters['Cover_X1'], 
                  min(1.0, parameters['Cover_X1'] + parameters['Cover_dX2']))
         y2 = parameters['Cover_Y2']
-        lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.CoverFactor.XYPairs.X =  {str(x1)}, {str(x2)}"), 
-        lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.CoverFactor.XYPairs.Y =  1,         {str(y2)}"), 
-        #lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.AreaOfLargest.FixedValue = 0.000642")
-        #lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  0, 0.1, 0.7, 1"), 
-        #lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  0, 0,   0.9, 1")
-        # slope = 4:
-        lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.BranchingRate.XYPairs.X = 0, 50")
-        lines.append(f"[Replacements].{cultivar_name}.Command += [Chickpea].Leaf.BranchNumber.CumulativeBranching.DeltaBranch.BranchingRate.XYPairs.Y = 4, 4")
-    # Save and run
-    lines.append("run")
-    #tmpApsimFileName = runSpec['apsimFileName'].replace(".apsimx", ".tmp.apsimx")
-    #lines.append(f"save {os.path.join(runSpec['simulationPath'], tmpApsimFileName)}")
-    #lines.append(f"delete {cultivar_name}")
+        lines.append(f"[Replacements].Cultivars.{cultivar_name}.Command += [Leaf].BranchNumber.CumulativeBranching.DeltaBranch.CoverFactor.XYPairs.X =  {str(x1)}, {str(x2)}"), 
+        lines.append(f"[Replacements].Cultivars.{cultivar_name}.Command += [Leaf].BranchNumber.CumulativeBranching.DeltaBranch.CoverFactor.XYPairs.Y =  1,         {str(y2)}"), 
     
+        # slope = 4:
+        lines.append(f"[Replacements].Cultivars.{cultivar_name}.Command += [Leaf].BranchNumber.CumulativeBranching.DeltaBranch.BranchingRate.XYPairs.X = 0, 50")
+        lines.append(f"[Replacements].Cultivars.{cultivar_name}.Command += [Leaf].BranchNumber.CumulativeBranching.DeltaBranch.BranchingRate.XYPairs.Y = 4, 4")
+
+    lines.append("run")
     Path(os.path.join(runSpec['simulationPath'], runSpec['apply_path'])).write_text("\n".join(lines))
     
 # # Calculate loss 

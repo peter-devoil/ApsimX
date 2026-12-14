@@ -24,7 +24,7 @@ from pathlib import Path
 
 HOME = os.getenv("HOME")
 FITTING_VARIABLES = ['Chickpea.Grain.Wt']
-APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net8.0/Models"
+APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net10.0/Models"
 
 CultivarToFit = ["PBA_Drummond", "CBA_Captain", "PBA_HatTrick", "PBA_Striker"]
 ObsPredTableName = "ObsPred"
@@ -38,7 +38,7 @@ max_stages = 5
 
 paramNames = [
     #"[Grain].TotalCarbonDemand.TotalDMDemand.AllometricDemand.Const"
-    "[Chickpea].Fruit.PotentialHarvestIndex.FixedValue"
+    "[Fruit].PotentialHarvestIndex.FixedValue"
 ]
 
 space_dims = [
@@ -56,26 +56,26 @@ plt.ioff()
 
 # Hack - HatTrick & Drummond are missing from 6f *fixme*
 grpP = subprocess.run(
-    args = ["/usr/bin/grep", "\\*\\*\\*" , "6e LAI.par" ],
+    args = ["/usr/bin/grep", "\\*\\*\\*" , "7h LAI.par" ],
     capture_output=True, text=True)
 csvString = grpP.stdout.replace("***,", "")
 df = pd.read_csv(io.StringIO(csvString))
-hackPars = df.groupby(['Cultivar'])['Command'].apply(list).to_dict()
-hackPars['PBA_HatTrick'].append("[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.3, 1.0")
-hackPars['PBA_HatTrick'].append("[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.6, 0.6")
-hackPars['PBA_Drummond'].append("[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.3, 1.0")
-hackPars['PBA_Drummond'].append("[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.6, 0.6")
+#hackPars = df.groupby(['Cultivar'])['Command'].apply(list).to_dict()
+#hackPars['PBA_HatTrick'].append("[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.3, 1.0")
+#hackPars['PBA_HatTrick'].append("[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.6, 0.6")
+#hackPars['PBA_Drummond'].append("[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.X = 0.3, 1.0")
+#hackPars['PBA_Drummond'].append("[Leaf].TotalCarbonDemand.TotalDMDemand.DeltaLAIPotential.Vegetative.Delta.LAITempStressFactor.XYPairs.Y = 0.6, 0.6")
 
 # Gather the previously derived parameters parameters into a dict     
-grpP = subprocess.run(
-    args = ["/usr/bin/grep", "\\*\\*\\*" , "6f LAI.par" ],
-    capture_output=True, text=True)
-csvString = grpP.stdout.replace("***,", "")
-df = pd.read_csv(io.StringIO(csvString))
+#grpP = subprocess.run(
+#    args = ["/usr/bin/grep", "\\*\\*\\*" , "6f LAI.par" ],
+#    capture_output=True, text=True)
+#csvString = grpP.stdout.replace("***,", "")
+#df = pd.read_csv(io.StringIO(csvString))
 defaultPars = df.groupby(['Cultivar'])['Command'].apply(list).to_dict()
 
-defaultPars['PBA_HatTrick'] = hackPars['PBA_HatTrick']
-defaultPars['PBA_Drummond'] = hackPars['PBA_Drummond']
+#defaultPars['PBA_HatTrick'] = hackPars['PBA_HatTrick']
+#defaultPars['PBA_Drummond'] = hackPars['PBA_Drummond']
 
 #defaultPars = {}
 

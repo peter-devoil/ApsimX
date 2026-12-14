@@ -695,9 +695,9 @@ for cv in CultivarToFit:
         else:
            print('***,' + cv + "," + par)
     
-    y1 = res.x[0]
-    x1 = res.x[1]
-    x2 = min(1.0, max(res.x[1], res.x[1] + res.x[2]))
+    y1 = round(res.x[0], 3)
+    x1 = round(res.x[1], 3)
+    x2 = round(min(1.0, max(res.x[1], res.x[1] + res.x[2])), 3)
     print(f'***,{cv},"[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X =  {str(x1)}, {str(x2)}"'), 
     print(f'***,{cv},"[Chickpea].Leaf.NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y =  {str(y1)}, 1"')
 

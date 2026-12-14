@@ -26,7 +26,7 @@ from pathlib import Path
 
 plt.ioff()
 
-paramNames = ["TTFlowerDevel", "X1", "dX2"]
+paramNames = ["TTFlowerDevelopment", "X1", "dX2"]
 space_dims = [
         Real(10, 350.0,  name=paramNames[0]),
         Real(0.5, 2.0,  name=paramNames[1]),
@@ -49,13 +49,13 @@ df = pd.read_csv(io.StringIO(csvString))
 defaultPars = df.groupby(['Cultivar'])['Command'].apply(list).to_dict()
 
 def cultivar_params (params= dict):
-     x1 = params["X1"]
-     x2 = min(2.0, max(0.0, params["X1"] + params["dX2"]))
+     x1 = round(params["X1"], 4)
+     x2 = round(min(2.0, max(0.0, x1 + params["dX2"])), 4)
      return({
-         '[Phenology].TtFlowerDevelopment.FixedValue' : str(round(params["TTFlowerDevel"])),
-         '[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X' :
+         '[Phenology].TtFlowerDevelopment.FixedValue' : str(round(params["TTFlowerDevelopment"])),
+         '[Phenology].FirstFlowersDeveloping.Target.Delay.WetResponse.DelayWhenWet.XYPairs.X' :
            f'"{str(x1)}, {str(x2)}"',
-         '[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y' : f'"0.0, 1.0"'
+         '[Phenology].FirstFlowersDeveloping.Target.Delay.WetResponse.DelayWhenWet.XYPairs.Y' : f'"0.0, 1.0"'
      })
 
 def write_cultivar_apply_file(runSpec: dict, parameters: dict):
@@ -77,6 +77,7 @@ def write_cultivar_apply_file(runSpec: dict, parameters: dict):
     lines.append(f"load {os.path.join(runSpec['simulationPath'], runSpec['apsimFileName'])}")
 
     # Build command list
+    lines.append(f"delete [Replacements].Cultivars.{cultivar_name}")
     lines.append(f"add new Cultivar to [Replacements].Cultivars name {cultivar_name}")
     lines.append(f'[Replacements].Cultivars.{cultivar_name}.Command = ')
     for line in defaultPars[cultivar_name]:
@@ -691,9 +692,9 @@ def doit(CultivarToFit):
          
     print(f'***,{CultivarToFit},[Phenology].TtFlowerDevelopment.FixedValue = ' + str(round(res.x[0])))
     x1 = round(res.x[1], 4)
-    x2 = round(min(2.0, max(0.5, res.x[1] + res.x[2])),4)
-    print(f'***,{CultivarToFit},"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = {str(x1)}, {str(x2)}"')
-    print(f'***,{CultivarToFit},"[Phenology].FirstFlowersDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"')
+    x2 = round(min(2.0, max(0.5, x1 + res.x[2])),4)
+    print(f'***,{CultivarToFit},"[Phenology].FirstFlowersDeveloping.Target.Delay.WetResponse.DelayWhenWet.XYPairs.X = {str(x1)}, {str(x2)}"')
+    print(f'***,{CultivarToFit},"[Phenology].FirstFlowersDeveloping.Target.Delay.WetResponse.DelayWhenWet.XYPairs.Y = 0.0, 1.0"')
 
 
 print(f"***,Cultivar,Command")

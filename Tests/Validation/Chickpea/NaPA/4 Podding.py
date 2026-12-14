@@ -26,7 +26,7 @@ from pathlib import Path
 plt.ioff()
 
 paramNames = ["TtPodDevelopment", "X1", "dX2"]
-space_dims = [ Real(10, 300.0,  name=paramNames[0]),
+space_dims = [ Real(10, 350.0,  name=paramNames[0]),
                Real(0.5, 2.0,  name=paramNames[1]),
                Real(0.0, 0.5,  name=paramNames[2]) ]
 
@@ -50,9 +50,9 @@ def cultivar_params (params= dict):
      x2 = min(2.0, max(0.5, params["X1"] + params["dX2"]))
      return({
          '[Phenology].TtPodDevelopment.FixedValue' : str(round(params["TtPodDevelopment"])),
-         '[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X' :
+         '[Phenology].FirstPodsDeveloping.Target.Delay.WetResponse.DelayWhenWet.XYPairs.X' :
            f'"{str(x1)}, {str(x2)}"',
-         '[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y' : 
+         '[Phenology].FirstPodsDeveloping.Target.Delay.WetResponse.DelayWhenWet.XYPairs.Y' : 
            f'"0.0, 1.0"'
      })
 
@@ -546,8 +546,8 @@ def loss_stagnated(res, window=10, tol=0.02):
 def doit(CultivarToFit):
     # Fitting options
     ObsPredTableName = "ObsPred"
-    random_sample_size = 200
-    stage_size = 24
+    random_sample_size = 100
+    stage_size = 10
     max_stages = 15
 
 # ------------------------------------------------------------
@@ -694,8 +694,8 @@ def doit(CultivarToFit):
     x1 = round(res.x[1], 4)
     x2 = round(min(2.0, max(0.5, res.x[1] + res.x[2])), 4)
     
-    print(f'***,{CultivarToFit},"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.X = {str(x1)}, {str(x2)}"')
-    print(f'***,{CultivarToFit},"[Phenology].FirstPodsDeveloping.Target.Delay.AccumulateFunction.MultiplyFunction.WetResponse.XYPairs.Y = 0.0, 1.0"')
+    print(f'***,{CultivarToFit},"[Phenology].FirstPodsDeveloping.Target.Delay.WetResponse.DelayWhenWet.XYPairs.X = {str(x1)}, {str(x2)}"')
+    print(f'***,{CultivarToFit},"[Phenology].FirstPodsDeveloping.Target.Delay.WetResponse.DelayWhenWet.XYPairs.Y = 0.0, 1.0"')
 
 
 print(f"***,Cultivar,Command")
