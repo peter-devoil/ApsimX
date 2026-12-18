@@ -13,16 +13,14 @@ library(plotly)
 library(ggpmisc)
 library(yardstick)
 
-setwd("~/work/Projects/GRDC NaPA 2022/opt-chickpea/")
+setwd("~/work/Projects/GRDC NaPA 2022/opt-chickpea3/")
 
 #DBDir <- "../Dropbox-20260709/"
 DBDir <- "../TeamsFolder-20261123/"
 
 load("./allApsim.RData")
-#observedPartitioning <- observedPartitioning %>%
-#  mutate(Clock.Today = as.Date(Clock.Today))
 
-allApsim <- read_apsimx("./NaPA.db", simplify=FALSE)
+allApsim <- read_apsimx("./NaPA-all.db", simplify=FALSE)
 
 predicted <- allApsim$DailyReport %>% 
   separate(Experiment, sep="_", into=c("Year", "State", "Site", "Crop", "TrialType"), remove =F) %>%
@@ -35,12 +33,12 @@ predicted <- allApsim$DailyReport %>%
 
 # Node & branch numbers
 meta <- predicted %>%
-  select(SimulationName, Year, State, Site) %>%
+  select(SimulationName, Year, State, Site, TOS) %>%
   unique()
 g <- ggplot(predicted, #%>% filter(Site == "Gatton"), 
             aes(x=Clock.Today)) +
   geom_line(aes(y=Chickpea.Leaf.NodeNumber, group=SimulationID, colour=TOS)) + #, colour=SimulationName)) +
-  geom_point(data=observedPartitioning%>% merge(meta, by="SimulationName"), # %>% filter(Site == "Gatton"), 
+  geom_point(data=observedHarvests%>% merge(meta, by="SimulationName"), # %>% filter(Site == "Gatton"), 
              aes(y=Chickpea.Leaf.NodeNumber, colour=TOS)) + #, colour=SimulationName))  + 
   theme(legend.position = "none") + #labs(title="Gatton") 
   facet_wrap(~paste(Site, Year), scales = "free_x") +
@@ -88,11 +86,13 @@ meta <- predicted %>%
   select(SimulationName, Year, State, Site, TOS, Variety, WaterTrt) %>%
   unique()
 
-g <- ggplot(predicted, #%>% filter(Site %in% c("Gatton", "Kalkee"), Clock.Today < as.Date("2024-01-01")), 
-            aes(x=Clock.Today)) +
-  geom_line(aes(y=Chickpea.Leaf.Canopy.LAI, group=SimulationID, colour=TOS)) +
-  geom_point(data=observedHarvests%>% merge(meta, by="SimulationName"), # %>% filter(Site %in% c("Gatton", "Kalkee")), 
-             aes(y=Chickpea.Leaf.Canopy.LAI, colour=TOS))  + 
+df.p <-predicted %>% 
+  filter(! Experiment %in% c("2019_NSW_Greenethorpe_Chickpea_Detailed", "2024_Qld_Gatton_Chickpea_Detailed", "2024_Vic_Kalkee_Chickpea_Detailed"))
+df.o <- observedHarvests %>% merge(meta, by="SimulationName") %>% 
+  filter(! SiteKey %in% c("2019_NSW_Greenethorpe_Chickpea_Detailed", "2024_Qld_Gatton_Chickpea_Detailed", "2024_Vic_Kalkee_Chickpea_Detailed"))
+g <- ggplot(df.o, aes(x=Clock.Today, y=Chickpea.Leaf.Canopy.LAI)) +
+  geom_line(data=df.p, aes(group=SimulationID, colour=TOS)) +
+  geom_point( aes(colour=TOS))  + 
   theme(legend.position = "none") + #labs(title="Gatton") 
   facet_wrap(~paste(Site , Year), scales = "free_x") +
   theme_minimal()

@@ -30,7 +30,7 @@ predicted <- allApsim$DailyReport %>%
          !(Site == "Gatton" & Year == 2024)) 
 
 
-#Biomass
+#Biomass by water trt
 meta <- predicted %>%
   select(SimulationName, Year, State, Site, TOS, Variety, WaterTrt) %>%
   unique()
@@ -44,12 +44,12 @@ g <- ggplot(predicted,
 g
 #ggplotly(g, tooltip=c("Site", "WaterTrt"))
 
-# Biomass by water trt
+# Biomass by tos
 g <- ggplot(predicted , 
             aes(x=Clock.Today)) +
-  geom_line(aes(y=Chickpea.AboveGround.Wt, group=SimulationID, colour=WaterTrt)) +
+  geom_line(aes(y=Chickpea.AboveGround.Wt, group=SimulationID, colour=TOS)) +
   geom_point(data=observedHarvests%>% merge(meta, by="SimulationName"), 
-             aes(y=Chickpea.AboveGround.Wt, colour=WaterTrt))  + 
+             aes(y=Chickpea.AboveGround.Wt, colour=TOS))  + 
   facet_wrap(~Site + Year, scales = "free_x") + theme_minimal() +theme(legend.position = "none")
 g
 #ggplotly(g, tooltip=c("Site", "WaterTrt"))

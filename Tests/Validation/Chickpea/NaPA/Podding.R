@@ -12,20 +12,20 @@ library(ggplot2)
 library(plotly)
 library(ggpmisc)
 
-#DBDir <- "../Dropbox-20260709/"
-DBDir <- "../TeamsFolder-20260909/"
+setwd("~/work/Projects/GRDC NaPA 2022/opt-chickpea/")
+DBDir <- "../TeamsFolder-20261216/"
 
-load("../NaPA-R/allApsim.RData")
-observedPartitioning <- observedPartitioning %>%
-  mutate(Clock.Today = as.Date(Clock.Today))
+load("./allApsim.RData")
 
-allApsim <- read_apsimx("./NaPA.db", simplify=FALSE)
+allApsim <- read_apsimx("./NaPA-all.db", simplify=FALSE)
 
 predicted <- allApsim$DailyReport %>% 
   separate(Experiment, sep="_", into=c("Year", "State", "Site", "Crop", "TrialType"), remove =F) %>%
   mutate(Clock.Today = as.Date(Clock.Today),
-         SiteYear = paste(Site, Year, sep="-")) %>%
-  filter(TrialType == "Detailed", Year > 2021) 
+         SiteYear = paste(Site, Year, sep="-"),
+         Chickpea.RootUptakesArbitrator.WaterSupply.MM = as.numeric(Chickpea.RootUptakesArbitrator.WaterSupply.MM),
+         Chickpea.RootUptakesArbitrator.WaterDemand.MM = as.numeric(Chickpea.RootUptakesArbitrator.WaterDemand.MM)) #%>%
+  #filter(TrialType == "Detailed", Year > 2021) 
          #!(Site == "Kalkee" & Year == 2024),
          #!(Site == "Gatton" & Year == 2024)) 
 
@@ -40,8 +40,11 @@ ggplot(observedPhenology %>% merge(meta, by="SimulationName")) +
 
 # What's happening immediately before podding?
 df <- observedPhenology %>%
-  select(SimulationName, id, Chickpea.Phenology.StartPoddingDAS) %>%
-  left_join(NaPA_Design %>% select(id, TrialType, Crop, TOSDate) %>% unique(), by="id") %>%
+  select(SimulationName, SiteKey, TOS, Chickpea.Phenology.StartPoddingDAS) %>%
+  left_join(NaPA_Design %>% 
+              filter(Crop == "Chickpea") %>%
+              select(SiteKey, TrialType, Crop, TOS, TOSDate) %>% unique(), 
+            by=c("SiteKey", "TOS")) %>%
   filter(TrialType == "Detailed", Crop == "Chickpea", is.finite(Chickpea.Phenology.StartPoddingDAS)) %>%
   mutate(Clock.Today = TOSDate + Chickpea.Phenology.StartPoddingDAS)
 
@@ -73,7 +76,7 @@ df.60 <- df %>%
                       Chickpea.Root.Network.Depth),
              by=c("SimulationName", "Clock.Today")) %>%
   mutate(SiteYear = paste(Site, Year),
-         SDR = as.numeric(Chickpea.RootUptakesArbitrator.WaterSupply.MM) / as.numeric(Chickpea.RootUptakesArbitrator.WaterDemand.MM)) %>%
+         SDR = Chickpea.RootUptakesArbitrator.WaterSupply.MM / Chickpea.RootUptakesArbitrator.WaterDemand.MM) %>%
   filter(complete.cases(.))
 
 
@@ -92,11 +95,12 @@ df.pred <- allApsim$HarvestReport %>%
          SiteYear = paste(Site, Year))
 
 df.obs <- observedPhenology %>%
-  left_join(NaPA_Design %>% select(id, TrialType, Year, SiteName, TOSDate) %>% unique(), by="id") %>%
+  left_join(NaPA_Design %>% 
+              filter(Crop == "Chickpea") %>%
+              select(SiteKey, SiteName, Year, TrialType, Crop, TOS, TOSDate) %>% unique(), by=c("SiteKey", "TOS")) %>%
   select(SimulationName, SiteName, Year, TOS, TOSDate, Variety, WaterTrt, Chickpea.Phenology.StartPoddingDAS) %>%
   mutate(StartPoddingDate = TOSDate + Chickpea.Phenology.StartPoddingDAS,
-         Site = SiteName,
-         SiteYear = paste(Site, Year))  %>%
+         SiteYear = paste(SiteName, Year))  %>%
   filter(!is.na(StartPoddingDate)) 
 
 #pdf("Podding.pdf",width=8, height=5)  
@@ -107,7 +111,7 @@ ggplot(df.45) +
                arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
   geom_segment(data=df.obs, aes(x=StartPoddingDate, colour = paste0("Obs/",TOS)), y = 19, yend = 16, 
                arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
-  labs(x="", colour="") +
+  labs(x="", colour="", title="45 days pre podding") +
   facet_wrap(~SiteYear, scales = "free_x") +
   theme_minimal()
 
@@ -118,7 +122,7 @@ ggplot(df.45) +
                arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
   geom_segment(data=df.obs, aes(x=StartPoddingDate, colour = paste0("Obs/",TOS)), y = 19, yend = 16, 
                arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
-  labs(x="", colour="", y="14 day mean mint") +
+  labs(x="", colour="", y="14 day running mean mint, pre podding") +
   facet_wrap(~SiteYear, scales = "free_x") +
   theme_minimal()
 
@@ -173,7 +177,7 @@ ggplot(df.60 ) +
   geom_line(aes(x = Clock.Today, y=Chickpea.RootUptakesArbitrator.WaterDemand.MM, group=SimulationName,colour=paste0("Pred/",TOS))) + #colour="grey") + 
   geom_segment(data=df.pred, aes(x=StartPoddingDate, colour = paste0("Pred/",TOS)), y = 0, yend = 1, 
                arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
-  geom_segment(data=df.obs, aes(x=StartPoddingDate, colour = paste0("Obs/",TOS)), y = 10, yend = 9, 
+  geom_segment(data=df.obs, aes(x=StartPoddingDate, colour = paste0("Obs/",TOS)), y = 5, yend = 4, 
                arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
   labs(x="", colour="", y="Demand (mm)") +
   scale_y_continuous() +
@@ -194,7 +198,7 @@ ggplot(df.60 ) +
 ggplot(df%>% merge(predicted %>%
                      select(SimulationName, Year, State, Site, TOS, Variety, WaterTrt, Chickpea.Phenology.RunningMeanMinTemp) %>%
                      unique())) + 
-  geom_line(data=df.30, aes(x = Clock.Today, y=Chickpea.Phenology.RunningMeanMinTemp, group=SimulationName, colour=TOS)) + 
+  geom_line(data=df.45, aes(x = Clock.Today, y=Chickpea.Phenology.RunningMeanMinTemp, group=SimulationName, colour=TOS)) + 
   geom_vline(aes(xintercept=Clock.Today, colour=TOS)) +
   labs(x="", y = "15 day running mean temperature") +
   facet_wrap(~Site + Year, scales = "free_x") +
@@ -203,7 +207,7 @@ ggplot(df%>% merge(predicted %>%
 ggplot(df%>% merge(predicted %>%
                      select(SimulationName, Year, State, Site, TOS, Variety, WaterTrt, Chickpea.Phenology.RunningMeanMinTemp) %>%
                      unique())) + 
-  geom_line(data=df.30, aes(x = Clock.Today, y=Chickpea.Leaf.Canopy.Fw, group=SimulationName, colour=TOS)) + 
+  geom_line(data=df.60, aes(x = Clock.Today, y=Chickpea.Leaf.Canopy.Fw, group=SimulationName, colour=TOS)) + 
   geom_vline(aes(xintercept=Clock.Today, colour=TOS)) +
   labs(x="") +
   facet_wrap(~Site + Year, scales = "free_x") +
@@ -211,15 +215,15 @@ ggplot(df%>% merge(predicted %>%
 
 # Water status preceding
 df <- observedPhenology %>%
-  select(SimulationName, id, 
+  select(SimulationName, SiteKey, TOS,
          Chickpea.Phenology.EmergenceDAS,
          Chickpea.Phenology.StartFloweringDAS,
          Chickpea.Phenology.StartPoddingDAS,
          Chickpea.Phenology.MaturityDAS) %>%
-  left_join(NaPA_Design %>% select(id, TrialType, SiteName, Crop, TOS, Year, TOSDate) %>% unique(), by="id") %>%
+  left_join(NaPA_Design %>% select(SiteKey, TOS, SiteName, Year, TOSDate) %>% unique(), by=c("SiteKey", "TOS")) %>%
   rename(Site = SiteName) %>%
-  filter(TrialType == "Detailed", Crop == "Chickpea",
-         (Site == "Bolgart" & Year == 2024) | 
+  mutate(Year = as.numeric(Year)) %>%
+  filter((Site == "Bolgart" & Year == 2024) | 
          (Site == "Dooen" & Year == 2023) |
          (Site == "Gatton" & Year == 2022) |
          (Site == "Gatton" & Year == 2023) |
@@ -236,7 +240,7 @@ df.pred <- predicted %>%
         filter(SimulationName %in% df$SimulationName)
   
 ggplot() + 
-  geom_line(data = predicted, aes(x = Clock.Today, y=as.numeric(Chickpea.RootUptakesArbitrator.WaterDemand.MM), group=SimulationName, colour=TOS)) + 
+  geom_line(data = predicted, aes(x = Clock.Today, y=Chickpea.RootUptakesArbitrator.WaterDemand.MM, group=SimulationName, colour=TOS)) + 
   #geom_vline(aes(xintercept=StartPodding, colour="red")) +
   labs(x="", y = "SW Demand (mm)") +
   facet_wrap(~paste(Site , Year), scales = "free_x") +
@@ -260,11 +264,11 @@ ggplot() +
 
 ggplot() + 
   geom_line(data = predicted %>% mutate(
-    SDR = as.numeric(Chickpea.RootUptakesArbitrator.WaterSupply.MM) /
-             as.numeric(Chickpea.RootUptakesArbitrator.WaterDemand.MM),
-    SDR_b = pmin(7.5, SDR),
-    wetSurface = `Manager.Script.surfaceSWFrac` > 0.98), 
-    aes(x = Clock.Today, y=SDR_b, group=SimulationName, colour=wetSurface)) + 
+    SDR = Chickpea.RootUptakesArbitrator.WaterSupply.MM /
+             Chickpea.RootUptakesArbitrator.WaterDemand.MM,
+    SDR_b = pmin(7.5, SDR)),
+    #wetSurface = `Manager.Script.surfaceSWFrac` > 0.98), 
+    aes(x = Clock.Today, y=SDR_b, group=SimulationName)) + #,colour=wetSurface)) + 
   geom_hline(yintercept=1, colour="blue") +
   geom_point(data = df, aes(x=StartFlowering), y=1, colour="yellow", size=2) +
   #geom_point(data = df, aes(x=StartPodding), y=1, colour="brown", size=2) +
@@ -296,20 +300,24 @@ ggplot(x) +
   facet_wrap(~paste(Site, Year), scales = "free_x") +
   theme_minimal()
 
-# Chart of optimised parameters
+# Chart of optimised podding parameters
+df.ttTot = data.frame(name = c("CBA_Captain","PBA_Drummond",  "PBA_HatTrick", "PBA_Striker"),
+                      tt = c(171, 139,152, 165))
+# delaywhenWet - 0= no delay, 1 = full effect.
+
 df <- bind_rows(
    cbind(name="CBA_Captain", 
-            data.frame(x=c(0, 0.5, 0.9020943498234286, 1),
-                       y=c(1, 1.0, 0.3612722057464627, 0.3612722057464627))),
+            data.frame(x=c(0, 0.9878, 1.3178, 2),
+                       y=c(0.0359, 0.0359, 1.0, 1.0))),
       cbind(name="PBA_Drummond",  
-            data.frame(x=c(0, 0.5, 0.860190641411263, 1),
-                 y=c(1, 1.0, 0.37064214706689097, 0.37064214706689097))),
+            data.frame(x=c(0, ... ,2),
+                 y=c(..., 1.0, 1.0))),
       cbind(name="PBA_HatTrick",  
-            data.frame(x=c(0, 0.5, 0.9131927906254501, 1),
-                 y=c(1, 1.0, 0.34747181704958013, 0.34747181704958013))),
+            data.frame(x=c(0, ... , 2),
+                 y=c(..., 1.0, 1.0))),
       cbind(name="PBA_Striker",  
-            data.frame(x=c(0, 0.5, 0.8957103571416076, 1),
-                 y=c(1, 1.0, 0.27396749540382836, 0.27396749540382836))))
+            data.frame(x=c(0, ..., 2),
+                 y=c(..., 1.0, 1.0))))
 
 ggplot(df) +
   geom_line(aes(x,y, colour=name)) +

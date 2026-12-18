@@ -1,0 +1,63 @@
+CBA_Captain - best loss: -0.4250
+[Phenology].Emerging.Target.ShootLag.FixedValue = 133.7839
+[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0702
+[Phenology].Juvenile.Target.XYPairs.X[1] = 0
+[Phenology].Juvenile.Target.XYPairs.X[2] = 40
+[Phenology].Juvenile.Target.XYPairs.Y[1] = 619
+[Phenology].Juvenile.Target.XYPairs.Y[2] = 485
+[Phenology].Inductive.Target.XYPairs.X[1] = 15
+[Phenology].Inductive.Target.XYPairs.X[2] = 18
+[Phenology].Inductive.Target.XYPairs.Y[1] = 120
+[Phenology].Inductive.Target.XYPairs.Y[2] = 76
+[Phenology].PpDeltaFlowerThreshold.FixedValue = 0.029964362622637655
+[Phenology].TtFlowerDevelopment.FixedValue = 162
+[Phenology].TtPodDevelopment.FixedValue = 195
+[Phenology].Ripening.Target.FixedValue = 133
+
+PBA_Drummond - best loss: -0.4337
+[Phenology].Emerging.Target.ShootLag.FixedValue = 133.7839
+[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0702
+[Phenology].Juvenile.Target.XYPairs.X[1] = 0
+[Phenology].Juvenile.Target.XYPairs.X[2] = 40
+[Phenology].Juvenile.Target.XYPairs.Y[1] = 673
+[Phenology].Juvenile.Target.XYPairs.Y[2] = 529
+[Phenology].Inductive.Target.XYPairs.X[1] = 15
+[Phenology].Inductive.Target.XYPairs.X[2] = 18
+[Phenology].Inductive.Target.XYPairs.Y[1] = 120
+[Phenology].Inductive.Target.XYPairs.Y[2] = 140
+[Phenology].PpDeltaFlowerThreshold.FixedValue = 0.02992282646577162
+[Phenology].TtFlowerDevelopment.FixedValue = 202
+[Phenology].TtPodDevelopment.FixedValue = 195
+[Phenology].Ripening.Target.FixedValue = 120
+
+PBA_HatTrick - best loss: -0.7449
+[Phenology].Emerging.Target.ShootLag.FixedValue = 133.7839
+[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0702
+[Phenology].Juvenile.Target.XYPairs.X[1] = 0
+[Phenology].Juvenile.Target.XYPairs.X[2] = 40
+[Phenology].Juvenile.Target.XYPairs.Y[1] = 669
+[Phenology].Juvenile.Target.XYPairs.Y[2] = 536
+[Phenology].Inductive.Target.XYPairs.X[1] = 15
+[Phenology].Inductive.Target.XYPairs.X[2] = 18
+[Phenology].Inductive.Target.XYPairs.Y[1] = 120
+[Phenology].Inductive.Target.XYPairs.Y[2] = 140
+[Phenology].PpDeltaFlowerThreshold.FixedValue = 0.0026547750615575853
+[Phenology].TtFlowerDevelopment.FixedValue = 218
+[Phenology].TtPodDevelopment.FixedValue = 200
+[Phenology].Ripening.Target.FixedValue = 54
+
+PBA_Striker - best loss: -0.7069
+[Phenology].Emerging.Target.ShootLag.FixedValue = 133.7839
+[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0702
+[Phenology].Juvenile.Target.XYPairs.X[1] = 0
+[Phenology].Juvenile.Target.XYPairs.X[2] = 40
+[Phenology].Juvenile.Target.XYPairs.Y[1] = 475
+[Phenology].Juvenile.Target.XYPairs.Y[2] = 442
+[Phenology].Inductive.Target.XYPairs.X[1] = 15
+[Phenology].Inductive.Target.XYPairs.X[2] = 18
+[Phenology].Inductive.Target.XYPairs.Y[1] = 120
+[Phenology].Inductive.Target.XYPairs.Y[2] = 137
+[Phenology].PpDeltaFlowerThreshold.FixedValue = 0.002930163420191517
+[Phenology].TtFlowerDevelopment.FixedValue = 226
+[Phenology].TtPodDevelopment.FixedValue = 200
+[Phenology].Ripening.Target.FixedValue = 124

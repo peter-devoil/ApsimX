@@ -5686,6 +5686,15 @@
                                       "Children": [],
                                       "Enabled": true,
                                       "ReadOnly": false
+                                    },
+                                    {
+                                      "$type": "Models.Memo, Models",
+                                      "Text": "Derived from envelope of observed LAI:NodeNo data",
+                                      "Name": "Memo",
+                                      "ResourceName": null,
+                                      "Children": [],
+                                      "Enabled": true,
+                                      "ReadOnly": false
                                     }
                                   ],
                                   "Enabled": true,
@@ -5722,6 +5731,15 @@
                                       "Children": [],
                                       "Enabled": true,
                                       "ReadOnly": false
+                                    },
+                                    {
+                                      "$type": "Models.Memo, Models",
+                                      "Text": "Derived from late stage observations (Podding, Maturity, MachineHarvest)",
+                                      "Name": "Memo",
+                                      "ResourceName": null,
+                                      "Children": [],
+                                      "Enabled": true,
+                                      "ReadOnly": false
                                     }
                                   ],
                                   "Enabled": true,
@@ -5754,6 +5772,15 @@
                                       "$type": "Models.Functions.VariableReference, Models",
                                       "VariableName": "[Leaf].Photosynthesis.FT",
                                       "Name": "XValue",
+                                      "ResourceName": null,
+                                      "Children": [],
+                                      "Enabled": true,
+                                      "ReadOnly": false
+                                    },
+                                    {
+                                      "$type": "Models.Memo, Models",
+                                      "Text": "Derived from early stage observations (300, 600dd)",
+                                      "Name": "Memo",
                                       "ResourceName": null,
                                       "Children": [],
                                       "Enabled": true,

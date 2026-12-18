@@ -13,16 +13,15 @@ library(plotly)
 library(ggpmisc)
 library(gridExtra)
 library(yardstick)
-#library(officer)
+
+setwd("~/work/Projects/GRDC NaPA 2022/opt-chickpea/")
 
 #DBDir <- "../Dropbox-20260709/"
-DBDir <- "../TeamsFolder-20260909/"
+DBDir <- "../TeamsFolder-20261216//"
 
-load("../NaPA-R/allApsim.RData")
-observedPartitioning <- observedPartitioning %>%
-  mutate(Clock.Today = as.Date(Clock.Today))
+load("./allApsim.RData")
 
-allApsim <- read_apsimx("./NaPA.db", value="all", simplify=FALSE)
+allApsim <- read_apsimx("./NaPA-all.db", simplify=FALSE)
 
 predicted <- allApsim$HarvestReport %>% 
   separate(Experiment, sep="_", into=c("Year", "State", "Site", "Crop", "TrialType"), remove =F) %>%
@@ -30,18 +29,18 @@ predicted <- allApsim$HarvestReport %>%
   #filter(TrialType == "Detailed", Year > 2021, 
   #       !(Site == "Kalkee" & Year == 2024),
   #       !(Site == "Gatton" & Year == 2024))%>%
-  select(id, Year, Site, Variety, Chickpea.Phenology.EmergenceDAS,
+  select(SimulationName, Year, Site, Variety, Chickpea.Phenology.EmergenceDAS,
          Chickpea.Phenology.StartBuddingDAS,
          Chickpea.Phenology.StartFloweringDAS,
          Chickpea.Phenology.StartPoddingDAS,
          Chickpea.Phenology.MaturityDAS)
 observed <- observedPhenology %>%
-  select(id, Chickpea.Phenology.EmergenceDAS,
+  select(SimulationName, Chickpea.Phenology.EmergenceDAS,
          Chickpea.Phenology.StartBuddingDAS,
          Chickpea.Phenology.StartFloweringDAS,
          Chickpea.Phenology.StartPoddingDAS,
          Chickpea.Phenology.MaturityDAS)
-df <- merge(predicted, observed, by="id", suffixes = c(".pred", ".obs"))
+df <- merge(predicted, observed, by="SimulationName", suffixes = c(".pred", ".obs"))
 
 #r2 <- function (x, y) {
 #  mask <- !(is.na(x) | is.na(y))
@@ -163,21 +162,6 @@ g2 <- ggplot(df) +
   coord_equal() + theme_minimal()  +
   labs(x="Observed Maturity DAS", y="Predicted")
 gMat <- gridExtra::grid.arrange(g1, g2, nrow=1)
-
-# Environment peri reproductive
-df.e <- allApsim$DailyReport %>% 
-  separate(Experiment, sep="_", into=c("Year", "State", "Site", "Crop", "TrialType"), remove =F) %>%
-  mutate(Clock.Today = as.Date(Clock.Today)) %>%
-  select(SimulationName, id, Clock.Today, 
-         Chickpea.Phenology.ThermalTime, 
-         Weather.MinT, Weather.Radn)
-
-df2 <- df.e %>%
-  reframe(SimulationName, Clock.Today = seq(TOSDate, Clock.Today),
-          EmergenceDAS = Chickpea.Phenology.EmergenceDAS, 
-          .by=c(SimulationName)) %>%
-  left_join( predicted, by=c("SimulationName", "Clock.Today")) %>%
-  filter(complete.cases(.))
 
 
 if (false) {

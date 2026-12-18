@@ -10,7 +10,7 @@ APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net10.0/Models"
 
 # Lines with *** are csv for us. The rest is (random) diagnostics
 grpP = subprocess.run(
-    args = ["/usr/bin/grep", "\\*\\*\\*" , "9 Yield.par" ],
+    args = ["/usr/bin/grep", "\\*\\*\\*" , "7h LAI.par" ],
     capture_output=True, text=True)
 csvString = grpP.stdout.replace("***,", "")
 df = pandas.read_csv(io.StringIO(csvString))
@@ -21,7 +21,7 @@ lines = []
 # Load base apsimx
 lines.append(f'load {os.getcwd()}/NaPA.apsimx')
 
-lines.append(f'delete [Replacements].Chickpea')
+lines.append(f'delete all [Replacements].Chickpea')
 lines.append(f'add [Chickpea] from Chickpea.json to [Replacements]')
 
 # Build command list

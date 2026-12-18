@@ -1,6 +1,8 @@
 # e) find  water stress from Gatton, Wagga 
 # f) find temperature ... from northam, kalkee, dooen
-# g) water + temp from different crop stages
+# g, h) water + temp from different crop stages 
+# water: Flowering Podding Maturity
+# temp: DegreeDays300 DegreeDays600 Flowering Podding 
 
 import datetime as dt
 import pandas as pd
@@ -371,6 +373,7 @@ def runModelItter(runSpecs, paramSet, fittingVariables, resultsStore=None, print
         )
 
         if not obsPred.empty:
+            # remove late obsns for temperature
             obsPred = obsPred[~ (obsPred['Observed.HarvestStage'].str.contains('Podding') |
                          obsPred['Observed.HarvestStage'].str.contains('Maturity') |
                          obsPred['Observed.HarvestStage'].str.contains('MachineHarvest'))]

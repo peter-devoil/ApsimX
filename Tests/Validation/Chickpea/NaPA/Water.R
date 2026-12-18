@@ -14,13 +14,11 @@ library(ggpmisc)
 library(gridExtra)
 library(yardstick)
 
-DBDir <- "../TeamsFolder-20261123/"
+DBDir <- "../TeamsFolder-20261216/"
 
-load("../NaPA-R/allApsim.RData")
-observedPartitioning <- observedPartitioning %>%
-  mutate(Clock.Today = as.Date(Clock.Today))
+load("./allApsim.RData")
 
-allApsim <- read_apsimx("./NaPA.db", value="all", simplify=FALSE)
+allApsim <- read_apsimx("./NaPA-all.db", value="all", simplify=FALSE)
 
 predicted <- allApsim$DailyReport %>% 
   separate(Experiment, sep="_", into=c("Year", "State", "Site", "Crop", "TrialType"), remove =F) %>%
@@ -60,7 +58,8 @@ df <- observedPhenology %>%
          Chickpea.Phenology.StartFloweringDAS,
          Chickpea.Phenology.StartPoddingDAS,
          Chickpea.Phenology.MaturityDAS) %>%
-  left_join(NaPA_Design %>% select(id, TrialType, SiteName, Crop, TOS, Year, TOSDate) %>% unique(), by="id") %>%
+  left_join(NaPA_Design %>% 
+              select(id, TrialType, SiteName, Crop, TOS, Year, TOSDate) %>% unique(), by="id") %>%
   rename(Site = SiteName) %>%
   filter(TrialType == "Detailed", Crop == "Chickpea",
          (Site == "Bolgart" & Year == 2024) | 

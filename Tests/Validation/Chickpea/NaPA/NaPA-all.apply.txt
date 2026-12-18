@@ -1,6 +1,7 @@
 load /home/uqpdevo1/work/Projects/GRDC NaPA 2022/opt-chickpea/NaPA.apsimx
 [DataStore].ObsPred.PredictedTableName = DailyReport
 [DataStore].ObsPred.FieldName2UsedForMatch = Clock.Today
+
 add new Cultivar to [Replacements].Cultivars name CBA_Captain
 [Replacements].Cultivars.CBA_Captain.Command = 
 [Replacements].Cultivars.CBA_Captain.Command += [Phenology].Emerging.Target.ShootLag.FixedValue = 93.8852

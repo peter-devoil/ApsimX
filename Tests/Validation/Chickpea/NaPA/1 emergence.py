@@ -23,7 +23,7 @@ from pathlib import Path
 
 HOME = os.getenv("HOME")
 FITTING_VARIABLES = ['Chickpea.Phenology.EmergenceDAS']
-APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net8.0/Models"
+APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net10.0/Models"
 # Fitting options
 
 CultivarToFit = ["PBA_Drummond", "CBA_Captain", "PBA_HatTrick", "PBA_Striker"]

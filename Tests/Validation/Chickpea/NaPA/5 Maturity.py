@@ -39,7 +39,7 @@ APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net10.0/Models"
 
 # Gather the previously derived parameters parameters into a dict     
 grpP = subprocess.run(
-    args = ["/usr/bin/grep", "\\*\\*\\*" , "4 Podding.par" ],
+    args = ["/usr/bin/grep", "\\*\\*\\*" , "4b Podding.par" ],
     capture_output=True, text=True)
 csvString = grpP.stdout.replace("***,", "")
 df = pd.read_csv(io.StringIO(csvString))

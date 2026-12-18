@@ -34,7 +34,7 @@ space_dims = [
 HOME = os.getenv("HOME")
 FITTING_VARIABLES = ['Chickpea.Phenology.StartBuddingDAS']
 
-APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net8.0/Models"
+APSIM_EXE = f"{HOME}/src/ApsimXNaPA/bin/Debug/net10.0/Models"
 
 
 # Gather the previously derived parameters parameters into a dict     

@@ -1,0 +1,23 @@
+[001] | [96, 0.44] run completed | 164 obs in 6 seconds. | NSE = 0.325
+[001] | [7.09, 0.5] run completed | 164 obs in 7 seconds. | NSE = -0.976
+=== Initial design: expert + random ===
+
+=== GP optimisation stage 1 ===
+
+=== GP optimisation stage 2 ===
+
+=== GP optimisation stage 3 ===
+Stopping: loss improvement stalled.
+
+=== Optimisation complete ===
+['PBA_Drummond', 'CBA_Captain', 'PBA_HatTrick', 'PBA_Striker'] - best loss: -0.4285
+***,Cultivar,Command
+***,PBA_Drummond,[Phenology].Emerging.Target.ShootLag.FixedValue = 133.7839
+***,CBA_Captain,[Phenology].Emerging.Target.ShootLag.FixedValue = 133.7839
+***,PBA_HatTrick,[Phenology].Emerging.Target.ShootLag.FixedValue = 133.7839
+***,PBA_Striker,[Phenology].Emerging.Target.ShootLag.FixedValue = 133.7839
+***,PBA_Drummond,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0702
+***,CBA_Captain,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0702
+***,PBA_HatTrick,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0702
+***,PBA_Striker,[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.0702
+Best iteration: 97, NSE = 0.429
