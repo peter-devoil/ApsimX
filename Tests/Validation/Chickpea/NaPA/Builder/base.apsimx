@@ -1,0 +1,3350 @@
+{
+  "$type": "Models.Core.Simulations, Models",
+  "Version": 224,
+  "Name": "Simulations",
+  "ResourceName": null,
+  "Children": [
+    {
+      "$type": "Models.Storage.DataStore, Models",
+      "CustomFileName": null,
+      "Name": "DataStore",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.PostSimulationTools.ExcelInput, Models",
+          "FileNames": [
+            "Observed.xlsx"
+          ],
+          "SheetNames": [
+            "allData"
+          ],
+          "Name": "Observed",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.PostSimulationTools.PredictedObserved, Models",
+          "PredictedTableName": "HarvestReport",
+          "ObservedTableName": "allData",
+          "FieldNameUsedForMatch": "SimulationName",
+          "FieldName2UsedForMatch": null,
+          "FieldName3UsedForMatch": null,
+          "FieldName4UsedForMatch": null,
+          "AllColumns": true,
+          "Name": "ObsPred",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Core.Folder, Models",
+      "ShowInDocs": false,
+      "Name": "Replacements",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.Core.Folder, Models",
+          "ShowInDocs": false,
+          "Name": "NAPA Lentil Cv",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                "",
+                "[Phenology].JuvenileBase.FixedValue = 207",
+                "[Phenology].VernSensitivity.FixedValue = 0.74",
+                "[Phenology].InductivePpSensitivity.FixedValue = 0.21",
+                "[Phenology].FlowerAbortionPpSensitivity.FixedValue = 0.09"
+              ],
+              "Name": "NuggetBase",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                "[Phenology].JuvenileBase.FixedValue = 75",
+                "[Phenology].VernSensitivity.FixedValue = 0.89",
+                "[Phenology].InductivePpSensitivity.FixedValue = 0.36",
+                "[Phenology].FlowerAbortionPpSensitivity.FixedValue = 0"
+              ],
+              "Name": "PBA_Jumbo2",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                "[Phenology].JuvenileBase.FixedValue = 30",
+                "[Phenology].VernSensitivity.FixedValue = 0.22",
+                "[Phenology].InductivePpSensitivity.FixedValue = 0.62",
+                "[Phenology].FlowerAbortionPpSensitivity.FixedValue = 0.02"
+              ],
+              "Name": "PBA_Bolt",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_KelpieXT",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                "[Phenology].JuvenileBase.FixedValue = 200",
+                "[Phenology].VernSensitivity.FixedValue = 0.0",
+                "[Phenology].InductivePpSensitivity.FixedValue = 0.93",
+                "[Phenology].FlowerAbortionPpSensitivity.FixedValue = 0"
+              ],
+              "Name": "PBA_HallmarkXT",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                "[Phenology].JuvenileBase.FixedValue = 305",
+                "[Phenology].VernSensitivity.FixedValue = 0",
+                "[Phenology].InductivePpSensitivity.FixedValue = 0.67",
+                "[Phenology].FlowerAbortionPpSensitivity.FixedValue = 0"
+              ],
+              "Name": "PBA_Greenfield",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                "[Phenology].JuvenileBase.FixedValue = 91",
+                "[Phenology].VernSensitivity.FixedValue = 0.85",
+                "[Phenology].InductivePpSensitivity.FixedValue = 0.37",
+                "[Phenology].FlowerAbortionPpSensitivity.FixedValue = 0"
+              ],
+              "Name": "PBA_Ace",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                "[Phenology].JuvenileBase.FixedValue = 70",
+                "[Phenology].VernSensitivity.FixedValue = 0.35",
+                "[Phenology].InductivePpSensitivity.FixedValue = 0.56",
+                "[Phenology].FlowerAbortionPpSensitivity.FixedValue = 0"
+              ],
+              "Name": "PBA_Blitz",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "GIA_Leader",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "GIA_Lightning",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Core.Folder, Models",
+          "ShowInDocs": false,
+          "Name": "NAPA Fababean Cv",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Samira",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Marne",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Amberley",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Nasma",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Nanu",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Ayla",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Core.Folder, Models",
+          "ShowInDocs": false,
+          "Name": "NAPA Lupin Cv",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "Wonga",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Jurien",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Bateman",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "Mandelup",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "PBA_Gunyidi",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.PMF.Cultivar, Models",
+              "Command": [
+                ""
+              ],
+              "Name": "Jindalee",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Core.Folder, Models",
+      "ShowInDocs": false,
+      "Name": "Junk",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.PMF.Cultivar, Models",
+          "Command": [
+            "[Phenology].Emerging.Target.ShootLag.FixedValue = 134.4160",
+            "[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.1309",
+            "[Phenology].Juvenile.Target.XYPairs.X[1] = 0",
+            "[Phenology].Juvenile.Target.XYPairs.X[2] = 40",
+            "[Phenology].Juvenile.Target.XYPairs.Y[1] = 594",
+            "[Phenology].Juvenile.Target.XYPairs.Y[2] = 502",
+            "[Phenology].Inductive.Target.XYPairs.X[1] = 15",
+            "[Phenology].Inductive.Target.XYPairs.X[2] = 18",
+            "[Phenology].Inductive.Target.XYPairs.Y[1] = 120",
+            "[Phenology].Inductive.Target.XYPairs.Y[2] = 0",
+            "[Phenology].PpDeltaFlowerThreshold.FixedValue = 0",
+            "[Phenology].TtFlowerDevelopment.FixedValue = 157",
+            "[Phenology].TtPodDevelopment.FixedValue = 267",
+            "[Phenology].Ripening.Target.FixedValue = 120",
+            "",
+            "[Leaf].AreaOfLargest.FixedValue = 0.000642",
+            "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X = 0, 0.1, 0.7, 1",
+            "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y = 0, 0,   0.9, 1"
+          ],
+          "Name": "CBA_Captain",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.PMF.Cultivar, Models",
+          "Command": [
+            "[Phenology].Emerging.Target.ShootLag.FixedValue = 134.4160",
+            "[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.1309",
+            "[Phenology].Juvenile.Target.XYPairs.X[1] = 0",
+            "[Phenology].Juvenile.Target.XYPairs.X[2] = 40",
+            "[Phenology].Juvenile.Target.XYPairs.Y[1] = 672",
+            "[Phenology].Juvenile.Target.XYPairs.Y[2] = 535",
+            "[Phenology].Inductive.Target.XYPairs.X[1] = 15",
+            "[Phenology].Inductive.Target.XYPairs.X[2] = 18",
+            "[Phenology].Inductive.Target.XYPairs.Y[1] = 120",
+            "[Phenology].Inductive.Target.XYPairs.Y[2] = 120",
+            "[Phenology].PpDeltaFlowerThreshold.FixedValue = 0.009755",
+            "[Phenology].TtFlowerDevelopment.FixedValue = 215",
+            "[Phenology].TtPodDevelopment.FixedValue = 227",
+            "[Phenology].Ripening.Target.FixedValue = 124",
+            "",
+            "[Leaf].AreaOfLargest.FixedValue = 0.000642",
+            "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X = 0, 0.1, 0.7, 1",
+            "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y = 0, 0,   0.9, 1"
+          ],
+          "Name": "PBA_HatTrick",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.PMF.Cultivar, Models",
+          "Command": [
+            "[Phenology].Emerging.Target.ShootLag.FixedValue = 134.4160",
+            "[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.1309",
+            "[Phenology].Juvenile.Target.XYPairs.X[1] = 0",
+            "[Phenology].Juvenile.Target.XYPairs.X[2] = 40",
+            "[Phenology].Juvenile.Target.XYPairs.Y[1] = 687",
+            "[Phenology].Juvenile.Target.XYPairs.Y[2] = 526",
+            "[Phenology].Inductive.Target.XYPairs.X[1] = 15",
+            "[Phenology].Inductive.Target.XYPairs.X[2] = 18",
+            "[Phenology].Inductive.Target.XYPairs.Y[1] = 120",
+            "[Phenology].Inductive.Target.XYPairs.Y[2] = 120",
+            "[Phenology].PpDeltaFlowerThreshold.FixedValue = 0.00975",
+            "[Phenology].TtFlowerDevelopment.FixedValue = 215",
+            "[Phenology].TtPodDevelopment.FixedValue = 227",
+            "[Phenology].Ripening.Target.FixedValue = 84",
+            "",
+            "[Leaf].AreaOfLargest.FixedValue = 0.000642",
+            "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X = 0, 0.1, 0.7, 1",
+            "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y = 0, 0,   0.9, 1"
+          ],
+          "Name": "PBA_Drummond",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.PMF.Cultivar, Models",
+          "Command": [
+            "[Phenology].Emerging.Target.ShootLag.FixedValue = 134.4160",
+            "[Phenology].Emerging.Target.DepthxRate.ShootRate.FixedValue = 0.1309",
+            "[Phenology].Juvenile.Target.XYPairs.X[1] = 0",
+            "[Phenology].Juvenile.Target.XYPairs.X[2] = 40",
+            "[Phenology].Juvenile.Target.XYPairs.Y[1] = 486",
+            "[Phenology].Juvenile.Target.XYPairs.Y[2] = 442",
+            "[Phenology].Inductive.Target.XYPairs.X[1] = 15",
+            "[Phenology].Inductive.Target.XYPairs.X[2] = 18",
+            "[Phenology].Inductive.Target.XYPairs.Y[1] = 120",
+            "[Phenology].Inductive.Target.XYPairs.Y[2] = 112",
+            "[Phenology].PpDeltaFlowerThreshold.FixedValue = 0.0",
+            "[Phenology].TtFlowerDevelopment.FixedValue = 222",
+            "[Phenology].TtPodDevelopment.FixedValue = 246",
+            "[Phenology].Ripening.Target.FixedValue = 141",
+            "",
+            "[Leaf].AreaOfLargest.FixedValue = 0.000642",
+            "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.X = 0, 0.1, 0.7, 1",
+            "[Leaf].NodeNumber.PostEmergenceNodes.DeltaNode.WaterFactor.XYPairs.Y = 0, 0,   0.9, 1"
+          ],
+          "Name": "PBA_Striker",
+          "ResourceName": null,
+          "Children": [],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Core.Folder, Models",
+      "ShowInDocs": false,
+      "Name": "Graphs",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": -129.0959,
+              "Maximum": 519.2859,
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 2,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "GrainWt",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": "Experiment",
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.Grain.Wt",
+              "YFieldName": "Predicted.Chickpea.Grain.Wt",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": "NaN",
+              "Maximum": "NaN",
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 5,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "StartBuddingDAS",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": "Experiment",
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.Phenology.StartBuddingDAS",
+              "YFieldName": "Predicted.Chickpea.Phenology.StartBuddingDAS",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": 37.96,
+              "Maximum": 181.04000000000002,
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 3,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "StartPoddingDAS",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": null,
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.Phenology.StartPoddingDAS",
+              "YFieldName": "Predicted.Chickpea.Phenology.StartPoddingDAS",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": 19.44080801129969,
+              "Maximum": 171.84712071275942,
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 5,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "StartFloweringDAS",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": "Experiment",
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.Phenology.StartFloweringDAS",
+              "YFieldName": "Predicted.Chickpea.Phenology.StartFloweringDAS",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": 80.265,
+              "Maximum": 220.73499999999999,
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 5,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "MaturityDAS",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": null,
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.Phenology.MaturityDAS",
+              "YFieldName": "Predicted.Chickpea.Phenology.MaturityDAS",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": "NaN",
+              "Maximum": "NaN",
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 5,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "NodeNumber",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": "Experiment",
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.Leaf.NodeNumber",
+              "YFieldName": "Predicted.Chickpea.Leaf.NodeNumber",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": "",
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": -275.8238,
+              "Maximum": 1556.3038000000001,
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 2,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "AboveGroundWt",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": "Experiment",
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.AboveGround.Wt",
+              "YFieldName": "Predicted.Chickpea.AboveGround.Wt",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": -0.10369999999999999,
+              "Maximum": 5.1737,
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 2,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "LAI",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": "Experiment",
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.Leaf.Canopy.LAI",
+              "YFieldName": "Predicted.Chickpea.Leaf.Canopy.LAI",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": -20.0623,
+              "Maximum": 329.6123,
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 5,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "LeafWt",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": "Experiment",
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Observed.Chickpea.Leaf.Wt",
+              "YFieldName": "Predicted.Chickpea.Leaf.Wt",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Regression, Models",
+                  "ForEachSeries": false,
+                  "showOneToOne": true,
+                  "showEquation": true,
+                  "Name": "Regression",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Graph, Models",
+          "Caption": null,
+          "Axis": [
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 3,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": "NaN",
+              "Maximum": "NaN",
+              "Interval": null
+            },
+            {
+              "$type": "APSIM.Shared.Graphing.Axis, APSIM.Shared",
+              "Title": null,
+              "Position": 0,
+              "Inverted": false,
+              "CrossesAtZero": false,
+              "LabelOnOneLine": false,
+              "Minimum": null,
+              "Maximum": null,
+              "Interval": null
+            }
+          ],
+          "LegendPosition": 5,
+          "LegendOrientation": 0,
+          "AnnotationLocation": 0,
+          "DisabledSeries": [],
+          "LegendOutsideGraph": false,
+          "Name": "FloweringWaterStress",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Series, Models",
+              "Type": 1,
+              "XAxis": 3,
+              "YAxis": 0,
+              "ColourArgb": 0,
+              "FactorToVaryColours": "Experiment",
+              "FactorToVaryMarkers": "Experiment",
+              "FactorToVaryLines": null,
+              "Marker": 0,
+              "MarkerSize": 0,
+              "Line": 4,
+              "LineThickness": 0,
+              "TableName": "ObsPred",
+              "XFieldName": "Predicted.Chickpea.Phenology.FloweringWaterStress",
+              "YFieldName": "Pred-Obs.Lentil.Phenology.StartFloweringDAS",
+              "X2FieldName": null,
+              "Y2FieldName": null,
+              "ShowInLegend": true,
+              "IncludeSeriesNameInLegend": false,
+              "Cumulative": false,
+              "CumulativeX": false,
+              "Filter": null,
+              "Name": "Predicted",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    },
+    {
+      "$type": "Models.Factorial.Experiment, Models",
+      "DisabledSimNames": null,
+      "Name": "base sitename",
+      "ResourceName": null,
+      "Children": [
+        {
+          "$type": "Models.Factorial.Factors, Models",
+          "Name": "Factors",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Factorial.Permutation, Models",
+              "Name": "Permutation",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Factorial.Factor, Models",
+                  "Specification": "",
+                  "Name": "TOS",
+                  "ResourceName": null,
+                  "Children": [
+                    {
+                      "$type": "Models.Factorial.CompositeFactor, Models",
+                      "Specifications": [
+                        "[Manager].Script.TOS = TOS1",
+                        "[Clock].StartDate = 1/1/2022",
+                        "//",
+                        "//",
+                        "//",
+                        "//",
+                        "//"
+                      ],
+                      "CustomDescriptors": [],
+                      "Name": "TOS1",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Factorial.CompositeFactor, Models",
+                      "Specifications": [
+                        "[Manager].Script.TOS = TOS2",
+                        "[Clock].StartDate = 1/1/2022",
+                        "//",
+                        "//",
+                        "//",
+                        "//",
+                        "//"
+                      ],
+                      "CustomDescriptors": [],
+                      "Name": "TOS2",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Factorial.CompositeFactor, Models",
+                      "Specifications": [
+                        "[Manager].Script.TOS = TOS3",
+                        "[Clock].StartDate = 1/1/2022",
+                        "//",
+                        "//",
+                        "//",
+                        "//",
+                        "//"
+                      ],
+                      "CustomDescriptors": [],
+                      "Name": "TOS3",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Factorial.CompositeFactor, Models",
+                      "Specifications": [
+                        "[Manager].Script.TOS = TOS4",
+                        "[Clock].StartDate = 1/1/2022",
+                        "//",
+                        "//",
+                        "//",
+                        "//",
+                        "//"
+                      ],
+                      "CustomDescriptors": [],
+                      "Name": "TOS4",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    }
+                  ],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Factorial.Factor, Models",
+                  "Specification": "[Manager].Script.Variety = ReplacementString",
+                  "Name": "Variety",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Factorial.Factor, Models",
+                  "Specification": "",
+                  "Name": "WaterTrt",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Factorial.Factor, Models",
+                  "Specification": "[Manager].Script.Replicate = ReplacementString",
+                  "Name": "RepNo",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": false,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Factorial.Factor, Models",
+                  "Specification": "[Manager].Script.AgronomyTrt = ReplacementString",
+                  "Name": "Agronomy",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        },
+        {
+          "$type": "Models.Core.Simulation, Models",
+          "Name": "base simulation",
+          "ResourceName": null,
+          "Children": [
+            {
+              "$type": "Models.Climate.Weather, Models",
+              "ConstantsFile": null,
+              "FileName": "Qld_Gatton.met",
+              "ExcelWorkSheetName": "",
+              "Name": "Weather",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Clock, Models",
+              "Start": "2022-01-01T00:00:00",
+              "End": "2022-06-01T00:00:00",
+              "Name": "clock",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Summary, Models",
+              "Verbosity": 100,
+              "Name": "summaryfile",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Soils.Arbitrator.SoilArbitrator, Models",
+              "Name": "Soil Arbitrator",
+              "ResourceName": null,
+              "Children": [],
+              "Enabled": true,
+              "ReadOnly": false
+            },
+            {
+              "$type": "Models.Core.Zone, Models",
+              "Area": 1.0,
+              "Slope": 0.0,
+              "AspectAngle": 0.0,
+              "Altitude": 50.0,
+              "CanopyType": null,
+              "Name": "Field",
+              "ResourceName": null,
+              "Children": [
+                {
+                  "$type": "Models.Soils.Soil, Models",
+                  "RecordNumber": 0,
+                  "ASCOrder": null,
+                  "ASCSubOrder": null,
+                  "SoilType": "AJAR2007",
+                  "LocalName": null,
+                  "Site": null,
+                  "NearestTown": null,
+                  "Region": null,
+                  "State": null,
+                  "Country": null,
+                  "NaturalVegetation": null,
+                  "ApsoilNumber": null,
+                  "Latitude": 0.0,
+                  "Longitude": 0.0,
+                  "LocationAccuracy": null,
+                  "YearOfSampling": null,
+                  "DataSource": "John Kirkegaard  Jeremy Whish   Farming systems trial site Iandra castle",
+                  "Comments": null,
+                  "Name": "Soil",
+                  "ResourceName": null,
+                  "Children": [
+                    {
+                      "$type": "Models.Soils.Chemical, Models",
+                      "Thickness": [
+                        100.0,
+                        100.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "PH": [
+                        5.5,
+                        6.2,
+                        6.6,
+                        6.8,
+                        7.3,
+                        7.4,
+                        8.2,
+                        8.4
+                      ],
+                      "PHUnits": 0,
+                      "EC": null,
+                      "ESP": null,
+                      "CEC": [
+                        10.64,
+                        10.181000000000001,
+                        9.4925,
+                        8.918750000000001,
+                        8.689250000000001,
+                        8.5745,
+                        8.5745,
+                        8.5745
+                      ],
+                      "ECMetadata": null,
+                      "CLMetadata": null,
+                      "CECMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "ESPMetadata": null,
+                      "PHMetadata": null,
+                      "Name": "Chemical",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Physical, Models",
+                      "Thickness": [
+                        100.0,
+                        100.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "ParticleSizeSand": [
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0,
+                        5.0
+                      ],
+                      "ParticleSizeSilt": [
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0,
+                        65.0
+                      ],
+                      "ParticleSizeClay": [
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0,
+                        30.0
+                      ],
+                      "Rocks": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "Texture": null,
+                      "BD": [
+                        1.38,
+                        1.53,
+                        1.55,
+                        1.47,
+                        1.48,
+                        1.55,
+                        1.57,
+                        1.57
+                      ],
+                      "AirDry": [
+                        0.05,
+                        0.08,
+                        0.13,
+                        0.19,
+                        0.21,
+                        0.24,
+                        0.25,
+                        0.27
+                      ],
+                      "LL15": [
+                        0.1,
+                        0.1,
+                        0.13,
+                        0.19,
+                        0.21,
+                        0.24,
+                        0.25,
+                        0.27
+                      ],
+                      "DUL": [
+                        0.23,
+                        0.25,
+                        0.3,
+                        0.32,
+                        0.32,
+                        0.32,
+                        0.33,
+                        0.34
+                      ],
+                      "SAT": [
+                        0.43,
+                        0.37,
+                        0.37,
+                        0.42,
+                        0.41,
+                        0.39,
+                        0.39,
+                        0.39
+                      ],
+                      "KS": null,
+                      "BDMetadata": null,
+                      "AirDryMetadata": null,
+                      "LL15Metadata": null,
+                      "DULMetadata": null,
+                      "SATMetadata": null,
+                      "KSMetadata": null,
+                      "RocksMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "TextureMetadata": null,
+                      "ParticleSizeSandMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "ParticleSizeSiltMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "ParticleSizeClayMetadata": [
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated",
+                        "Calculated"
+                      ],
+                      "Name": "Physical",
+                      "ResourceName": null,
+                      "Children": [
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.02,
+                            0.01,
+                            0.01
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "WheatSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.02,
+                            0.01,
+                            0.01
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "CanolaSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.07,
+                            0.07,
+                            0.07,
+                            0.05,
+                            0.05,
+                            0.04,
+                            0.03,
+                            0.02
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "BarleySoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.04,
+                            0.04
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "ChickpeaSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.27,
+                            0.3,
+                            0.33,
+                            0.34
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.04,
+                            0.04
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            0.0,
+                            0.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "MungbeanSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.08,
+                            0.08,
+                            0.08,
+                            0.08,
+                            0.06,
+                            0.04,
+                            0.03,
+                            0.03
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "FababeanSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.07,
+                            0.07,
+                            0.07,
+                            0.05,
+                            0.05,
+                            0.04,
+                            0.03,
+                            0.02
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "SorghumSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.04,
+                            0.04
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "LentilSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.04,
+                            0.04
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "LupinSoil",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        },
+                        {
+                          "$type": "Models.Soils.SoilCrop, Models",
+                          "LL": [
+                            0.1,
+                            0.1,
+                            0.13,
+                            0.19,
+                            0.21,
+                            0.24,
+                            0.25,
+                            0.27
+                          ],
+                          "KL": [
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.06,
+                            0.04,
+                            0.04,
+                            0.04,
+                            0.04
+                          ],
+                          "XF": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                          ],
+                          "LLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "KLMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "XFMetadata": [
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null,
+                            null
+                          ],
+                          "Name": "FababeanSoil1",
+                          "ResourceName": null,
+                          "Children": [],
+                          "Enabled": true,
+                          "ReadOnly": false
+                        }
+                      ],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.WaterModel.WaterBalance, Models",
+                      "SummerDate": "1-nov",
+                      "SummerU": 6.0,
+                      "SummerCona": 3.5,
+                      "WinterDate": "1-apr",
+                      "WinterU": 2.0,
+                      "WinterCona": 2.0,
+                      "DiffusConst": 40.0,
+                      "DiffusSlope": 16.0,
+                      "Salb": 0.13,
+                      "CN2Bare": 73.0,
+                      "CNRed": 20.0,
+                      "CNCov": 0.8,
+                      "DischargeWidth": "NaN",
+                      "CatchmentArea": "NaN",
+                      "PSIDul": -100.0,
+                      "Thickness": [
+                        100.0,
+                        100.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "SWCON": [
+                        0.5,
+                        0.5,
+                        0.5,
+                        0.3,
+                        0.3,
+                        0.3,
+                        0.3,
+                        0.3
+                      ],
+                      "KLAT": null,
+                      "Name": "SoilWater",
+                      "ResourceName": "WaterBalance",
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Solute, Models",
+                      "Thickness": [
+                        100.0,
+                        100.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "InitialValues": [
+                        14.492753623188406,
+                        13.071895424836601,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "InitialValuesUnits": 0,
+                      "WaterTableConcentration": 0.0,
+                      "D0": 0.0,
+                      "Exco": null,
+                      "FIP": null,
+                      "DepthConstant": 0.0,
+                      "MaxDepthSoluteAccessible": 0.0,
+                      "RunoffEffectivenessAtMovingSolute": 0.0,
+                      "MaxEffectiveRunoff": 0.0,
+                      "ConcInSolution": null,
+                      "Name": "NO3",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Solute, Models",
+                      "Thickness": [
+                        100.0,
+                        100.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "InitialValues": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "InitialValuesUnits": 0,
+                      "WaterTableConcentration": 0.0,
+                      "D0": 0.0,
+                      "Exco": null,
+                      "FIP": null,
+                      "DepthConstant": 0.0,
+                      "MaxDepthSoluteAccessible": 0.0,
+                      "RunoffEffectivenessAtMovingSolute": 0.0,
+                      "MaxEffectiveRunoff": 0.0,
+                      "ConcInSolution": null,
+                      "Name": "NH4",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Solute, Models",
+                      "Thickness": [
+                        100.0,
+                        100.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "InitialValues": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                      ],
+                      "InitialValuesUnits": 1,
+                      "WaterTableConcentration": 0.0,
+                      "D0": 0.0,
+                      "Exco": null,
+                      "FIP": null,
+                      "DepthConstant": 0.0,
+                      "MaxDepthSoluteAccessible": 0.0,
+                      "RunoffEffectivenessAtMovingSolute": 0.0,
+                      "MaxEffectiveRunoff": 0.0,
+                      "ConcInSolution": null,
+                      "Name": "Urea",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Organic, Models",
+                      "FOMCNRatio": 40.0,
+                      "Thickness": [
+                        100.0,
+                        100.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "Carbon": [
+                        1.02,
+                        0.816,
+                        0.51,
+                        0.255,
+                        0.153,
+                        0.102,
+                        0.102,
+                        0.102
+                      ],
+                      "CarbonUnits": 0,
+                      "SoilCNRatio": [
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0,
+                        12.0
+                      ],
+                      "FBiom": [
+                        0.035,
+                        0.02,
+                        0.015,
+                        0.015,
+                        0.01,
+                        0.01,
+                        0.01,
+                        0.01
+                      ],
+                      "FInert": [
+                        0.4,
+                        0.5,
+                        0.7,
+                        0.95,
+                        0.95,
+                        0.95,
+                        0.95,
+                        0.95
+                      ],
+                      "FOM": [
+                        305.49053238092705,
+                        262.9381379426013,
+                        167.6567588872117,
+                        106.90266927615009,
+                        68.16415141398532,
+                        43.46338187296617,
+                        27.713475846890702,
+                        17.670892379267574
+                      ],
+                      "CarbonMetadata": null,
+                      "FOMMetadata": null,
+                      "Name": "Organic",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Water, Models",
+                      "Thickness": [
+                        100.0,
+                        100.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0,
+                        300.0
+                      ],
+                      "InitialValues": [
+                        0.23,
+                        0.25,
+                        0.3,
+                        0.32,
+                        0.32,
+                        0.32,
+                        0.33,
+                        0.33999999999999997
+                      ],
+                      "FilledFromTop": true,
+                      "Name": "Water",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Memo, Models",
+                      "Text": "\r\nAll crops using wheat LL with mungbean not able to extract water below 150cm\r\n\r\nSoil modified and updated by Jeremy Whish on the 7/2/2020\r\n\r\nlast updated 17/9/2020 adjustment to lower limit and DUL based on full sampling of all plots layer structure and depth changed to match field ex sampling reduced to 2m \r\nAll crops have the wheat lowerlimit except mungbeans wheat layer 4 then half wheat, then quarter wheat, then 0\r\nKL Values from apsoil protocol and all soil values from protocol.\r\n\r\n30/9/2020  organic carbon finert and fbiom set to apsim standard values  southrn soil mineralisation turned off",
+                      "Name": "memo",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.Nutrients.Nutrient, Models",
+                      "Name": "Nutrient",
+                      "ResourceName": "Nutrient",
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    },
+                    {
+                      "$type": "Models.Soils.SoilTemp.SoilTemperature, Models",
+                      "Thickness": null,
+                      "InitialValues": null,
+                      "InteractionsPerDay": 8,
+                      "Name": "Temperature",
+                      "ResourceName": null,
+                      "Children": [],
+                      "Enabled": true,
+                      "ReadOnly": false
+                    }
+                  ],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Surface.SurfaceOrganicMatter, Models",
+                  "SurfOM": [],
+                  "InitialResidueName": "maize",
+                  "InitialResidueType": "maize",
+                  "InitialResidueMass": 500.0,
+                  "InitialStandingFraction": 0.0,
+                  "InitialCPR": 0.0,
+                  "InitialCNR": 65.0,
+                  "Name": "SurfaceOrganicMatter",
+                  "ResourceName": "SurfaceOrganicMatter",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.MicroClimate, Models",
+                  "a_interception": 0.0,
+                  "b_interception": 1.0,
+                  "c_interception": 0.0,
+                  "d_interception": 0.0,
+                  "SoilHeatFluxFraction": 0.4,
+                  "MinimumHeightDiffForNewLayer": 0.0,
+                  "NightInterceptionFraction": 0.5,
+                  "ReferenceHeight": 1.0,
+                  "Name": "MicroClimate",
+                  "ResourceName": "MicroClimate",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Irrigation, Models",
+                  "Name": "Irrigation",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Fertiliser, Models",
+                  "Name": "Fertiliser",
+                  "ResourceName": "Fertiliser",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.PMF.Plant, Models",
+                  "Name": "Chickpea",
+                  "ResourceName": "Chickpea",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.PMF.Plant, Models",
+                  "Name": "Lentil",
+                  "ResourceName": "Lentil",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.PMF.Plant, Models",
+                  "Name": "Fababean",
+                  "ResourceName": "Chickpea",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.PMF.Plant, Models",
+                  "Name": "Lupin",
+                  "ResourceName": "Chickpea",
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Operations, Models",
+                  "OperationsList": null,
+                  "Name": "IrrigationOperations",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Operations, Models",
+                  "OperationsList": null,
+                  "Name": "Operations",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Manager, Models",
+                  "CodeArray": [
+                    "using System;",
+                    "using System.Data;",
+                    "using System.Collections.Generic;",
+                    "using System.Linq;",
+                    "using System.IO;",
+                    "using APSIM.Core;",
+                    "using APSIM.Shared.Utilities;",
+                    "using Models.Climate;",
+                    "using Models.Core;",
+                    "using Models.Functions;",
+                    "using Models.PMF;",
+                    "using Models.Soils;",
+                    "using Models.Soils.SoilTemp;",
+                    "using Models.Utilities;",
+                    "",
+                    "namespace Models",
+                    "{",
+                    "    [Serializable]",
+                    "    public class Script : Model, IStructureDependency",
+                    "    {",
+                    "        [Link] private Simulation simulation;",
+                    "        [Link] private Clock Clock;",
+                    "        [Link] private Fertiliser Fertiliser;",
+                    "        [Link] private Summary Summary;",
+                    "        [Link] private Soil Soil;",
+                    "        [Link] private Water Water;",
+                    "        [Link] private Operations Operations;",
+                    "        [Link] private Weather Weather;",
+                    "        [Link] private SoilTemperature SoilTemperature;",
+                    "        [Link] private IPlant plant;",
+                    "        ",
+                    "        private int layer800mm;",
+                    "        private Accumulator accumulatedRain;",
+                    "        ",
+                    "        public IStructure Structure { private get; set; }",
+                    "        ",
+                    "        private IEnumerable<IModelCommand> commands;",
+                    "        ",
+                    "        private double [] cropLL;",
+                    "        private double [] DUL;",
+                    "        private double [] SAT;",
+                    "        private double [] Thickness;",
+                    "        private List<DateTime> dates = new List<DateTime>();",
+                    "",
+                    "        [Description(\"Experiment Number ()\")]",
+                    "        public string ExpNo { get; set; }",
+                    "        ",
+                    "        [Description(\"Experimental Year ()\")]",
+                    "        public string EYear { get; set; }",
+                    "        ",
+                    "        [Description(\"State ()\")]",
+                    "        public string State { get; set; }",
+                    "        ",
+                    "        [Description(\"Site ()\")]",
+                    "        public string Site { get; set; }",
+                    "",
+                    "        [Description(\"TrialType ()\")]",
+                    "        public string TrialType { get; set; }",
+                    "                                                ",
+                    "        public string Crop { get {return(plant.Name); } set; }",
+                    "                        ",
+                    "        [Description(\"Time of Sowing (TOS1,2,3)\")]",
+                    "        public string TOS { get; set; }",
+                    "        ",
+                    "        [Description(\"Cultivar to be sown\")]",
+                    "        public string Variety { get; set; }",
+                    "         ",
+                    "        [Description(\"Water treatment\")]",
+                    "        public string WaterTrt { get; set; }",
+                    "",
+                    "        [Description(\"Replicate\")]",
+                    "        public int Replicate { get; set; }",
+                    "",
+                    "        [Description(\"Agronomy treatment\")]",
+                    "        public string AgronomyTrt { get; set; }",
+                    "",
+                    "        [Description(\"Row spacing (mm)\")]",
+                    "        public double RowSpacing_mm { get; set; }",
+                    "        ",
+                    "        [Description(\"Sowing Depth (mm)\")]",
+                    "        public double SowingDepth_mm { get; set; }",
+                    "        ",
+                    "        [Description(\"Plant population (/m2)\")]",
+                    "        public double Population { get; set; }",
+                    "        ",
+                    "        [Description(\"Sowing Date (dd-mmm)\")]",
+                    "        public string SowDate {get; set;}",
+                    "",
+                    "        [Description(\"Sowing Fertiliser (kg NO3_N/ha)\")]",
+                    "        public double SowingFert { get; set; }",
+                    "        ",
+                    "        [Description(\"Use Standard Cultivars ()\")]",
+                    "        public bool UseStandardCultivars {get; set;}",
+                    "",
+                    "        [Description(\"Treatment specific operations (csv)\")]",
+                    "        public string TreatmentOperations {get; set;}",
+                    "",
+                    "        public string ID {get; set;}",
+                    "",
+                    "        public string ymd {get {",
+                    "          return /*\"d\" + */ Clock.Today.ToString(\"yyyy-MM-dd\");",
+                    "        } set;}",
+                    "        ",
+                    "        [EventSubscribe(\"StartOfSimulation\")]",
+                    "        private void OnSimulationCommencing(object sender, EventArgs e)",
+                    "        {",
+                    "           ID = (EYear + \"_\" + State + \"_\" + Site + \"_\" + plant.Name + \"_\" + TrialType + \"_\" + TOS + \"_\" + Variety + \"_\" + WaterTrt).ToString().ToLower();",
+                    "           if (AgronomyTrt != \"None\") ",
+                    "             ID += \"_\" + AgronomyTrt.ToLower();",
+                    "",
+                    "           if (UseStandardCultivars) {",
+                    "              Variety = Variety.",
+                    "                 Replace(\"PBA_\", \"\"). ",
+                    "                 Replace(\"CBA_\", \"\"). ",
+                    "                 Replace(\"Genesis_090\", \"Genesis90\"); ",
+                    "           }",
+                    "",
+                    "         if (Operations.OperationsList == null)",
+                    "              Operations.OperationsList = new List<Operation>();",
+                    "",
+                    "         AgronomyTrt = AgronomyTrt.ToLower();",
+                    "         if (AgronomyTrt != \"none\")",
+                    "         {",
+                    "               if (AgronomyTrt == \"density_1\")",
+                    "                  Population = 1 * Population;",
+                    "               else if (AgronomyTrt == \"density_0.66\") ",
+                    "                  Population = 0.66 * Population;",
+                    "               else if (AgronomyTrt == \"natural\" ) ",
+                    "                   /* nothing to do */ ;",
+                    "               else if (AgronomyTrt == \"16_hr\" ) ",
+                    "                   /* nothing to do (yet) */ ;",
+                    "               else if (AgronomyTrt == \"50kgn\" || AgronomyTrt == \"125kgn\" || AgronomyTrt == \"175kgn\" || AgronomyTrt == \"350kgn\") { ",
+                    "                   string amount = string.Join(\",\", new string(AgronomyTrt",
+                    "                      .Where(c => char.IsBetween(c, '0', '9'))",
+                    "                      .ToArray()).Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)); ",
+                    "                  //string amount = AgronomyTrt.Trim().TakeWhile(c => (\"0123456789\").Contains(c)).ToString(); ",
+                    "                  var op = new Operation{Date = SowDate, Action = \"[Fertiliser].Apply(\" + amount + \",\\\"NO3N\\\")\", Enabled = true};",
+                    "                  Operations.OperationsList.Add(op);",
+                    "               } else {",
+                    "                  throw new Exception(\"Unknown Agronomy treatment \\\"\" + AgronomyTrt + \"\\\"\");",
+                    "               }",
+                    "          }",
+                    "           // Read in data.",
+                    "           var data = readCSV(TreatmentOperations, ID);",
+                    "           if (data != null) {",
+                    "              var cmdCol = data.Columns.IndexOf(\"command\");",
+                    "              if (cmdCol < 0) {throw new Exception(\"Missing 'command' column\");}",
+                    "",
+                    "              var dateCol = data.Columns.IndexOf(\"date\");",
+                    "              if (dateCol < 0) {throw new Exception(\"Missing 'date' column\");}",
+                    "",
+                    "              if (Operations.OperationsList == null)",
+                    "                 Operations.OperationsList = new List<Operation>();",
+                    "                ",
+                    "              foreach (DataRow row in data.Rows) { ",
+                    "                var op = new Operation{Date = row[dateCol].ToString(), Action = row[cmdCol].ToString(), Enabled = true};",
+                    "                Operations.OperationsList.Add(op);",
+                    "              }",
+                    "          }",
+                    "",
+                    "          var SoilCrop =   Structure.FindChild<SoilCrop>(plant.Name + \"Soil\", recurse: true, relativeTo: (INodeModel)Soil);",
+                    "          if (SoilCrop == null) { throw new Exception(\"No \" + plant.Name + \"Soil found\"); }",
+                    "          cropLL = SoilCrop.LL;",
+                    "",
+                    "          var Physical =   Structure.FindChild<Physical>(relativeTo: (INodeModel)Soil);    ",
+                    "          DUL = Physical.DUL;",
+                    "          SAT = Physical.SAT;",
+                    "          Thickness = Physical.Thickness; ",
+                    "          layer800mm = SoilUtilities.LayerIndexOfDepth(Thickness, 800);",
+                    "",
+                    "           hasFinishedNormally = false;",
+                    "        }",
+                    "",
+                    "        [Units(\"mm rel WP\")]",
+                    "        public double PAW_800mm {",
+                    "          get {",
+                    "            if (cropLL == null) return 0;",
+                    "            double swTot = 0; double dep = 0;",
+                    "            double[] sw = Water.Volumetric;",
+                    "            for (var i = 0; i < layer800mm; i++) {",
+                    "               dep += Thickness[i];",
+                    "               double frac = 1;",
+                    "               if (dep > 800) {",
+                    "                  var top = dep - Thickness[i]; // depth of previous layer",
+                    "                  frac = Math.Min(1, Math.Max(0, (800 - top) / Thickness[i])); // fraction of this layer used for 800mm depth ",
+                    "               }  ",
+                    "               swTot += frac * Math.Max((sw[i] - cropLL[i]) * Thickness[i], 0);",
+                    "            }",
+                    "            return(swTot);         ",
+                    "          }",
+                    "          set { }",
+                    "        }",
+                    "        ",
+                    "        [Units(\"mm rel WP\")]",
+                    "        public double ESWTot {",
+                    "          get {",
+                    "            if (cropLL == null) return 0;",
+                    "            double swTot = 0;",
+                    "            double[] sw = Water.Volumetric;",
+                    "            for (var i = 0; i < sw.Length; i++) {",
+                    "               swTot += Math.Max((sw[i] - cropLL[i]) * Thickness[i], 0);",
+                    "            }",
+                    "            return(swTot);         ",
+                    "          }",
+                    "          set { }",
+                    "        }  ",
+                    "",
+                    "        private bool hasReportedDevelToday = false;",
+                    "  ",
+                    "        [EventSubscribe(\"DoManagement\")]",
+                    "        private void OnDoManagement(object sender, EventArgs e)",
+                    "        {",
+                    "            hasReportedDevelToday = false;",
+                    "            if (SowDate.ToLower() != \"na\" && DateUtilities.DatesEqual(SowDate, Clock.Today))",
+                    "            {",
+                    "                if (SowingFert > 0) {",
+                    "                   Fertiliser.Apply (amount: SowingFert, type : \"NO3N\");",
+                    "                }",
+                    "                plant.Sow(population: Population, cultivar: Variety, depth: SowingDepth_mm, rowSpacing: RowSpacing_mm);",
+                    "            }",
+                    "            ",
+                    "            if (plant.IsReadyForHarvesting) {",
+                    "                hasFinishedNormally = true;",
+                    "                plant.Harvest();",
+                    "                plant.EndCrop();",
+                    "                Clock.EndDate = Clock.Today.AddDays(1);",
+                    "            }",
+                    "        }",
+                    " ",
+                    "        [EventSubscribe(\"PreparingNewWeatherData\")] private void OnPreparingNewWeatherData(object sender, EventArgs e)",
+                    "        {",
+                    "            if (AgronomyTrt == \"16_hr\")",
+                    "            {",
+                    "                Weather.DayLength = 16;",
+                    "            }",
+                    "            if (TrialType.ToLower() == \"rainout\")",
+                    "            {",
+                    "                // rainfall is recorded in the irrigation record",
+                    "                Weather.Rain = 0;",
+                    "            }",
+                    "        }",
+                    "       ",
+                    "        public bool hasFinishedNormally {get; set;} ",
+                    "        ",
+                    "        [EventSubscribe(\"EndOfSimulation\")]",
+                    "        private void OnEndOfSimulation(object sender, EventArgs e)",
+                    "        {",
+                    "            if (plant.IsAlive)",
+                    "            {",
+                    "                plant.Harvest();",
+                    "                plant.EndCrop();",
+                    "            }",
+                    "            ",
+                    "            if (commands != null)",
+                    "            {",
+                    "                foreach (SetPropertyCommand command in commands)",
+                    "                    command.Undo();",
+                    "                commands = null;",
+                    "            }",
+                    "        }",
+                    "        [Units(\"mm rel WP\")]",
+                    "        public double surfaceSWFrac {",
+                    "          get {",
+                    "            if (cropLL == null) return 0;",
+                    "            double[] sw = Water.Volumetric;",
+                    "            return(Math.Max(0.0, Math.Min(1.0, ",
+                    "               ((sw[0] + sw[1]) - (cropLL[0] + cropLL[1])) / ((DUL[0] + DUL[1]) - (cropLL[0] + cropLL[1]))",
+                    "            )));",
+                    "          }",
+                    "          set { }",
+                    "        }",
+                    "        ",
+                    "        [Units(\"oC\")]",
+                    "        public double surfaceSoilTemperature {",
+                    "          get {",
+                    "             return(SoilTemperature.Value[0]);",
+                    "          }",
+                    "          set { }",
+                    "        }",
+                    "        ",
+                    "        private DataTable readCSV(string csvData, string id)",
+                    "        {",
+                    "            if (csvData == null) ",
+                    "                return(null);",
+                    "            DataTable dt = new DataTable();",
+                    "            using (StringReader sr = new StringReader(csvData.Replace(\"\\\\n\", \"\\n\")))",
+                    "            {",
+                    "                List<string> headers = SplitStringHonouringQuotes(sr.ReadLine(), \",\");",
+                    "                if (headers.Count == 0) ",
+                    "                   return(null);",
+                    "                for (var i = 0; i < headers.Count; i++) { ",
+                    "                   headers[i] = headers[i].Replace(\"\\\"\", \"\").ToLower(); ",
+                    "                   dt.Columns.Add(headers[i]);",
+                    "                }",
+                    "                var idCol = dt.Columns.IndexOf(\"id\");",
+                    "                if (idCol < 0) {throw new Exception(\"Missing 'id' column\");}",
+                    "                ",
+                    "                string line;",
+                    "                while ((line = sr.ReadLine()) != null)",
+                    "                {",
+                    "                    List<string>rows = SplitStringHonouringQuotes(line, \",\");",
+                    "                    if (rows[idCol].ToLower() == id) {",
+                    "                       DataRow dr = dt.NewRow();",
+                    "                       //Summary.WriteMessage(this, \"id='\" + id + \"'\" , MessageType.Information);",
+                    "                       for (int i = 0; i < rows.Count; i++) {",
+                    "                          dr[i] = rows[i].Replace(\"\\\"\", \"\");",
+                    "                          //Summary.WriteMessage(this, headers[i] + \"='\" + dr[i] + \"'\" , MessageType.Information);",
+                    "                       }",
+                    "                       dt.Rows.Add(dr);",
+                    "                    }",
+                    "                }",
+                    "            }",
+                    "            return dt;",
+                    "        }",
+                    "                /// <summary>",
+                    "        /// This method splits values on a comma but also honours double quotes",
+                    "        /// ensuring something in double quotes is never split.",
+                    "        ///     eg: if text = value1, \"value 2, 2a\", value3",
+                    "        ///     then: words[0] = value1",
+                    "        ///           words[1] = value2, 2a",
+                    "        ///           words[2] = value3",
+                    "        /// All values returned have been trimmed of spaces and double quotes.",
+                    "        /// </summary>",
+                    "        public List<string> SplitStringHonouringQuotes(string text, string delimiters)",
+                    "        {",
+                    "            List<string> ReturnStrings = new List<string>();",
+                    "            if (text.Trim() == \"\")",
+                    "                return ReturnStrings;",
+                    "",
+                    "            bool InsideQuotes = false;",
+                    "            int Start = IndexNotOfAny(text, \" \".ToCharArray());",
+                    "            for (int i = Start; i < text.Length; i++)",
+                    "            {",
+                    "                if (text[i] == '\"')",
+                    "                    InsideQuotes = !InsideQuotes; // toggle",
+                    "",
+                    "                else if (!InsideQuotes)",
+                    "                {",
+                    "                    if (delimiters.IndexOf(text[i]) != -1)",
+                    "                    {",
+                    "                        // Found a word - store it.",
+                    "                        if (Start != i)",
+                    "                            ReturnStrings.Add(text.Substring(Start, i - Start).Trim(\" \".ToCharArray()));",
+                    "                        Start = i+1;",
+                    "",
+                    "                    }",
+                    "                }",
+                    "            }",
+                    "            if (Start != text.Length)",
+                    "                ReturnStrings.Add(text.Substring(Start, text.Length - Start).Trim(\" \".ToCharArray()));",
+                    "",
+                    "            // remove leading and trailing quote if necessary.",
+                    "            for (int i = 0; i < ReturnStrings.Count; i++)",
+                    "            {",
+                    "                if (ReturnStrings[i][0] == '\"' && ReturnStrings[i][ReturnStrings[i].Length - 1] == '\"')",
+                    "                {",
+                    "                    ReturnStrings[i] = ReturnStrings[i].Substring(1, ReturnStrings[i].Length - 2).Trim();",
+                    "                    if (ReturnStrings[i] == \"\")",
+                    "                    {",
+                    "                        ReturnStrings.RemoveAt(i);",
+                    "                        i--;",
+                    "                    }",
+                    "                }",
+                    "            }",
+                    "            return ReturnStrings;",
+                    "        }",
+                    "        public int IndexNotOfAny(string text, char[] delimiters)",
+                    "        {",
+                    "            return IndexNotOfAny(text, delimiters, 0);",
+                    "        }",
+                    "",
+                    "        /// <summary>",
+                    "        /// This method complements the string function IndexOfAny by",
+                    "        /// providing a NOT version. Returns -1 if non of the specified",
+                    "        /// characters are found in specified string.",
+                    "        /// </summary>",
+                    "        public int IndexNotOfAny(string text, char[] delimiters, int pos)",
+                    "        {",
+                    "            string DelimitersString = new string(delimiters);",
+                    "            for (int i = pos; i < text.Length; i++)",
+                    "            {",
+                    "                if (DelimitersString.IndexOf(text[i]) == -1)",
+                    "                    return i;",
+                    "            }",
+                    "            return -1;",
+                    "        }",
+                    "  }",
+                    "}"
+                  ],
+                  "Parameters": [
+                    {
+                      "Key": "ExpNo",
+                      "Value": ""
+                    },
+                    {
+                      "Key": "EYear",
+                      "Value": "2022"
+                    },
+                    {
+                      "Key": "State",
+                      "Value": "Qld"
+                    },
+                    {
+                      "Key": "Site",
+                      "Value": "Gatton"
+                    },
+                    {
+                      "Key": "TrialType",
+                      "Value": "Detailed"
+                    },
+                    {
+                      "Key": "TOS",
+                      "Value": "na"
+                    },
+                    {
+                      "Key": "Variety",
+                      "Value": "None"
+                    },
+                    {
+                      "Key": "WaterTrt",
+                      "Value": "None"
+                    },
+                    {
+                      "Key": "Replicate",
+                      "Value": "0"
+                    },
+                    {
+                      "Key": "AgronomyTrt",
+                      "Value": "None"
+                    },
+                    {
+                      "Key": "RowSpacing_mm",
+                      "Value": "300"
+                    },
+                    {
+                      "Key": "SowingDepth_mm",
+                      "Value": "30"
+                    },
+                    {
+                      "Key": "Population",
+                      "Value": "120"
+                    },
+                    {
+                      "Key": "SowDate",
+                      "Value": "1-jun-2020"
+                    },
+                    {
+                      "Key": "SowingFert",
+                      "Value": "0"
+                    },
+                    {
+                      "Key": "UseStandardCultivars",
+                      "Value": "True"
+                    },
+                    {
+                      "Key": "TreatmentOperations",
+                      "Value": ""
+                    }
+                  ],
+                  "Name": "Manager",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Report, Models",
+                  "VariableNames": [
+                    "[Manager].Script.ID as id",
+                    "[Manager].Script.Crop as cropSown",
+                    "[Soil].Physical.Thickness",
+                    "[Soil].Physical.LL15",
+                    "[Soil].Physical.DUL",
+                    "[Soil].Physical.SAT"
+                  ],
+                  "EventNames": [
+                    "[Clock].StartOfSimulation"
+                  ],
+                  "GroupByVariableName": null,
+                  "Name": "Static",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Report, Models",
+                  "VariableNames": [
+                    "[Clock].Today",
+                    "[Manager].Script.ID as id",
+                    "[Manager].Script.Event as event",
+                    "[Manager].Script.PAW_800mm as PAW_800mm",
+                    "[Manager].Script.ESWTot as ESWTot",
+                    "[Soil].SoilWater.SW"
+                  ],
+                  "EventNames": [
+                    "//[Clock].EndOfDay"
+                  ],
+                  "GroupByVariableName": null,
+                  "Name": "SoilReport",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": false,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Report, Models",
+                  "VariableNames": [
+                    "[Clock].Today",
+                    "[Manager].Script.ID as id",
+                    "[Irrigation].IrrigationApplied",
+                    "sum([Soil].Water.MM)",
+                    "[Soil].Water.Volumetric",
+                    "[Soil].Temperature.Value",
+                    "[Weather].MeanT",
+                    "[Weather].MinT",
+                    "[Weather].MaxT",
+                    "[Weather].Rain",
+                    "[Weather].Radn"
+                  ],
+                  "EventNames": [
+                    "[Clock].EndOfDay"
+                  ],
+                  "GroupByVariableName": null,
+                  "Name": "DailyReport",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Report, Models",
+                  "VariableNames": [
+                    "[Clock].Today",
+                    "[Manager].Script.ID as id"
+                  ],
+                  "EventNames": [],
+                  "GroupByVariableName": null,
+                  "Name": "DevelReport",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": false,
+                  "ReadOnly": false
+                },
+                {
+                  "$type": "Models.Report, Models",
+                  "VariableNames": [
+                    "[Clock].Today",
+                    "[Manager].Script.ID as id",
+                    "[Manager].Script.ExpNo as ExpNo",
+                    "[Manager].Script.Crop as CropHarvested",
+                    "[Manager].Script.hasFinishedNormally as hasFinishedNormally"
+                  ],
+                  "EventNames": [
+                    "[IPlant].Harvesting"
+                  ],
+                  "GroupByVariableName": null,
+                  "Name": "HarvestReport",
+                  "ResourceName": null,
+                  "Children": [],
+                  "Enabled": true,
+                  "ReadOnly": false
+                }
+              ],
+              "Enabled": true,
+              "ReadOnly": false
+            }
+          ],
+          "Enabled": true,
+          "ReadOnly": false
+        }
+      ],
+      "Enabled": true,
+      "ReadOnly": false
+    }
+  ],
+  "Enabled": true,
+  "ReadOnly": false
+}
