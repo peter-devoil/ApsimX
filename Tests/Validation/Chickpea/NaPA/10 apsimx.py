@@ -23,6 +23,8 @@ lines.append(f'load {os.getcwd()}/NaPA.apsimx')
 
 lines.append(f'delete all [Replacements].Chickpea')
 lines.append(f'add [Chickpea] from Chickpea.json to [Replacements]')
+lines.append(f"delete all [Replacements].Cultivars")
+lines.append(f"add new Folder to [Replacements] name Cultivars")
 
 # Build command list
 for cultivar_name in defaultPars.keys():

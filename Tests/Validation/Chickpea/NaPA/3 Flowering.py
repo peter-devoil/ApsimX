@@ -77,7 +77,9 @@ def write_cultivar_apply_file(runSpec: dict, parameters: dict):
     lines.append(f"load {os.path.join(runSpec['simulationPath'], runSpec['apsimFileName'])}")
 
     # Build command list
-    lines.append(f"delete [Replacements].Cultivars.{cultivar_name}")
+    lines.append(f"delete all [Replacements].Cultivars")
+    lines.append(f"add new Folder to [Replacements] name Cultivars")
+    lines.append(f"delete all [Replacements].Cultivars.{cultivar_name}")
     lines.append(f"add new Cultivar to [Replacements].Cultivars name {cultivar_name}")
     lines.append(f'[Replacements].Cultivars.{cultivar_name}.Command = ')
     for line in defaultPars[cultivar_name]:

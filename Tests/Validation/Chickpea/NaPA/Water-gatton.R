@@ -15,13 +15,11 @@ library(gridExtra)
 library(yardstick)
 
 setwd("~/work/Projects/GRDC NaPA 2022/opt-chickpea/")
-DBDir <- "../TeamsFolder-20261123/"
+DBDir <- "../TeamsFolder-20261216/"
 
-load("../NaPA-R/allApsim.RData")
-observedPartitioning <- observedPartitioning %>%
-  mutate(Clock.Today = as.Date(Clock.Today))
+load("./allApsim.RData")
 
-allApsim <- read_apsimx("./NaPA.db", value="all", simplify=FALSE)
+allApsim <- read_apsimx("./NaPA-all.db", value="all", simplify=FALSE)
 
 predicted <- allApsim$DailyReport %>% 
   separate(Experiment, sep="_", into=c("Year", "State", "Site", "Crop", "TrialType"), remove =F) %>%
@@ -171,11 +169,3 @@ ggplot() +
   theme_minimal()
 
 
-
-# Environment peri reproductive
-#df.e <- allApsim$DailyReport %>% 
-#  separate(Experiment, sep="_", into=c("Year", "State", "Site", "Crop", "TrialType"), remove =F) %>%
-#  mutate(Clock.Today = as.Date(Clock.Today)) %>%
-#  select(SimulationName, id, Clock.Today, 
-#         Chickpea.Phenology.ThermalTime, 
-#         Weather.MinT, Weather.Radn)

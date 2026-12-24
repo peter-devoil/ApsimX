@@ -413,7 +413,7 @@ cultivar_params = {
 
 runSpec = {
              "cultivarNames":["PBA_Drummond"],
-             "simulationPath":f"{HOME}/work/Projects/GRDC NaPA 2022/opt-chickpea",
+             "simulationPath":os.getcwd(),
              "apsimFileName":"NaPA.apsimx",
              "apply_path":"NaPA.apply.txt",
              "reportName":"ObsPred",
@@ -440,7 +440,7 @@ def create_filesToRun_for_cultivar(cultivar_names):
     Create filesToRun list for a given cultivar using mapping dictionary.
     """
 
-    BASE_NAPA = f"{HOME}/work/Projects/GRDC NaPA 2022/opt-chickpea"
+    BASE_NAPA = getcwd()
 
     file_list = []
     for cultivar_name in cultivar_names:

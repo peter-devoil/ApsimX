@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #python -u 1\ emergence.py  2>&1 |tee 1\ emergence.par
-python -u 2\ Budding.py  2>&1 |tee 2\ Budding.par
+#python -u 2\ Budding.py  2>&1 |tee 2\ Budding.par
 python -u 3a\ Flowering.py  2>&1 |tee 3a\ Flowering.par
 python -u 3b\ Flowering.py  2>&1 |tee 3b\ Flowering.par
 python -u 4a\ Podding.py  2>&1 |tee 4a\ Podding.par

@@ -157,7 +157,7 @@ ggplot(df.60 %>% mutate(SDR = pmin(SDR, 10),
   geom_segment(data=df.obs, aes(x=StartPoddingDate, colour = paste0("Obs/",TOS)), y = 10, yend = 9, 
                arrow = arrow(length = unit(0.25, "cm"), type = "closed")) +
   geom_hline(yintercept=1, colour="blue") +
-  labs(x="", colour="", y="S:D Ratio") +
+  labs(x="", colour="", y="S:D Ratio", titler="Podding date & SDR") +
   scale_y_continuous(limits=c(0.0, 10)) +
   facet_wrap(~SiteYear, scales = "free_x") +
   theme_minimal()

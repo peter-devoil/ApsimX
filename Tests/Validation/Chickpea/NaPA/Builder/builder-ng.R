@@ -268,7 +268,26 @@ doit <- function(experiment, keys) {
       "first of [Manager].Script.PAW_800mm from [Chickpea].Sowing to [Clock].Today as Chickpea_WaterAtSowing",
       "last of [Manager].Script.PAW_800mm from [Chickpea].Sowing to [Clock].Today as Chickpea_WaterAtHarvest",
       "first of sum([Nutrient].NO3.kgha) from [Chickpea].Sowing to [Clock].Today as Chickpea_NO3AtSowing",
-      "last of sum([Nutrient].NO3.kgha) from [Chickpea].Sowing to [Clock].Today as Chickpea_NO3AtHarvest")
+      "last of sum([Nutrient].NO3.kgha) from [Chickpea].Sowing to [Clock].Today as Chickpea_NO3AtHarvest",
+      '[Manager].Script.Avg_Fw_Sow_to_Flw as Chickpea_Avg_Fw_Sow_to_Flw',
+      '[Manager].Script.Avg_Fw_Flw_to_GF as Chickpea_Avg_Fw_Flw_to_GF',
+      '[Manager].Script.Avg_Fw_GF_to_Mat as Chickpea_Avg_Fw_GF_to_Mat',
+      '[Manager].Script.Avg_mint_Sow_to_Flw as Chickpea_Avg_mint_Sow_to_Flw',
+      '[Manager].Script.Avg_mint_Flw_to_GF as Chickpea_Avg_mint_Flw_to_GF',
+      '[Manager].Script.Avg_mint_GF_to_Mat as Chickpea_Avg_mint_GF_to_Mat',
+      '[Manager].Script.Avg_maxt_Sow_to_Flw as Chickpea_Avg_maxt_Sow_to_Flw',
+      '[Manager].Script.Avg_maxt_Flw_to_GF as Chickpea_Avg_maxt_Flw_to_GF',
+      '[Manager].Script.Avg_maxt_GF_to_Mat as Chickpea_Avg_maxt_GF_to_Mat',
+      '[Manager].Script.Tot_radn_Sow_to_Flw as Chickpea_Tot_radn_Sow_to_Flw',
+      '[Manager].Script.Tot_radn_Flw_to_GF as Chickpea_Tot_radn_Flw_to_GF',
+      '[Manager].Script.Tot_radn_GF_to_Mat as Chickpea_Tot_radn_GF_to_Mat',
+      '[Manager].Script.Avg_vpd_Sow_to_Flw as Chickpea_Avg_vpd_Sow_to_Flw',
+      '[Manager].Script.Avg_vpd_Flw_to_GF as Chickpea_Avg_vpd_Flw_to_GF',
+      '[Manager].Script.Avg_vpd_GF_to_Mat as Chickpea_Avg_vpd_GF_to_Mat',
+      '[Manager].Script.PTQ_Sow_to_Flw as Chickpea_PTQ_Sow_to_Flw',
+      '[Manager].Script.PTQ_Flw_to_GF as Chickpea_PTQ_Flw_to_GF',
+      '[Manager].Script.PTQ_GF_to_Mat as Chickpea_PTQ_GF_to_Mat'
+      )
         
     s <- c(s, gsub("Chickpea",  thisCrop, cropVars, fixed = T))
     setValue(cropSimln, "$..[?(@.Name=='HarvestReport')]..VariableNames", s)
@@ -503,7 +522,27 @@ fixupSoil <- function (experiment, cropSimln, newSoil, thisKey) {
       notes <- c(notes, paste("CLL > DUL in layer ", i))
     }
   }
-
+  
+  # From https://www.apsim.info/wp-content/uploads/2019/10/Parameters-for-soil-water-Ver24.pdf, page 18
+  df.kl <- bind_rows(
+    data.frame(crop= "Chickpea",
+               midpoint = c(75, 225, 450, 750, 1050, 1350, 1650),
+               kl = c(0.06, 0.06, 0.06, 0.04, 0.04, 0.0, 0.0)),
+    data.frame(crop= "Lentil",
+               midpoint = c(75, 225, 450, 750, 1050, 1350, 1650),
+               kl = c(0.06, 0.06, 0.06, 0.04, 0.04, 0.0, 0.0)),
+    data.frame(crop= "Lupin",
+               midpoint = c(75, 225, 450, 750, 1050, 1350, 1650),
+               kl = c(0.06, 0.06, 0.06, 0.04, 0.04, 0.02, 0.01)),
+    data.frame(crop= "Fababean",
+               midpoint = c(75, 225, 450, 750, 1050, 1350, 1650),
+               kl = c(0.08, 0.08, 0.08, 0.08, 0.06, 0.04, 0.03)))
+  old$midPoint <- (old$dlayer - old$Thickness * 0.5)
+  newkl <- approx(df.kl %>% filter(crop == thisCrop) %>% pull(midpoint), 
+                  df.kl %>% filter(crop == thisCrop) %>% pull(kl),
+                  old$midPoint,rule = 2)$y
+  setValue(newSoil, paste0("$..[?(@.Name=='", thisCrop, "Soil')].KL"), newkl)
+  
   # remove unused crops
   soilCrops <-unlist(lapply(getValue(newSoil, paste0("$..[?(@.Name=='Physical')].Children"), result="object"), 
                             function(x) { x[["Name"]] }))
@@ -820,15 +859,15 @@ NaPA_baseSimulation <- jsonManip("base.apsimx")
 
 #keys <- list(SiteKey = "2022_Qld_Gatton_Chickpea_Detailed")
 #experiments <- experiments %>% filter(SiteKey %in% keys$SiteKey)
-experiments <- experiments %>% filter(Crop == "Lentil" | MixedCropType == "Lentil"
+#experiments <- experiments %>% filter(Crop == "Lentil" | MixedCropType == "Lentil"
                                       #ExpNo != 2023035 # Missing CLL
-                                      ) 
+#                                      ) 
 #experiments <- experiments %>% filter(ExpNo == 2023027)
-#experiments <- experiments %>% filter(Crop == "Chickpea"  & 
-#                                       TrialType == "Detailed" & 
-#                                        !(SiteName %in% c("Emerald", "Warra")) &
-#                                        (Variety == "CBA_Captain" | Variety == "PBA_Drummond" |
-#                                        Variety == "PBA_HatTrick" | Variety ==   "PBA_Striker"))
+experiments <- experiments %>% filter(Crop == "Chickpea"  & 
+                                       TrialType == "Detailed" & 
+                                        !(SiteName %in% c("Emerald", "Warra")) &
+                                        (Variety == "CBA_Captain" | Variety == "PBA_Drummond" |
+                                        Variety == "PBA_HatTrick" | Variety ==   "PBA_Striker"))
 # experiments <- experiments %>% filter(Crop == "Fababean")
 
 #experiments <- experiments %>%

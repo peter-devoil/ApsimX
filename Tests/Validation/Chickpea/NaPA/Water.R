@@ -53,13 +53,17 @@ ggplot() +
   theme_minimal()
 
 df <- observedPhenology %>%
-  select(SimulationName, id, 
+  select(SimulationName, 
          Chickpea.Phenology.EmergenceDAS,
          Chickpea.Phenology.StartFloweringDAS,
          Chickpea.Phenology.StartPoddingDAS,
          Chickpea.Phenology.MaturityDAS) %>%
   left_join(NaPA_Design %>% 
-              select(id, TrialType, SiteName, Crop, TOS, Year, TOSDate) %>% unique(), by="id") %>%
+              mutate(SimulationName = paste0(Year,"_", State, "_", SiteName, "_",
+                                             Crop, "_", TrialType, "TOS", TOS, "Variety", 
+                                             Variety, "WaterTrt", WaterTrt, 
+                                             ifelse(AgronomyTrt == "None", "", AgronomyTrt), sep = "")) %>%
+              select(SimulationName, TrialType, SiteName, Crop, TOS, Year, TOSDate) %>% unique(), by="SimulationName") %>%
   rename(Site = SiteName) %>%
   filter(TrialType == "Detailed", Crop == "Chickpea",
          (Site == "Bolgart" & Year == 2024) | 
@@ -87,7 +91,6 @@ ggplot() +
   scale_y_continuous(limits=c(0,7.5)) +
   theme_minimal()
 
-
 # Environment peri reproductive
 df.e <- allApsim$DailyReport %>% 
   separate(Experiment, sep="_", into=c("Year", "State", "Site", "Crop", "TrialType"), remove =F) %>%
@@ -101,7 +104,7 @@ ggplot() +
             aes(x = Clock.Today, y=Weather.MinT, group=SimulationName, colour=WaterTrt)) + 
   geom_hline(yintercept=1, colour="blue") +
   geom_point(data = df, aes(x=StartFlowering, colour="Flowering"), y=1, size=2) +
-  #geom_point(data = df, aes(x=StartPodding), y=1, colour="brown", size=2) +
+  geom_point(data = df, aes(x=StartPodding), y=1, colour="brown", size=2) +
   geom_point(data = df, aes(x=Maturity, colour="Maturity"), y=1, size=2) +
   labs(x="", y = "Min T (oC)") +
   facet_wrap(~paste(Site, Year), scales = "free_x") +

@@ -74,6 +74,8 @@ def write_cultivar_apply_file(runSpec: dict, parameters: dict):
     lines.append("[DataStore].ObsPred.ObservedTableName = observedPhenology")
     
     # Build command list
+    lines.append(f"delete all [Replacements].Cultivars")
+    lines.append(f"add new Folder to [Replacements] name Cultivars")
     lines.append(f"add new Cultivar to [Replacements].Cultivars name {cultivar_name}")
     lines.append(f'[Replacements].Cultivars.{cultivar_name}.Command = ')
     for line in defaultPars[cultivar_name]:
@@ -397,7 +399,7 @@ def runModelItter(runSpecs, paramSet, fittingVariables, resultsStore=None, print
 
 runSpec = {
              "cultivarName":"CBA_Captain",
-             "simulationPath":f"{HOME}/work/Projects/GRDC NaPA 2022/opt-chickpea",
+             "simulationPath":os.getcwd(),
              "apsimFileName":"NaPA.apsimx",
              "apply_path":"NaPA.apply.txt",
              "reportName":"ObsPred",
@@ -427,7 +429,7 @@ def create_filesToRun_for_cultivar(cultivar_name):
     Create filesToRun list for a given cultivar using mapping dictionary.
     """
 
-    BASE_NAPA = f"{HOME}/work/Projects/GRDC NaPA 2022/opt-chickpea"
+    BASE_NAPA = os.getcwd()
 
     filesToRun = []
 
@@ -476,7 +478,6 @@ def create_runSpecs_for_cultivar(cultivarName, reportName):
            for simName in output.split("\n"):
                if cultivarName in simName and not ("Kalkee" in simName or "WaggaWagga" in simName):
                    simsToRun.append(simName)
-        fileRunSpec["SimulationNames"] = simsToRun
         fileRunSpec["SimulationNames"] = simsToRun
 
         runSpecs.append(fileRunSpec)
@@ -547,7 +548,7 @@ def loss_stagnated(res, window=10, tol=0.02):
 def doit(CultivarToFit):
     # Fitting options
     ObsPredTableName = "ObsPred"
-    random_sample_size = 100
+    random_sample_size = 50
     stage_size = 10
     max_stages = 15
 

@@ -62,8 +62,8 @@ expert_guesses = [[0.9, 0.8]]#, 0.9, 0.8]]
 
 # Fitting options
 ObsPredTableName = "ObsPred"
-random_sample_size = 150
-stage_size = 16
+random_sample_size = 100
+stage_size = 10
 max_stages = 10
 
 HOME = os.getenv("HOME")
@@ -100,6 +100,9 @@ def write_cultivar_apply_file(runSpec: dict, parameters: dict):
 
     cultivar_name = runSpec["cultivarName"]
     # Build command list
+    lines.append(f"delete all [Replacements].Cultivars")
+    lines.append(f"add new Folder to [Replacements] name Cultivars")
+    lines.append(f"delete all [Replacements].Cultivars.{cultivar_name}")
     lines.append(f"add [{cultivar_name}] to Replacements.Cultivars")
     for line in defaultPars[cultivar_name]:
         lines.append(f'[Replacements].Cultivars.{cultivar_name}.Command += {line}')
@@ -430,7 +433,7 @@ test_params ={
 
 runSpec = {
              "cultivarName":"CBA_Captain",
-             "simulationPath":f"{HOME}/work/Projects/GRDC NaPA 2022/opt-chickpea",
+             "simulationPath":os.getcwd(),
              "apsimFileName":"NaPA.apsimx",
              "apply_path":"NaPA.apply.txt",
              "reportName":"ObsPred",
@@ -454,7 +457,7 @@ def create_filesToRun_for_cultivar(cultivar_name):
     Create filesToRun list for a given cultivar using mapping dictionary.
     """
 
-    BASE_NAPA = f"{HOME}/work/Projects/GRDC NaPA 2022/opt-chickpea"
+    BASE_NAPA = os.getcwd()
 
     file_list = []
     for newFile in CULTIVAR_FILE_DICT.get(cultivar_name, []):

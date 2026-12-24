@@ -106,6 +106,8 @@ observedNodes <- observedGS %>%
   pivot_wider(names_from = Crop, values_from = NodeNumber,
               names_glue = "{Crop}.Leaf.{.value}") 
   
+#observedGS %>%
+#  filter (SampleDate == as.Date("2022-08-22"), grepl("2022_Qld_Gatton", SimulationName))
 
 observedHarvests <- read_xlsx(paste0(DBDir, 'Database/NaPA_Biomass_SampleDate_PredictedMeans.xlsx'), guess_max = 5000) %>%
   separate(SiteKey, sep="_", into=c("Year", "State", "SiteName", "Crop", "TrialType"), remove = F) %>%
